@@ -189,7 +189,14 @@ game records the real player's patterns in `user://npc_profiles.cfg`:
 Full inventory: `assets/ASSETS.md` (+ `assets/SFX_LIST.md` for sounds).
 Images: `assets/images/logo.png` (generated logo) and
 `assets/images/menu_background.png` (generated menu background) — both
-loaded by the menu when present. Textures: `assets/textures/dirt.png`,
+loaded by the menu when present. Fonts in `assets/fonts/` are open
+fonts from Google Fonts under the SIL Open Font License 1.1:
+Rajdhani (Regular/Medium/SemiBold/Bold, Indian Type Foundry,
+`OFL.txt`), Orbitron (Bold/Black, `OFL-Orbitron.txt`), and the
+Arabic fallbacks Cairo, Tajawal, Almarai plus Chakra Petch
+(`OFL-Cairo.txt`, `OFL-Tajawal.txt`, `OFL-Almarai.txt`,
+`OFL-ChakraPetch.txt`), downloaded from
+<https://fonts.googleapis.com> / <https://fonts.gstatic.com>. Textures: `assets/textures/dirt.png`,
 `grass.png`, `road.png`, `water.png` — wired into ground / grass /
 roads / river. Particles: `assets/particles/dust.png`,
 `muzzle.png`, `smoke.png` — dust puffs use `dust.png` when present,
