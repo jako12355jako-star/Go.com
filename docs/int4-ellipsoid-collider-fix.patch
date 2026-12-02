@@ -1,0 +1,74 @@
+SUPERSEDED — DO NOT APPLY (INT4b 2026-12-02, ~21:50 EET)
+=====================================================
+This patch is OBSOLETE. While INT4b was writing it, INT2 fixed the
+same bug directly in scripts/map.gd (mtime 2026-12-02 21:48 EET),
+with the same approach: the ellipsoid is baked into a
+ConvexPolygonShape3D and the body carries NO scale.
+
+Live fix: map.gd:315 _add_ellipsoid_collider() + :333
+_ellipsoid_points() (SphereMesh 12 segments / 6 rings, vertices
+scaled to the ellipsoid radii, assigned to shape.points directly).
+Header comment credits PERF1b's finding (74-81 Jolt errors per
+world build).
+
+Verification that the live fix works (INT4b final pass 2026-12-02):
+  ~/godot/godot --headless --path ~/workspace/battle-royale scenes/world.tscn --quit-after 600
+  -> exit 0, 0 script errors, 0 "Failed to correctly scale body"
+     Jolt errors (two consecutive clean runs; a third run the same).
+The Jolt collider gate is MET by INT2's fix, not by this patch.
+
+The patch content below is kept ONLY as a record of the approach
+INT4b proved independently in tests/int4_ellipsoid_test.gd
+(10/10 PASS, 3 runs, 0 Jolt scale errors — same idea, implemented
+there via create_convex_shape() on a scaled sphere mesh instead of
+direct shape.points assignment). Do not apply it: its context lines
+no longer match map.gd and it would conflict with INT2's fix.
+
+--- ORIGINAL PATCH (superseded, for the record) -------------------
+--- a/scripts/map.gd
++++ b/scripts/map.gd
+@@ -302,20 +302,39 @@
+ # Ellipsoid collider that exactly matches a scaled sphere mesh:
+-# the collision shape is a sphere of the mesh radius, the body
+-# carries the mesh scale (and Y rotation), and the shape's local
+-# Y is divided by the Y scale so its centre lands on the mesh
+-# centre. (The original mountain collider did not do this and
+-# floated several metres above the visible peak.)
++# Jolt fix (INT4b 2026-12-02): the ellipsoid is baked INTO the
++# shape. The body is NEVER scaled: Jolt does not support
++# non-uniform scale on a StaticBody3D with a sphere shape and
++# silently substitutes a uniform ~0.7 scale, so the old collider
++# was a wrong-shaped sphere (74-81 Jolt errors per world build).
++# The shape is a convex hull of a scaled sphere mesh, so it
++# matches the visible ellipsoid. Body rotation.y still applies.
++# (The original mountain collider did not centre the shape and
++# floated several metres above the visible peak — the y_off
++# centring below keeps that fix.)
+ func _add_ellipsoid_collider(pos: Vector3, radius: float, mesh_scale: Vector3, y_off: float, rot_y: float = 0.0) -> void:
+ 	var body := StaticBody3D.new()
+ 	body.collision_layer = 1
+ 	body.collision_mask = 0
+ 	body.position = pos
+ 	body.rotation.y = rot_y
+-	body.scale = mesh_scale
+ 	var col := CollisionShape3D.new()
+-	var shape := SphereShape3D.new()
+-	shape.radius = radius
+-	col.shape = shape
+-	col.position = Vector3(0, y_off / mesh_scale.y, 0)
++	var sphere_mesh := SphereMesh.new()
++	sphere_mesh.radius = radius
++	sphere_mesh.height = radius * 2.0
++	sphere_mesh.radial_segments = 16
++	sphere_mesh.rings = 8
++	var arrays: Array = sphere_mesh.surface_get_arrays(0)
++	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
++	for i in verts.size():
++		verts[i] = verts[i] * mesh_scale
++	arrays[Mesh.ARRAY_VERTEX] = verts
++	var baked := ArrayMesh.new()
++	baked.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
++	col.shape = baked.create_convex_shape()
++	col.position = Vector3(0, y_off, 0)
+ 	body.add_child(col)
+ 	add_child(body)

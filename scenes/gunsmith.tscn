@@ -1,0 +1,142 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/gunsmith_ui.gd" id="1_gui"]
+
+[sub_resource type="Environment" id="Environment_preview"]
+background_mode = 1
+background_color = Color(0.1, 0.09, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.55, 0.55, 1)
+ambient_light_energy = 0.7
+
+[node name="Gunsmith" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gui")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07, 0.07, 0.09, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="Main" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Margin/Main"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "GUNSMITH"
+
+[node name="WeaponName" type="Label" parent="Margin/Main"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Desert Rifle"
+
+[node name="Content" type="HBoxContainer" parent="Margin/Main"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Left" type="VBoxContainer" parent="Margin/Main/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="PreviewLabel" type="Label" parent="Margin/Main/Content/Left"]
+layout_mode = 2
+text = "Weapon preview — drag to rotate"
+
+[node name="Preview" type="SubViewportContainer" parent="Margin/Main/Content/Left"]
+custom_minimum_size = Vector2(620, 260)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PreviewViewport" type="SubViewport" parent="Margin/Main/Content/Left/Preview"]
+size = Vector2i(620, 260)
+handle_input_locally = false
+own_world_3d = true
+
+[node name="PreviewRoot" type="Node3D" parent="Margin/Main/Content/Left/Preview/PreviewViewport"]
+
+[node name="PreviewCamera" type="Camera3D" parent="Margin/Main/Content/Left/Preview/PreviewViewport"]
+position = Vector3(0.9, 0.45, 1.35)
+fov = 45.0
+
+[node name="PreviewLight" type="DirectionalLight3D" parent="Margin/Main/Content/Left/Preview/PreviewViewport"]
+rotation = Vector3(-0.9, 0.6, 0)
+light_color = Color(1, 0.9, 0.75, 1)
+light_energy = 1.1
+shadow_enabled = true
+
+[node name="PreviewEnv" type="WorldEnvironment" parent="Margin/Main/Content/Left/Preview/PreviewViewport"]
+environment = SubResource("Environment_preview")
+
+[node name="StatusLabel" type="Label" parent="Margin/Main/Content/Left"]
+layout_mode = 2
+text = "Select a slot, then pick a part."
+
+[node name="Right" type="VBoxContainer" parent="Margin/Main/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="StatsTitle" type="Label" parent="Margin/Main/Content/Right"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "STATS"
+
+[node name="StatsList" type="VBoxContainer" parent="Margin/Main/Content/Right"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="SlotsTitle" type="Label" parent="Margin/Main"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "SLOTS — tap a slot, then pick a part"
+
+[node name="SlotsGrid" type="GridContainer" parent="Margin/Main"]
+layout_mode = 2
+columns = 5
+
+[node name="AttachTitle" type="Label" parent="Margin/Main"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "ATTACHMENTS"
+
+[node name="AttachList" type="VBoxContainer" parent="Margin/Main"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Bottom" type="HBoxContainer" parent="Margin/Main"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CloseButton" type="Button" parent="Margin/Main/Bottom"]
+layout_mode = 2
+text = "Close  [Esc]"
+
+[node name="Hint" type="Label" parent="Margin/Main/Bottom"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Attachments never change damage. Scope on sniper: zoom 1x -> 8x, ADS -10%."

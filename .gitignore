@@ -1,0 +1,10 @@
+# Godot import cache (regenerable, hundreds of MB)
+.godot/
+
+# Build outputs — APKs go to GitHub Releases, not the repo
+builds/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
