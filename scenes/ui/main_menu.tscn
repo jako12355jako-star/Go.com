@@ -1,8 +1,7 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
 [ext_resource type="Theme" path="res://assets/theme/desert_storm_theme.tres" id="2_theme"]
-[ext_resource type="Texture2D" path="res://assets/images/menu_background.png" id="3_bg"]
 [ext_resource type="Texture2D" path="res://assets/theme/gold_bar.png" id="4_goldbar"]
 [ext_resource type="Texture2D" path="res://assets/icons/profile.png" id="5_profile"]
 [ext_resource type="Texture2D" path="res://assets/icons/coins.png" id="6_coins"]
@@ -29,16 +28,22 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.08, 0.09, 0.12, 1)
 
-[node name="BgImage" type="TextureRect" parent="."]
+[node name="PreviewViewportContainer" type="SubViewportContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_bg")
-expand_mode = 1
-stretch_mode = 6
+mouse_filter = 2
+stretch = true
+
+[node name="PreviewViewport" type="SubViewport" parent="PreviewViewportContainer"]
+own_world_3d = true
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="PreviewWorld" type="Node3D" parent="PreviewViewportContainer/PreviewViewport"]
 
 [node name="Dim" type="ColorRect" parent="."]
 layout_mode = 1
@@ -48,7 +53,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.02, 0.02, 0.04, 0.28)
+color = Color(0.02, 0.02, 0.04, 0.12)
 
 [node name="GoldBarTop" type="TextureRect" parent="."]
 layout_mode = 1
@@ -64,7 +69,7 @@ stretch_mode = 0
 [node name="TopBar" type="PanelContainer" parent="."]
 layout_mode = 1
 anchors_preset = 10
-anchor_left = 0.36
+anchor_left = 0.0
 anchor_right = 1.0
 offset_bottom = 64.0
 grow_horizontal = 2
@@ -174,11 +179,16 @@ size_flags_vertical = 4
 layout_mode = 2
 size_flags_vertical = 4
 
+[node name="RailShape" type="Polygon2D" parent="."]
+color = Color(0.01, 0.02, 0.05, 0.9)
+polygon = PackedVector2Array(0, 0, 470, 0, 400, 720, 0, 720)
+
 [node name="LeftRail" type="PanelContainer" parent="."]
 layout_mode = 1
 anchors_preset = 9
 anchor_right = 0.36
 anchor_bottom = 1.0
+offset_left = 16.0
 offset_top = 8.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -289,10 +299,10 @@ anchor_left = 0.56
 anchor_top = 1.0
 anchor_right = 0.56
 anchor_bottom = 1.0
-offset_left = -250.0
-offset_top = -152.0
-offset_right = 250.0
-offset_bottom = -72.0
+offset_left = -330.0
+offset_top = -164.0
+offset_right = 330.0
+offset_bottom = -68.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "ابدأ / START"
