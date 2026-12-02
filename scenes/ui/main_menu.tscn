@@ -1,0 +1,389 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Theme" path="res://assets/theme/desert_storm_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/images/menu_background.png" id="3_bg"]
+[ext_resource type="Texture2D" path="res://assets/theme/gold_bar.png" id="4_goldbar"]
+[ext_resource type="Texture2D" path="res://assets/icons/profile.png" id="5_profile"]
+[ext_resource type="Texture2D" path="res://assets/icons/coins.png" id="6_coins"]
+[ext_resource type="Texture2D" path="res://assets/icons/star.png" id="7_star"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_flat"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_menu")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.09, 0.12, 1)
+
+[node name="BgImage" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.04, 0.28)
+
+[node name="GoldBarTop" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 4.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("4_goldbar")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TopBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_left = 0.36
+anchor_right = 1.0
+offset_bottom = 64.0
+grow_horizontal = 2
+
+[node name="TopBarHBox" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="ProfileIcon" type="Button" parent="TopBar/TopBarHBox"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxEmpty_flat")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_flat")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_flat")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_flat")
+focus_mode = 0
+mouse_filter = 2
+icon = ExtResource("5_profile")
+expand_icon = true
+
+[node name="ProfileVBox" type="VBoxContainer" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="LevelLabel" type="Label" parent="TopBar/TopBarHBox/ProfileVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.78, 0.35, 1)
+theme_override_font_sizes/font_size = 18
+text = "LVL 1"
+
+[node name="NameLabel" type="Label" parent="TopBar/TopBarHBox/ProfileVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.95, 0.92, 1)
+theme_override_font_sizes/font_size = 16
+text = "Player"
+
+[node name="TopSpacer" type="Control" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CoinsIcon" type="Button" parent="TopBar/TopBarHBox"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxEmpty_flat")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_flat")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_flat")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_flat")
+focus_mode = 0
+mouse_filter = 2
+icon = ExtResource("6_coins")
+expand_icon = true
+
+[node name="CoinsLabel" type="Label" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 19
+text = "0 XP"
+
+[node name="GemsIcon" type="Button" parent="TopBar/TopBarHBox"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxEmpty_flat")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_flat")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_flat")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_flat")
+focus_mode = 0
+mouse_filter = 2
+icon = ExtResource("7_star")
+expand_icon = true
+
+[node name="GemsLabel" type="Label" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.65, 0.82, 1, 1)
+theme_override_font_sizes/font_size = 19
+text = "0 Wins"
+
+[node name="LevelChipLabel" type="Label" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.95, 0.78, 0.35, 1)
+theme_override_font_sizes/font_size = 18
+text = "LV 1"
+
+[node name="TopSpacer2" type="Control" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SettingsButton" type="Button" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="MailButton" type="Button" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="StoreButton" type="Button" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="MenuButton" type="Button" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="LeftRail" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_right = 0.36
+anchor_bottom = 1.0
+offset_top = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeftVBox" type="VBoxContainer" parent="LeftRail"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="TitleLabel" type="Label" parent="LeftRail/LeftVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.82, 0.38, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 44
+text = "DESERT STORM"
+
+[node name="SubtitleLabel" type="Label" parent="LeftRail/LeftVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.78, 0.35, 1)
+theme_override_font_sizes/font_size = 16
+text = "BATTLE ROYALE"
+
+[node name="ArabicTitleLabel" type="Label" parent="LeftRail/LeftVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.95, 0.92, 1)
+theme_override_font_sizes/font_size = 30
+text = "القائمة الرئيسية"
+
+[node name="MapCard" type="Button" parent="LeftRail/LeftVBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "خريطة: وادي الغبار"
+
+[node name="CharacterCard" type="Button" parent="LeftRail/LeftVBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "الشخصية: Viper"
+
+[node name="TeamCard" type="Button" parent="LeftRail/LeftVBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "الفريق: Solo"
+
+[node name="DailyButton" type="Button" parent="LeftRail/LeftVBox"]
+layout_mode = 2
+text = "المهام اليومية"
+
+[node name="LanButton" type="Button" parent="LeftRail/LeftVBox"]
+layout_mode = 2
+text = "غرف LAN"
+
+[node name="ProgressionLabel" type="Label" parent="LeftRail/LeftVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.9, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+text = "Level 1"
+
+[node name="ProgressionBar" type="ProgressBar" parent="LeftRail/LeftVBox"]
+layout_mode = 2
+max_value = 100.0
+show_percentage = false
+
+[node name="StatsLabel" type="Label" parent="LeftRail/LeftVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.77, 0.8, 1)
+theme_override_font_sizes/font_size = 13
+text = "Kills: 0    Wins: 0    Matches: 0"
+autowrap_mode = 2
+
+[node name="SeasonBanner" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.4
+anchor_right = 0.74
+offset_top = 76.0
+offset_bottom = 118.0
+grow_horizontal = 2
+
+[node name="SeasonLabel" type="Label" parent="SeasonBanner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.95, 0.92, 1)
+theme_override_font_sizes/font_size = 17
+text = "وادي الغبار • باتل رويال • جاهز للعب"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.56
+anchor_top = 1.0
+anchor_right = 0.56
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -196.0
+offset_right = 420.0
+offset_bottom = -160.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.65, 0.82, 1, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StartButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.56
+anchor_top = 1.0
+anchor_right = 0.56
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -152.0
+offset_right = 250.0
+offset_bottom = -72.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "ابدأ / START"
+
+[node name="ReadyLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.56
+anchor_top = 1.0
+anchor_right = 0.56
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -66.0
+offset_right = 340.0
+offset_bottom = -38.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.96, 0.95, 0.92, 1)
+theme_override_font_sizes/font_size = 16
+text = "جاهز للعب"
+horizontal_alignment = 1
+
+[node name="BattlePassButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -196.0
+offset_top = -82.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "باتل باس"
+
+[node name="LanDim" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="LanPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.4
+anchor_top = 0.14
+anchor_right = 0.98
+anchor_bottom = 0.88
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LanScroll" type="ScrollContainer" parent="LanPanel"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="LanVBox" type="VBoxContainer" parent="LanPanel/LanScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="SettingsDim" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="SettingsPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -240.0
+offset_right = 260.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsVBox" type="VBoxContainer" parent="SettingsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
