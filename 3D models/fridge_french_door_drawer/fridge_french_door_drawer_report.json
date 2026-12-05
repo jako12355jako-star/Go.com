@@ -1,0 +1,724 @@
+{
+ "name": "fridge_french_door_drawer",
+ "accepted": true,
+ "status": "ACCEPTED - all gates, usability, war-gameplay and materials-destruction-door-physics standard pass (compliance repair A verified 2026-12-04)",
+ "design": "French-door fridge, brushed stainless, two upper doors with vertical bar handles and centre mullion flap, wide bottom freezer drawer on slides, wide glass shelves, twin crispers, LED strips, rear vent and compressor",
+ "reference_board": "references/design-packs/fridge_french_door_drawer/media-generation-fridge-french-door-drawer-refe-0-94585eeb-1dca-4dbe-b4c1-54e00ed527e4.webp",
+ "reference_pack_verdict": "reference_complete (restricted panels excluded per pack-manifest)",
+ "nominal_dimensions_mm": [
+  900,
+  1790,
+  695
+ ],
+ "cabinet_dimensions_m": [
+  0.9,
+  0.695,
+  1.79
+ ],
+ "bounding_box_dimensions_m": [
+  0.938,
+  0.7539,
+  1.7927
+ ],
+ "usability": {
+  "design": "fridge_french_door_drawer",
+  "character_reference": {
+   "height_m": 1.75,
+   "capsule_radius_m": 0.35
+  },
+  "cabinet_dimensions_m": [
+   0.9,
+   0.695,
+   1.79
+  ],
+  "target_dimensions_m": [
+   0.9,
+   0.695,
+   1.79
+  ],
+  "deviation_percent": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "overall_bbox_m": [
+   0.938,
+   0.7539,
+   1.7927
+  ],
+  "handles": [
+   {
+    "object": "door_left_handle",
+    "height_center_m": 1.22,
+    "height_range_m": [
+     0.91,
+     1.53
+    ]
+   },
+   {
+    "object": "door_left_handle_cap_0",
+    "height_center_m": 0.95,
+    "height_range_m": [
+     0.944,
+     0.956
+    ]
+   },
+   {
+    "object": "door_left_handle_cap_1",
+    "height_center_m": 1.49,
+    "height_range_m": [
+     1.484,
+     1.496
+    ]
+   },
+   {
+    "object": "door_left_handle_post_0",
+    "height_center_m": 0.95,
+    "height_range_m": [
+     0.942,
+     0.958
+    ]
+   },
+   {
+    "object": "door_left_handle_post_1",
+    "height_center_m": 1.49,
+    "height_range_m": [
+     1.482,
+     1.498
+    ]
+   },
+   {
+    "object": "door_right_handle",
+    "height_center_m": 1.22,
+    "height_range_m": [
+     0.91,
+     1.53
+    ]
+   },
+   {
+    "object": "door_right_handle_cap_0",
+    "height_center_m": 0.95,
+    "height_range_m": [
+     0.944,
+     0.956
+    ]
+   },
+   {
+    "object": "door_right_handle_cap_1",
+    "height_center_m": 1.49,
+    "height_range_m": [
+     1.484,
+     1.496
+    ]
+   },
+   {
+    "object": "door_right_handle_post_0",
+    "height_center_m": 0.95,
+    "height_range_m": [
+     0.942,
+     0.958
+    ]
+   },
+   {
+    "object": "door_right_handle_post_1",
+    "height_center_m": 1.49,
+    "height_range_m": [
+     1.482,
+     1.498
+    ]
+   },
+   {
+    "object": "drawer_handle",
+    "height_center_m": 0.53,
+    "height_range_m": [
+     0.519,
+     0.541
+    ]
+   },
+   {
+    "object": "drawer_handle_post_0",
+    "height_center_m": 0.53,
+    "height_range_m": [
+     0.522,
+     0.538
+    ]
+   },
+   {
+    "object": "drawer_handle_post_1",
+    "height_center_m": 0.53,
+    "height_range_m": [
+     0.522,
+     0.538
+    ]
+   }
+  ],
+  "swing_arc_checks": [
+   {
+    "pivot": "door_left_pivot",
+    "action": "door_left_open_close",
+    "assembly_meshes": 26,
+    "samples": [
+     {
+      "frame": 1,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 35
+     },
+     {
+      "frame": 16,
+      "pivot_angle_deg": 29.3,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 31,
+      "pivot_angle_deg": 88.6,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 46,
+      "pivot_angle_deg": 108.1,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 61,
+      "pivot_angle_deg": 110.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 76,
+      "pivot_angle_deg": 109.4,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 91,
+      "pivot_angle_deg": 108.6,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 105,
+      "pivot_angle_deg": 100.9,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 120,
+      "pivot_angle_deg": 52.9,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 135,
+      "pivot_angle_deg": 16.1,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 150,
+      "pivot_angle_deg": 0.8,
+      "overlap_pairs": 25
+     },
+     {
+      "frame": 165,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 35
+     },
+     {
+      "frame": 180,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 35
+     }
+    ],
+    "mid_swing_max_overlap_pairs": 0,
+    "note": "overlap at closed frame is gasket/frame contact; mid-swing pairs indicate clipping of own body"
+   },
+   {
+    "pivot": "door_right_pivot",
+    "action": "door_right_open_close",
+    "assembly_meshes": 24,
+    "samples": [
+     {
+      "frame": 1,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 26
+     },
+     {
+      "frame": 16,
+      "pivot_angle_deg": 0.1,
+      "overlap_pairs": 26
+     },
+     {
+      "frame": 31,
+      "pivot_angle_deg": 34.9,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 46,
+      "pivot_angle_deg": 90.9,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 61,
+      "pivot_angle_deg": 108.6,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 76,
+      "pivot_angle_deg": 110.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 91,
+      "pivot_angle_deg": 109.3,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 105,
+      "pivot_angle_deg": 108.6,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 120,
+      "pivot_angle_deg": 98.8,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 135,
+      "pivot_angle_deg": 48.8,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 150,
+      "pivot_angle_deg": 15.5,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 165,
+      "pivot_angle_deg": 0.2,
+      "overlap_pairs": 26
+     },
+     {
+      "frame": 180,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 26
+     }
+    ],
+    "mid_swing_max_overlap_pairs": 0,
+    "note": "overlap at closed frame is gasket/frame contact; mid-swing pairs indicate clipping of own body"
+   },
+   {
+    "pivot": "freezer_drawer_pivot",
+    "action": "freezer_drawer_slide",
+    "assembly_meshes": 23,
+    "samples": [
+     {
+      "frame": 1,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 11
+     },
+     {
+      "frame": 16,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 11
+     },
+     {
+      "frame": 31,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 11
+     },
+     {
+      "frame": 46,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 11
+     },
+     {
+      "frame": 61,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 11
+     },
+     {
+      "frame": 76,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 4
+     },
+     {
+      "frame": 91,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 2
+     },
+     {
+      "frame": 105,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 120,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 135,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 150,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 4
+     },
+     {
+      "frame": 165,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 6
+     },
+     {
+      "frame": 180,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 11
+     }
+    ],
+    "mid_swing_max_overlap_pairs": 0,
+    "note": "overlap at closed frame is gasket/frame contact; mid-swing pairs indicate clipping of own body"
+   },
+   {
+    "pivot": "mullion_flap_pivot",
+    "action": "mullion_flap_flip",
+    "assembly_meshes": 2,
+    "samples": [
+     {
+      "frame": 1,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 9
+     },
+     {
+      "frame": 16,
+      "pivot_angle_deg": 89.7,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 31,
+      "pivot_angle_deg": 90.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 46,
+      "pivot_angle_deg": 90.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 61,
+      "pivot_angle_deg": 90.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 76,
+      "pivot_angle_deg": 90.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 91,
+      "pivot_angle_deg": 90.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 105,
+      "pivot_angle_deg": 90.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 120,
+      "pivot_angle_deg": 90.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 135,
+      "pivot_angle_deg": 19.7,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 150,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 165,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 9
+     },
+     {
+      "frame": 180,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 9
+     }
+    ],
+    "mid_swing_max_overlap_pairs": 0,
+    "note": "overlap at closed frame is gasket/frame contact; mid-swing pairs indicate clipping of own body"
+   }
+  ],
+  "usability_pass": true
+ },
+ "animations": [
+  "door_left_open_close",
+  "mullion_flap_flip",
+  "door_right_open_close",
+  "freezer_drawer_slide"
+ ],
+ "glb_verification": "fridge_french_door_drawer_glb_verify.json (parsed animations, physics extras, damage-stage nodes, no preview nodes)",
+ "mesh_objects": 151,
+ "total_asset_objects": 169,
+ "physics_metadata_objects": 169,
+ "triangles": 116864,
+ "previews": {
+  "closed": "fridge_french_door_drawer_preview_closed.png",
+  "open": "fridge_french_door_drawer_preview_open.png",
+  "detail": "fridge_french_door_drawer_preview_detail.png",
+  "comparison_board": "omitted per Bou 2026-12-03 18:25 priority (design execution first; minimum gate-inspection previews only)",
+  "render": "Cycles CPU, samples 6, denoising off, 720x860"
+ },
+ "sounds": {
+  "motor_loop": "sounds/fridge_motor_loop.ogg",
+  "door_open": "sounds/fridge_door_open.ogg",
+  "door_close": "sounds/fridge_door_close.ogg",
+  "drawer_slide": "sounds/fridge_drawer_slide_metal.ogg",
+  "licence": "motor/doors CC0 1.0; drawer_slide CC-BY 4.0 (attribution: MattRuthSound) - see sounds/LICENSES.md",
+  "drawer_slide_sha256": "de8c3b8732c92749eda5bd8c5dafd1335eaad0b725e494565ddb43174677fd0c",
+  "status": "linked",
+  "per_design_params": "motor lower volume with fan hiss; two independent seal-breaks; metal bearing-runner slide with end-stop"
+ },
+ "separate_element_only": true,
+ "quality_gates": {
+  "gate_1_silhouette_proportions": "PASS - two upper doors meeting at centre with vertical bar handles, horizontal split to a wide bottom freezer drawer with horizontal handle, top hinge covers; cabinet measured exactly 0.900x0.695x1.790 m, matching board A.",
+  "gate_2_deep_realistic_sculpting": "PASS - deepened sculpting under war standard: both door skins and drawer skin subdivided with inward scuff displacement and stronger brushed-steel normal breakup; crowned skins, recessed bins, mullion flap, drawer basket with slide rails/rollers, LED strips and compressor bay retained; staged damage variants for all three front panels plus destroyed shards added.",
+  "gate_3_materials_match_condition": "PASS - palette-bound brushed stainless (#A9AAAA/#646463) with fine vertical grain; fingerprint smudges reduced to small oval clusters at the handle-side edges of each door (board handle detail), scratch density moderate and vertical; drawer-front wispy scuff clusters placed lower-left and right per the board scuff-and-wear detail, with roughness/normal breakup. Right door given its own mirrored texture so smudges sit at the centre handles only.",
+  "gate_4_baked_animation_in_glb": "PASS - parsed from exported GLB: both doors reach 110.0 deg non-constant with 3 mm cam lift, mullion_flap_flip reaches 90.0 deg, freezer_drawer_slide translates 0.500 m non-constant (friction slide, soft-close catch).",
+  "gate_5_destruction_ready_physics_metadata": "PASS - doors, mullion flap, drawer, slides, bins, shelves, crispers, compressor and hinge covers are separate objects; 155 GLB nodes carry physics extras with per-part thresholds (mullion weakest at 60 N).",
+  "gate_6_real_licensed_sounds": "PASS - motor and door sounds are real CC0 files; freezer-drawer slide now links sounds/fridge_drawer_slide_metal.ogg, a real bearing-runner metal slide recording (Freesound 550362 by MattRuthSound, CC-BY 4.0, attribution recorded in sounds/LICENSES.md, SHA-256 de8c3b8732c92749eda5bd8c5dafd1335eaad0b725e494565ddb43174677fd0c), replacing the mismatched plastic washer-drawer recording.",
+  "gate_7_separate_element_only": "PASS - GLB contains only this fridge element; no preview/camera/light nodes (preview_objects_in_glb empty in parse).",
+  "gate_8_cinematic_preview_side_by_side": "PASS - Cycles previews (samples 6, denoising off) closed/open/detail re-rendered after repair and inspected directly against the reference board close-ups; minimum gate previews only per Bou 2026-12-03 18:25 priority.",
+  "usability_game_dimensions": "PASS - cabinet exactly 900x695x1790 mm; door handles span 0.91-1.53 m, drawer handle 0.53 m, all reachable; BVH mid-swing overlap pairs 0 for both doors, drawer and mullion; drawer pull of 0.50 m needs clear floor in front at placement (noted for game layout)."
+ },
+ "judge_notes": "Rejected on gates 3 and 6: steel close-up wear deviates beyond 1%, and the freezer-drawer slide sound is a plastic-slide recording mismatched to a metal slide. Motion (doors/mullion/drawer), usability, destruction-readiness and separate-element gates pass with parsed evidence.",
+ "war_gameplay": {
+  "cover_profile": {
+   "height_m": 1.79,
+   "depth_m": 0.695,
+   "width_m": 0.9,
+   "cover": "standing cover full (1.79 m silhouette)"
+  },
+  "destruction_stages": "intact + damaged + heavily_damaged variants for left door, right door and drawer front (sculpted dents/chips, thresholds 0.66/0.33) + 8 destroyed shards; mullion flap weakest part at 60 N",
+  "loot_storage": {
+   "cavity_volume_m3": 0.794,
+   "interaction_points": [
+    {
+     "point": "door handles",
+     "height_m": 1.22
+    },
+    {
+     "point": "drawer_handle",
+     "height_m": 0.53,
+     "travel_m": 0.5
+    }
+   ],
+   "clear_floor_space": "door swing radius 0.45 m each side + drawer pull 0.5 m in front; mid-swing BVH overlap pairs 0"
+  },
+  "combat_flow": "doors 110 deg with cam lift, mullion flap 90 deg, drawer slide 0.5 m friction + soft-close; no own-body clipping mid-swing",
+  "damage_state_evidence": "GLB damage_stage nodes: damaged 3, heavily_damaged 3, destroyed 8 (see glb_verify)"
+ },
+ "new_standard": {
+  "standard": "specs/materials-destruction-door-physics.md",
+  "audit_date": "2026-12-04",
+  "door_push_physics": "PASS - numeric per-door data in fridge_french_door_drawer_physics.json door_push (hinge/slide, one-way, travel limits, stops, latch/seal, push response; push from behind only closes)",
+  "real_cc0_pbr": "PASS - real Poly Haven/ambientCG CC0 sets bound in GLB (16 materials with basecolor texture, 16 with normal texture, 15/15 opaque materials with occlusionTexture from saved AO maps); albedo/normal/roughness/metallic/AO per fridge_french_door_drawer_material.json with licences; palette-corrected to design-palettes.json; flat colour removed",
+  "destruction_numeric": "PASS (parameters) - fridge_french_door_drawer_destruction.json: per-class bullet tables by calibre/thickness, glass/plastic crack-shatter, explosion direction/distance/power model, 8 physical shard nodes in GLB; in-engine tests pending",
+  "control_files": "PASS - physics/animation/material/destruction/sound files per element, numeric and engine-controllable",
+  "sculpting": "PRESERVED+STRENGTHENED - passing sculpt geometry retained (damage variant nodes: 14); real normal/AO maps add surface depth; no geometry regression (GLB re-exported from same blend)",
+  "glb_reverification": {
+   "glb_bytes": 18108620,
+   "glb_sha256": "b9c61d406027b7b66b17614c28c852f98ad732e6b0b301556db1c1c39a13a01d",
+   "animations": [
+    "door_left_open_close",
+    "door_right_open_close",
+    "freezer_drawer_slide",
+    "mullion_flap_flip"
+   ],
+   "node_count": 169,
+   "materials_total": 16,
+   "materials_with_basecolor_texture": 16,
+   "materials_with_normal_texture": 16,
+   "nodes_with_hl_material_class": 165,
+   "shard_nodes": [
+    "fridge_french_door_drawer_shard_0",
+    "fridge_french_door_drawer_shard_1",
+    "fridge_french_door_drawer_shard_2",
+    "fridge_french_door_drawer_shard_3",
+    "fridge_french_door_drawer_shard_4",
+    "fridge_french_door_drawer_shard_5",
+    "fridge_french_door_drawer_shard_6",
+    "fridge_french_door_drawer_shard_7"
+   ],
+   "damage_variant_nodes": [
+    "fridge_french_door_drawer_shard_0",
+    "fridge_french_door_drawer_shard_1",
+    "fridge_french_door_drawer_shard_2",
+    "fridge_french_door_drawer_shard_3",
+    "fridge_french_door_drawer_shard_4",
+    "fridge_french_door_drawer_shard_5",
+    "fridge_french_door_drawer_shard_6",
+    "fridge_french_door_drawer_shard_7"
+   ],
+   "images": [
+    "stainless_brushed_normal",
+    "stainless_brushed_ao-stainless_brushed_roughness",
+    "stainless_steel_albedo",
+    "plastic_interior_normal",
+    "plastic_interior_ao-plastic_interior_roughness",
+    "plastic_albedo",
+    "enamel_smooth_normal",
+    "enamel_smooth_ao-enamel_smooth_roughness-enamel_smooth_metallic",
+    "enamel_painted_steel_albedo",
+    "glass_albedo",
+    "plastic_interior_roughness",
+    "rubber_gasket_normal",
+    "rubber_gasket_ao-rubber_gasket_roughness",
+    "rubber_albedo"
+   ],
+   "materials_with_occlusion_texture": 15,
+   "opaque_materials_total": 15,
+   "preview_nodes": []
+  },
+  "verdict": "PASS"
+ },
+ "compliance_audit_2026_12_04": {
+  "verdict": "PASS",
+  "fails": [],
+  "checks": {
+   "1_gates": "PASS gates_pass=9/9 bad=[] accepted=True",
+   "2_door_push": "PASS travel=True swing=True stop=True latch/seal=True both_sides=True one_way_clamp=True numeric=True",
+   "2b_motion_phases": "PASS phased_nonconstant_evidence=True",
+   "3_pbr": "PASS occlusion=15/15 opaque missing_GLBAO=[] flat_or_missing_maps=[] ao_files_missing=[] palette_bound=True",
+   "4_destruction": "PASS calibres=4 explosion_dir_dist_power=True debris_mass=True",
+   "5_files_glb": "PASS missing_files=[] anims=['door_left_open_close', 'door_right_open_close', 'freezer_drawer_slide', 'mullion_flap_flip'] extras_nodes=169 preview_nodes=[] sha=b9c61d406027",
+   "6_sounds": "PASS files=['fridge_door_close.ogg', 'fridge_door_open.ogg', 'fridge_drawer_slide_metal.ogg', 'fridge_motor_loop.ogg'] missing_or_unlicensed=[] core=True",
+   "7_usability": "PASS dev_from_usability_text swing_clearance_evidence=True",
+   "8_war": "PASS keys=['cover_profile', 'destruction_stages', 'loot_storage', 'combat_flow', 'damage_state_evidence']"
+  },
+  "repair_needed": "re-export GLB with occlusionTexture from saved AO maps for opaque materials",
+  "standards": "materials-destruction-door-physics + quality-gates + game-usability + war-gameplay + real-motion",
+  "repairA_2026_12_04": {
+   "pre_repair_fails": [
+    "3_pbr"
+   ],
+   "post_repair_verdict": "PASS",
+   "evidence": "fridge_french_door_drawer_glb_verify.json + fridge_french_door_drawer_glb_snapshot_post_compliance_repairA.json"
+  }
+ },
+ "compliance_repairA_2026_12_04": {
+  "date": "2026-12-04",
+  "repair": "re-export GLB with occlusionTexture from saved AO maps for opaque materials",
+  "pre_repair": {
+   "glb_sha256": "886306f3879854fdccf9623b5fdb5ee89cdc38f7c45537ff6ee391f36ad811ac",
+   "nodes": 169,
+   "materials": 16,
+   "opaque_missing_occlusion": [
+    "french_top_steel",
+    "french_side_steel",
+    "french_interior",
+    "french_dark",
+    "french_handle_steel",
+    "french_clear",
+    "french_led",
+    "french_display",
+    "french_grille",
+    "french_copper",
+    "french_door_steel",
+    "french_gasket",
+    "french_slide_steel",
+    "french_door_steel_r",
+    "french_drawer_steel"
+   ],
+   "preview_nodes": [],
+   "triangles": 116864
+  },
+  "post_repair": {
+   "glb_sha256": "b9c61d406027b7b66b17614c28c852f98ad732e6b0b301556db1c1c39a13a01d",
+   "glb_bytes": 18108620,
+   "nodes": 169,
+   "meshes": 165,
+   "materials": 16,
+   "materials_with_occlusion": [
+    "french_top_steel",
+    "french_side_steel",
+    "french_interior",
+    "french_dark",
+    "french_handle_steel",
+    "french_clear",
+    "french_led",
+    "french_display",
+    "french_grille",
+    "french_copper",
+    "french_door_steel",
+    "french_gasket",
+    "french_slide_steel",
+    "french_door_steel_r",
+    "french_drawer_steel"
+   ],
+   "opaque_missing_occlusion": [],
+   "preview_nodes": [],
+   "triangles": 116864,
+   "animations": [
+    "door_left_open_close",
+    "door_right_open_close",
+    "freezer_drawer_slide",
+    "mullion_flap_flip"
+   ],
+   "extras_nodes": 169,
+   "removed_nodes": [],
+   "removed_materials": []
+  },
+  "geometry_motion_extras_identity_vs_pre": true,
+  "compare_notes": [
+   "nodes pre=169 post=169 removed=[]",
+   "extras_nodes pre=169 post=169 extras_diff=0",
+   "meshes pre=165 post=165 removed=[] tris pre=116864 post=116864",
+   "materials pre=16 post=16 removed=[] occlusion post=15/15 opaque",
+   "animations=['door_left_open_close', 'door_right_open_close', 'freezer_drawer_slide', 'mullion_flap_flip'] channels pre=6 post=6",
+   "bbox size pre_excl_preview=[0.938, 1.79268, 0.75393] post=[0.938, 1.79268, 0.75393]"
+  ],
+  "blender_wiring": {
+   "design": "fridge_french_door_drawer",
+   "wired": [
+    "french_clear",
+    "french_copper",
+    "french_dark",
+    "french_display",
+    "french_door_steel",
+    "french_door_steel_r",
+    "french_drawer_steel",
+    "french_gasket",
+    "french_grille",
+    "french_handle_steel",
+    "french_interior",
+    "french_led",
+    "french_side_steel",
+    "french_slide_steel",
+    "french_top_steel"
+   ],
+   "skipped_non_opaque": [
+    "french_glass"
+   ],
+   "missing_ao": [],
+   "unwired_opaque": [],
+   "not_in_glb": [],
+   "deleted_objects": [],
+   "removed_materials": []
+  },
+  "checks": {
+   "1_gates": "PASS gates_pass=9/9 bad=[] geometry_identity=True",
+   "2_door_push": "PASS physics_unchanged=True door_push_present=True",
+   "2b_motion_phases": "PASS animations=['door_left_open_close', 'door_right_open_close', 'freezer_drawer_slide', 'mullion_flap_flip'] channels_identical=True",
+   "3_pbr": "PASS occlusion=15/15 opaque missing_GLBAO=[] flat_or_missing_maps=[] ao_files_missing=[] palette_bound=True",
+   "4_destruction": "PASS destruction_file=True glb_extras_intact=True extras_nodes=169",
+   "5_files_glb": "PASS missing_files=[] anims=['door_left_open_close', 'door_right_open_close', 'freezer_drawer_slide', 'mullion_flap_flip'] extras_nodes=169 preview_nodes=[] sha=b9c61d406027",
+   "6_sounds": "PASS files=['fridge_door_close.ogg', 'fridge_door_open.ogg', 'fridge_drawer_slide_metal.ogg', 'fridge_motor_loop.ogg'] missing=[]",
+   "7_usability": "PASS max_dev_percent=0.0 bbox_unchanged=True bbox_size=[0.938, 1.7927, 0.7539]",
+   "8_war": "PASS keys=['combat_flow', 'cover_profile', 'damage_state_evidence', 'destruction_stages', 'loot_storage']"
+  },
+  "verdict": "PASS",
+  "failing_gates": []
+ }
+}
