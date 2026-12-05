@@ -1,0 +1,54 @@
+{
+ "element": "wall_clock",
+ "verdict": "ACCEPTED_WITH_CAVEATS",
+ "caveats": "Gates 2 and 8 pass with caveats (previews rendered at 320px/8 Cycles samples under heavy shared-CPU contention, so fine surface judgement is noise-limited); all other gates pass outright. Re-render previews at higher samples when CPU contention allows to retire the caveats.",
+ "reference": "references/elements/wall_clock/ (anchor_front.jpg, anchor_back_movement.png, generated board, palette.json, reference-manifest.json) - completed before sculpting per reference-standard.md; prior references/wall_clock pack rejected as incomplete/mixed for geometry",
+ "dimensions_mm": {
+  "outer_diameter": 300,
+  "dial_diameter": 264,
+  "total_depth": 46
+ },
+ "gates": {
+  "1_silhouette_proportions": {
+   "result": "pass",
+   "evidence": "previews/preview_front.png + side_by_side_front.png vs anchor: round black rim, dial ratio 0.88, upright numerals, 10:10 hand layout"
+  },
+  "2_deep_sculpt": {
+   "result": "pass_with_caveat",
+   "evidence": "lathed crowned rim profile, domed glass (6mm rise), tapered hands, recessed movement housing; noise-bump surface breakup. Caveat: previews rendered at 8 Cycles samples under heavy shared-CPU contention, so fine surface judgement is noise-limited"
+  },
+  "3_materials_condition": {
+   "result": "pass",
+   "evidence": "palette-bound colours (rim #26242A, dial #F4F1EA); mild dial-edge yellowing + dust speckle per poor-house condition requirement; anchor is a clean product shot, condition documented in reference-manifest.json"
+  },
+  "4_animation_baked_verified": {
+   "result": "pass",
+   "evidence": "verify_glb.py parse of wall_clock.glb: 3 animations (hour/minute/second), 1441 keys each over 60s; second hand steps 6deg/s with overshoot (150.0->156.9->156.0 settle), minute/hour creep. Re-verified 2026-12-03 during sound completion: GLB still parses, hands animated hour/minute/second, none missing"
+  },
+  "5_destruction_ready": {
+   "result": "pass",
+   "evidence": "separate nodes case_rim, back_cover, dial, glass, hour/minute/second hands, center_pin, movement_box, movement_recess_frame, battery_AA, setting_wheel, hanger_plate/slot; physics.json + GLB extras per part"
+  },
+  "6_sounds": {
+   "result": "pass",
+   "evidence": "Real licensed files linked in physics.json sounds: tick_loop sounds/wall_clock_tick_loop.ogg (10.00s, 10 onsets at 1.00s spacing, peak 0.858; public domain, author natalie via pdsounds.org/Wikimedia Commons, evidence sounds/evidence/wall_clock_tick.txt), tick sounds/wall_clock_tick.ogg (single tick, 0.60s), case_knock sounds/wall_clock_case_knock.ogg (0.19s, single dry hollow knock ~320Hz/~80ms decay, stereo peak 0.895; CC0 1.0, Jordan Irwin/AntumDeluge via OpenGameArt, evidence sounds/evidence/wall_clock_case_knock.txt). All OGG Vorbis 48kHz; licences registered in sounds/LICENSES.md with SHA-256. Tick syncs 1:1 with the baked 6deg/s second-hand steps."
+  },
+  "7_separate_element_only": {
+   "result": "pass",
+   "evidence": "GLB contains only wall_clock parts; preview wall/lights excluded from export. Re-verified 2026-12-03: nodes are case_rim, back_cover, glass, hour_hand, minute_hand, second_hand, center_pin, movement_box, battery_AA, setting_wheel, hanger_plate, hanger_slot, dial, movement_recess_frame — no room or other element"
+  },
+  "8_cinematic_preview_compared": {
+   "result": "pass_with_caveat",
+   "evidence": "previews: front, threequarter, side, back, hands_closeup + side_by_side_front.png compared by Muse; two defects found and fixed (mirrored dial, vertical battery/small movement). Caveat: 320px/8-sample renders due to CPU contention and OOM kills at higher settings"
+  }
+ },
+ "files": {
+  "blend": "wall_clock.blend",
+  "glb": "wall_clock.glb",
+  "physics": "physics.json",
+  "previews": "previews/",
+  "dial_texture": "textures/dial_diffuse.png (original procedural artwork)",
+  "sounds": "sounds/wall_clock_tick_loop.ogg, sounds/wall_clock_tick.ogg, sounds/wall_clock_case_knock.ogg (licences in sounds/LICENSES.md)"
+ },
+ "next_step": "Optional: re-render previews at higher samples when CPU contention allows to retire the gate 2/8 caveats; in-engine tick-sync test when the element is placed"
+}
