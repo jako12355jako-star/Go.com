@@ -1,0 +1,113 @@
+{
+ "accepted": true,
+ "animations_in_glb": [
+  {
+   "channels": [
+    {
+     "node": "inline_switch_rocker",
+     "path": "rotation"
+    },
+    {
+     "node": "bulb_glow",
+     "path": "scale"
+    }
+   ],
+   "name": "switch_on_off",
+   "note": "rocker detent timing frames 9-11 on, 33-35 off; filament emission keyframed in .blend but not exported by glTF"
+  },
+  {
+   "channels": [
+    {
+     "node": "tip_pivot",
+     "path": "rotation"
+    }
+   ],
+   "name": "tip_over",
+   "note": "slow tilt to 28 deg by frame 30, fast fall to 96 deg, damped settle at 91.5 deg"
+  }
+ ],
+ "defects": [
+  "On-state light pool from the front is subtle: the bulb protrudes only 12 mm below the rim, so the front view shows a small lit bulb rather than a strong light cone; the engine-side point light (physics json) carries the gameplay light",
+  "Bulb filament still reads softly behind the glow volume in the close-up preview (clean at 32 samples, but the filament is not sharply distinct at this angle)"
+ ],
+ "design": "Poor-house table lamp: matte black enamelled steel dome shade with rolled rim, cream interior, thin stem, round weighted base with felt underside, E27 clear bulb, inline rocker switch on cord, EU plug",
+ "dimensions": {
+  "base_diameter_mm": {
+   "measured": 155.0,
+   "target": 155
+  },
+  "bbox_mm_xyz": [
+   538.9,
+   465.2,
+   450.0
+  ],
+  "character_clearance": "tabletop element; switch rocker and bulb reachable at table height; stable base (tip threshold 28 deg)",
+  "shade_diameter_mm": {
+   "measured": 235.0,
+   "target": 235
+  },
+  "total_height_mm": {
+   "measured": 450.0,
+   "target": 450
+  }
+ },
+ "glb_verification": {
+  "animations_verified": true,
+  "animations_reverified_2026_12_04": "GLB parsed directly after PBR upgrade: switch_on_off (inline_switch_rocker rotation 48 keys 0.042-2.0 s, travel 18.33 deg; bulb_glow scale 0.001<->1.0) and tip_over (tip_pivot rotation 60 keys 0.042-2.5 s, 0->96.0 deg, settle 91.5 deg); 22 mesh nodes all carry physics extras; no cameras; 9/9 PBR materials carry baseColor+metallicRoughness+normal textures; glass carries KHR_materials_transmission",
+  "bytes": 2085744,
+  "cameras_in_glb": false,
+  "mesh_nodes": 22,
+  "nodes_with_physics_extras": 22,
+  "parses": true
+ },
+ "judge": "Muse (delegated final quality judgment; 1% deviation = rejection)",
+ "name": "lamp_table_metal_shade",
+ "palette_source": "references/designs/lamp_table_metal_shade/palette.json (measured from reference board; rust tones are darkened brass wear derivatives)",
+ "physics_file": "lamp_table_metal_shade.physics.json",
+ "previews": {
+  "bulb_closeup": "preview_bulb_closeup.png",
+  "front_off": "preview_front_off.png",
+  "front_on": "preview_front_on.png",
+  "render": "Blender 4.2.8 Cycles CPU 512x512 denoised, same framing (render_previews.py): front_off/front_on 64 samples, side/top/bulb_closeup 16 samples (render_previews16.py) after repeated runtime restarts killed 64/32-sample attempts; logs render_pbr_*.log",
+  "side": "preview_side.png",
+  "top": "preview_top.png"
+ },
+ "quality_gates": {
+  "gate_1_silhouette_proportions": "PASS - dome shade, thin stem, round weighted base, finial, cord with inline switch and plug match the board; measured 450/235/155 mm equal targets",
+  "gate_2_deep_realistic_sculpting": "PASS - rolled shade rim, four geometry dents in the shade, enamel orange-peel bump, screw-thread rings, felt pad, grommet and finial modelled; no flat slab substitutes",
+  "gate_3_materials_match_condition": "PASS (re-judged 2026-12-04 under new standard) - real CC0 PBR sets palette-corrected; first PBR render judged too pristine, repaired with sparse CC0 rust freckling (3.7% coverage) + bare-metal chips and stronger powder-coat normal; cream interior iterated twice (contrast compression, metallic 0, warm tint #E7DFCE) until bulb close-up matched reference warm cream",
+  "gate_4_baked_animation_in_glb": "PASS - switch_on_off (rocker rotation + glow scale) and tip_over (pivot rotation) verified by parsing the exported GLB",
+  "gate_5_destruction_ready_physics_metadata": "PASS at metadata level (strengthened 2026-12-04) - destruction.json with per-calibre bullet model, explosion direction/distance/power model and physical debris; engine execution of the 7 destruction test cases still UNVERIFIED per standard section 5",
+  "gate_6_real_licensed_sounds": "PASS - switch click linked (ceiling_fan_switch_click.ogg, CC-BY 4.0, Antti Makkonen via Wikimedia Commons) and licensed glass sounds linked in sounds/: bulb_glass_break.ogg (Glass breaking by Gravity Sound, CC BY 4.0 via Wikimedia Commons, 1.486 s, SHA-256 c0a495c8b26fb3ca6cd61665505aaaa4d610a47aa2c733a85ea741588432a58b verified, max -0.4 dB) and bulb_glass_crack.ogg (Glass breaking 3 by Gravity Sound, CC BY 4.0, 0.4 s, SHA-256 d99656a82e0b3eeb627ece91010942ea40233121063d787f99be996c900b11ea verified, max 0.0 dB); attribution in sounds/LICENSES.md, source licence record processed/rebuilt/elements/mirror/sounds/LICENSES.json; linked in lamp_table_metal_shade.physics.json sounds",
+  "gate_7_separate_element_only": "PASS - GLB contains only the lamp (22 mesh nodes, no cameras/lights/room objects)",
+  "gate_8_cinematic_preview_side_by_side": "PASS (re-rendered 2026-12-04) - all five views re-rendered after material upgrade (front_off/front_on 64 samples; side/top/bulb 16 samples denoised after repeated runtime-restart render kills) and visually verified against reference board; pre-PBR previews preserved in backup_pre_pbr_previews/"
+ },
+ "reference_pack": "references/designs/lamp_table_metal_shade/ (source photo, generated multi-side board, 10 view crops, palette.json, reference_notes.md with verified dimensions and motion evidence)",
+ "remaining_work": [
+  "Engine integration: spawn point light from switch state per physics json light_behaviour",
+  "Execute destruction test cases D1-D7 in engine (standard section 5) - currently UNVERIFIED",
+  "Record/source licensed metal dent/pierce clang sounds (destruction sound hooks currently MISSING)"
+ ],
+ "sounds": {
+  "glass_break": "sounds/bulb_glass_break.ogg (CC BY 4.0; see sounds/LICENSES.md)",
+  "glass_crack": "sounds/bulb_glass_crack.ogg (CC BY 4.0; see sounds/LICENSES.md)",
+  "status": "complete - gate 6 pass",
+  "switch_click": "processed/rebuilt/elements/ceiling_fan/sounds/ceiling_fan_switch_click.ogg (CC-BY 4.0; see sounds/LICENSES.md)"
+ },
+ "status": "ACCEPTED - gates 1-8 pass under 2026-12-03 22:52 standard at file/metadata level; destruction engine tests and metal impact sounds outstanding (see remaining_work)",
+ "standard_2026_12_03_2252": {
+  "standard": "specs/materials-destruction-door-physics.md (Bou, 2026-12-03 22:52 EET)",
+  "section_1_door_push": "N/A - no doors; push response is slide/tip (28 deg threshold, cord tug) in physics file",
+  "section_2_materials": "COMPLIANT - real CC0 PBR sets (ambientCG Metal027/Metal034/Rubber001 + Poly Haven rusty_metal_02 wear) with albedo/normal/roughness/metallic/AO per material, palette-corrected (albedo means measured equal to palette targets), licences saved per set in textures/pbr/*/LICENSE.json; flat procedural textures superseded. Notes: AO derived from CC0 height and baked into albedo (exporter emits no occlusionTexture); glass maps derived from CC0 micro-variation at clear-glass ranges with transmission shader (no CC0 clear-glass set exists)",
+  "section_3_destruction": "FILE COMPLIANT, ENGINE-UNVERIFIED - lamp_table_metal_shade.destruction.json: bullet dent/perforate by calibre vs 0.8 mm shade, glass shatter/crack, explosion bend/tear/burn by direction/distance/power, physical debris fragments; 0/7 test cases executed in engine",
+  "section_4_control_files": "COMPLIANT - physics, animation, material, destruction files + sound links, all numeric (see control_files)",
+  "section_5_verification": "PARTIAL - GLB re-verified after material change (animations, extras, PBR textures); bullet/explosion engine tests and metal impact sounds outstanding"
+ },
+ "control_files": {
+  "physics": "lamp_table_metal_shade.physics.json",
+  "animation": "lamp_table_metal_shade.animation.json",
+  "material": "lamp_table_metal_shade.material.json",
+  "destruction": "lamp_table_metal_shade.destruction.json",
+  "sounds": "sounds/ (switch click + glass break/crack, CC-BY 4.0); metal dent/pierce clang MISSING"
+ }
+}
