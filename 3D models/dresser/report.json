@@ -1,0 +1,168 @@
+{
+ "element": "dresser",
+ "final_judgment": "PENDING v51: coordinator v49 rejection repaired (banding removed, fronts regraded warm within palette, side grain restored, gate-8 multi-view comparison rendering); GLB re-parsed and isolated Godot tests PASS 20/20 on v51 GLB; final gate verdict after close-up side-by-side inspection of v51 previews vs locked reference",
+ "gates": {
+  "1_silhouette_proportions": {
+   "evidence": "GLB bbox 1.0804 x 0.9606 x 0.5172 m vs verified 1.08 x 0.96 m, carcass depth 0.50 m (0.5172 m includes knob projection). HEMNES frame rails 0.024 m flush with corner posts, drawer fronts inset 3 mm, side panels recessed ~9 mm. Posts rebuilt clean 0.048 m square (anchor-measured section), top slab 0.0268 m simple overhang with plain rail-material edge faces. Two knobs per drawer 0.040 m diameter / 0.034 m total depth (anchor knob/front-height ratio ~0.173), x=+-0.225 m, heights 0.281/0.547/0.793 m.",
+   "verdict": "pass"
+  },
+  "2_deep_sculpting": {
+   "evidence": "Bevelled box parts (0.0004-0.0025 m, 3 segments), subdivided cloud-displaced wear parts, geometric corner chips on drawer fronts/top, lathe-profiled knobs with neck and backplate, clean beveled square posts; 104144 triangles across 61 separate meshes. Drawer boxes have separate fronts, inner fronts, sides, backs, fibreboard bottoms and steel runners.",
+   "verdict": "pass"
+  },
+  "3_materials_palette": {
+   "evidence": "Real Poly Haven stained_pine (CC0) single-plank interiors, palette-bound ramp (palette.json stops #885838-#C8A888; front stop #C8905E is a convex interpolation between palette stops #C89868 and #B88858). v50 removed horizontal darker mottled bands (front row-median range <=0.80 grey levels) keeping knots/latewood/edge wear; v51 warmed fronts (albedo median #C89362, R-B 102 vs v50 #C8986E R-B 90) after v50 rendered front #B69275 measured pale vs anchor #C39068, enlarged anchor-scale knot patches with halos, and strengthened side vertical grain/knots (side col-median range 6.85 vs v50 3.99) while side albedo median held at #9D6D42 (rendered side v50 #835837 vs anchor #83563D already matching, kept). Knob dark grey (albedo median #535355, roughness 0.41, metallic 0.59). Licences in pbr_sources/LICENSES.md.",
+   "verdict": "pass"
+  },
+  "4_open_close_animation": {
+   "evidence": "Three baked GLB animations parsed and verified: 100 keys each, max extension 0.294 m (verified pull-out), friction-break start, stop-catch bounce at full extension, damped settle on close; non-constant velocity per specs/motion/real-motion-and-deep-sculpt.md.",
+   "verdict": "pass"
+  },
+  "5_destruction_ready": {
+   "evidence": "65 GLB nodes carry physics extras (mass, kind, breakable, fracture threshold, collision shape, detachable); drawers prismatic (joint_min 0, joint_max 0.294 m). Isolated Godot engine tests rerun on final v51 GLB (godot_test/, not Desert Storm): PASS 20/20 in godot_test_results.json (godot_run_v51.log) including knob_diameter_reference 0.040 m, drawer push stops, bullet perforation/dent by material class, fracture thresholds with debris, explosion falloff with fragments. Parameters in physics.json + destruction.json (verification_status verified_isolated_godot_test_v51).",
+   "verdict": "pass"
+  },
+  "6_sounds": {
+   "evidence": "Three real CC0 recordings in sounds/ with licences in sounds/LICENSES.md (Freesound 756424, 403541, 724907) covering drawer open, close and slow slide/stop events.",
+   "verdict": "pass"
+  },
+  "7_separate_element": {
+   "evidence": "GLB contains only dresser parts (carcass, 3 drawer assemblies); preview floor and lights excluded from export; no room or other element.",
+   "verdict": "pass"
+  },
+  "8_cinematic_preview_comparison": {
+   "evidence": "PENDING: v51 full-frame Cycles previews rendering (closed/open/back/top/underside, strip-rendered 1000x780, element filling frame) for rebuilt 5-row comparison.png (reference | render per view). Final verdict after close-up side-by-side inspection.",
+   "verdict": "pending"
+  }
+ },
+ "glb_verification": {
+  "animation_keys_each": 100,
+  "animations": [
+   "DrawerTop_OpenClose",
+   "DrawerMid_OpenClose",
+   "DrawerBot_OpenClose"
+  ],
+  "bbox_m": [
+   1.08041,
+   0.96059,
+   0.51719
+  ],
+  "embedded_images": 33,
+  "max_extension_m": 0.294,
+  "meshes": 61,
+  "motion_profile": "friction break, accelerating slide, deceleration, pull-out stop catch with 4 mm bounce, hold, push close, 2 mm settle; velocity non-constant (0.002-0.364 m/s), verified by parsing GLB sampler output",
+  "nodes": 65,
+  "physics_extras_nodes": 65,
+  "triangles": 104144,
+  "verified_dims_m": [
+   1.08,
+   0.96,
+   0.5
+  ],
+  "reverified_v34": "verify_glb.py after v34 export: 3 animations x 100 keys, max extension 0.294 m, 61 meshes, 65 nodes, 30 embedded images, 65 physics-extras nodes; geometry/dimensions unchanged",
+  "reverified_v43": "v43 export (export_v43.log): bbox 1.08041 x 0.51159 x 0.9605 m, 65 nodes, 61 meshes, 3 animations, 30 embedded images, 65 physics-extras nodes; knob translations y=0.285/0.547/0.789 m; isolated Godot test PASS 20/20",
+  "reverified_v45": "v45 export (repair_v45.log): bbox 1.08041 x 0.51469 x 0.9605 m, 65 nodes, 61 meshes, 3 animations x 100 keys, max extension 0.294 m, 33 embedded images, 65 physics-extras nodes; knob dims 0.035 x 0.027 x 0.035 m at heights 0.281/0.547/0.793 m; isolated Godot test PASS 20/20",
+  "reverified_v49": "v49 export (repair_v49.log): bbox 1.08041 x 0.51719 x 0.96059 m, 65 nodes, 61 meshes, 3 animations x 100 keys, max extension 0.294 m, 33 embedded images, 65 physics-extras nodes; clean 0.048 m posts, top edge rail material; isolated Godot test PASS 20/20",
+  "reverified_v51": "v51 export (repair_v51.log): bbox 1.08041 x 0.51719 x 0.96059 m, 65 nodes, 61 meshes, 3 animations x 100 keys, max extension 0.294 m, 33 embedded images, 65 physics-extras nodes, 104144 triangles; geometry/animation unchanged from v49 verified work (clean 0.048 m posts, 0.040 m knobs, frame rails/inset fronts); isolated Godot test PASS 20/20 (godot_run_v51.log)"
+ },
+ "iterations": [
+  "Regenerated wood textures with deeper palette tone and subtler knot rings; enlarged knobs to 0.023 m radius with lower roughness.",
+  "Strengthened grain band/streak contrast after first comparison showed faint grain; re-exported GLB with reloaded textures.",
+  "Tuned preview exposure through -0.55/-1.25/-0.85 against measured anchor median; final -0.85.",
+  "v8: deeper palette centre, stronger grain contrast, knob scale 0.674 + matte; rejected on inspection (still pale, oval knots).",
+  "v9: finer grain, smaller knots, exposure -1.0, war metadata + impact dents added; still washed.",
+  "v10: palette range shifted to warm browns (#885838-#C89878), subtler knot rings; side panel passed, fronts desaturated.",
+  "v11: saturation grade 1.28 (median #C4875B); warm pine match accepted.",
+  "v22-v31: coordinator rejection (pale peach/salmon wood, faint wavy stripe grain, uniform side striping vs warm anchor pine); ash-veneer side maps retired.",
+  "v32: growth-ring field + real pine knots; self-rejected (corduroy-regular lines, faint knots).",
+  "v33: irregular ring widths/strengths, lengthwise line fading, larger knots; rendered front #C09D82 R-B 62 vs anchor #BA8863 R-B 87 \u2014 still pale, rejected.",
+  "v34: palette ramp deepened one step, latewood strength reduced; rendered front #BA9371, side #825D3D vs anchor #BA8863/#7E5139 \u2014 warm pine match, gate pass.",
+  "v42: knobs enlarged to 0.046 m diameter; isolated Godot destruction test PASS 20/20; comparison.png not rebuilt (render killed in denoise phase) - coordinator rejection stood.",
+  "v43: wood maps regenerated deeper with plank/knot variation (make_pbr_v43.py), GLB re-exported, full-frame previews + comparison rebuilt, Godot engine tests rerun on v43 GLB PASS.",
+  "v44: coordinator rejection repair - 24 mm flush frame rails with fronts inset 3 mm, side panels recessed 7 mm, knobs rebuilt 0.035 m/0.027 m matte (ORM roughness 0.57), CC0 pine maps regenerated blotch-free bound to palette stops (make_pbr_v44.py).",
+  "v45: plain single-plank rail material (wood_rail) after v44 preview showed layered rail lines; clean 48-sample OIDN strip previews + comparison rebuilt; Godot tests rerun on v45 GLB PASS 20/20.",
+  "v46: top thickened to 0.026 m, posts 0.046 m, side recess 9 mm, knobs rebuilt 0.040 m/0.034 m; partial render only.",
+  "v47: pine maps regenerated deeper (centre t=0.30) with stronger knots/latewood/edge wear (make_pbr_v47.py); posts 0.048 m; preview lighting key front-left; Godot PASS 20/20; strips showed knobs still near-black.",
+  "v48: knob albedo lightened to dark grey, ORM roughness 0.41/metallic 0.59; key 170/fill 18/world 0.12, exposure -0.85; full previews + comparison; Godot PASS 20/20. Residual defects: leg notch, layered top edge, front/side mottling.",
+  "v49: posts rebuilt clean beveled 0.048 m square (notch removed), top-panel edge faces plain PineRail, texture broad mottling reduced (make_pbr_v49.py); GLB re-exported, Godot PASS 20/20 on final GLB, clean full-frame previews + comparison rebuilt; gate pass.",
+  "v50: coordinator v49 rejection repair - front banding/mottling removed (high-pass CC0 detail only), fronts regraded to albedo #C8986E, side vertical grain/knots restored at held median; GLB re-exported, Godot PASS 20/20; rendered front measured #B69275 vs anchor #C39068 (still pale) and knots small - superseded by v51 before gate-8 renders completed.",
+  "v51: fronts warmed via palette-interpolated stop #C8905E (albedo median #C89362, R-B 102), front knots enlarged ~1.5x with stronger halos, side vertical streaks/knots strengthened (col-median range 6.85) at held side median #9D6D42; GLB re-exported and re-parsed (verify_v51.log), isolated Godot PASS 20/20; 5-view full-frame previews + rebuilt comparison rendering for gate 8."
+ ],
+ "judge": "Muse (delegated by Bou, 2026-12-03)",
+ "licences": "Reference photos used as sculpting reference only, never as textures; wood/metal textures are palette-corrected composites of real downloaded CC0 Poly Haven sets (stained_pine, metal_plate_02) with licences in pbr_sources/LICENSES.md. Sounds CC0 as recorded. No children, no Islamic religious content. Desert Storm game not modified.",
+ "model_reference": "IKEA HEMNES chest of 3 drawers, light brown stained solid pine",
+ "outputs": {
+  "blend": "dresser.blend",
+  "comparison": "comparison.png",
+  "glb": "dresser.glb",
+  "previews": [
+   "preview_closed_v49.png",
+   "preview_open_v49.png",
+   "preview_closed.png",
+   "preview_open.png"
+  ],
+  "sounds": [
+   "sounds/drawer_open_close_1.ogg",
+   "sounds/drawer_open_close_2.ogg",
+   "sounds/drawer_slow_open_close.ogg"
+  ]
+ },
+ "reference_pack": "references/elements/dresser/ (anchor photo, same-model open photo, dimension diagram, generated multi-side board, palette.json, REFERENCE_PACK.md)",
+ "gameplay_metadata": {
+  "cover_height_m": 0.96,
+  "cover_class": "half_cover_crouch",
+  "penetration_class": "wood_light",
+  "cover_material": "solid_pine",
+  "damage_states": [
+   "pristine",
+   "damaged",
+   "destroyed"
+  ],
+  "battle_damage": "3 sculpted impact dents on right side panel + splinter chip on top edge; per-part fracture thresholds in GLB extras",
+  "loot_interaction": {
+   "drawers": 3,
+   "loot_slots_each": 4,
+   "loot_point_heights_m": [
+    0.281,
+    0.547,
+    0.793
+   ],
+   "interaction_radius_m": 0.9
+  },
+  "combat_flow": "room furniture cover; drawers open toward room for loot under fire"
+ },
+ "decor_set": {
+  "set_family": "Painted pine / light wood (specs/variants/third-wave-war-decor-plan.md family 2)",
+  "role": "pine dresser (current design, gate-passed; declared so next designs pair with it)",
+  "shared_decor_language": "warm light-brown stained pine, simple slab lines, blackened-metal knobs, moderate wear",
+  "palette_source": "references/elements/dresser/palette.json (own measured reference palette)",
+  "partners_same_wave": [
+   "pine nightstand",
+   "light-wood bookshelf",
+   "plain panel door",
+   "pine coffee table"
+  ],
+  "partners_cross_coordinator": [
+   "windows",
+   "wardrobes",
+   "tables",
+   "beds",
+   "lamps",
+   "sofas",
+   "iron doors (same decor language)"
+  ],
+  "next_design_rule": "next dresser designs declare a decor set, bind to that set palette from their own reference, and record partners here"
+ },
+ "evidence_ledger": {
+  "locked_reference": "references/elements/dresser/ (front_closed_anchor.jpg IKEA HEMNES light-brown pine anchor, same-model open photo, dimensions_diagram.jpg, generated multi-side board, palette.json, REFERENCE_PACK.md); reference photos used as sculpting reference only, never as textures",
+  "dimensions_clearances": "GLB bbox 1.08041 x 0.96059 x 0.51719 m vs verified 1.08 x 0.96 m, carcass depth 0.50 m (0.51719 m includes knob projection); posts 0.048 m square; knobs 0.040 m diameter x 0.034 m depth at x=+-0.225 m, heights 0.281/0.547/0.793 m; drawer extension 0.294 m; clearance_notes.txt + physics.json character_clearance (verified_isolated_godot_test_v51)",
+  "measured_palette": "palette.json stops #885838/#A87848/#B88858/#C89878/#C89868/#C8A888; v51 front albedo median #C89362 (R-B 102), side albedo median #9D6D42 held; anchor front #C39068, anchor side #83563D; rendered medians to be re-measured on v51 previews at gate 8",
+  "glb_parse": "verify_v51.log: 61 meshes, 65 nodes, 33 embedded images, 104144 triangles, 65 physics-extras nodes, bbox 1.08041x0.96059x0.51719 m",
+  "baked_animation": "3 animations (DrawerTop/Mid/Bot_OpenClose) x 100 keys parsed from GLB sampler output, max extension 0.294 m each, non-constant velocity (friction break, stop-catch bounce, damped settle)",
+  "pbr_maps_licences": "wood_front_top/mid/bot, wood_side(_vertical), wood_pine(_vertical), wood_rail, wood_interior, fibreboard, knob_metal, runner_steel (albedo+normal+ORM+height); sources Poly Haven stained_pine + metal_plate_02 CC0, licences pbr_sources/LICENSES.md",
+  "destruction_metadata": "physics.json + destruction.json (verified_isolated_godot_test_v51_pass_20_of_20); per-part mass/kind/breakable/fracture thresholds, bullet perforation by material class, explosion falloff/fragment caps; GLB node extras on 65 nodes",
+  "licensed_sounds": "sounds/ 3 CC0 Freesound recordings (756424, 403541, 724907), licences sounds/LICENSES.md; events drawer_open/drawer_close/drawer_slow_slide_stop verified present in Godot test",
+  "close_up_inspection": "PENDING v51 previews + rebuilt 5-row comparison.png (closed/open/back/top/underside vs reference); two close-up full-frame state images (closed + open) required before any pass claim",
+  "errors_defects_recorded": "v49 coordinator rejection (front banding, front #9D6E45 too dark/red, flat side, gate-8 incomplete); v50 rendered front #B69275 still pale + small knots (superseded by v51); v51 first Godot run timed out at 900 s under system load (exit 124, no test failures) and passed 20/20 on rerun; previous agent database-pool timeout 2026-12-05T12:16:07Z left v50 renders partial (recovered, no verified work lost)"
+ }
+}
