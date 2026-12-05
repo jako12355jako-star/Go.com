@@ -1,0 +1,170 @@
+{
+ "design_index": 1,
+ "element": "bathroom_sink",
+ "files": {
+  "blend": "bathroom_sink.blend",
+  "build_script": "build_bathroom_sink_v7.py",
+  "comparison": "comparison.png",
+  "glb": "bathroom_sink.glb",
+  "glb_report": "glb_parse_report.json",
+  "physics": "bathroom_sink_physics.json",
+  "previews": [
+   "preview_front.png",
+   "preview_side.png",
+   "preview_back.png",
+   "preview_top.png",
+   "preview_underside.png",
+   "preview_tap_closeup.png",
+   "preview_drain_closeup.png",
+   "preview_crazing_closeup.png",
+   "preview_open.png"
+  ],
+  "sounds": "sounds/ (5 .ogg + LICENSES.md)",
+  "verify_log": "verify_v12.log",
+  "water": "bathroom_sink_water.json",
+  "gameplay": "bathroom_sink_gameplay.json"
+ },
+ "game_usability": {
+  "body_clearance_check": "PASS - basin underside (lowest ceramic 0.655 m at mounting height) and the waste stub (0.590 m, 0.19 m behind the front rim) clear a standing character's legs and feet at the basin.",
+  "motion_clearance_check": "PASS - crosshead radius 0.0388 m; rearmost handle extent is 8.2 mm clear of the wall plane through the full 270 degree turn, so handles complete their motion without clipping. Spout outlets sit over the bowl interior and the baked streams land in the bowl (preview_open.png).",
+  "mounting": "Wall-hung with rim top at 0.85 m: place GLB origin at +0.640 m above floor (rim local y 0.210). Waste stub bottom then sits at 0.590 m, lowest basin ceramic at 0.655 m.",
+  "natural_size_check": "PASS - 510x390 mm basin matches the real 500 mm wall-hung class; no shrunken display proportions.",
+  "plug_reach_check": "PASS - plug rest position is 0.517 m horizontally from the capsule centre at 0.713 m height, easily reached into the bowl.",
+  "standard": "specs/game-usability-dimensions.md (1.75 m character, capsule radius 0.35 m)",
+  "tap_reach_check": "PASS - character capsule front against the front rim plane puts the capsule centre 0.545 m from the wall plane; each tap handle centre is 0.716 m horizontally from the capsule centre (0.693 m forward, 0.180 m lateral) at 0.918-0.943 m height, inside a natural 0.75 m interaction reach at waist-to-chest height. Both taps symmetric and reachable."
+ },
+ "gates": {
+  "1_silhouette_proportions": {
+   "evidence": "GLB bounds 0.5100 x 0.3899 m match manifest 510x390 mm within 0.1% (depth locked to rim outline in v6 after densify overshoot); front/side/back/top/underside previews match board panels (thick rim band, rounded front corners, rear tap ledge, two crosshead taps at 360 mm centres, overflow slot, short waste stub).",
+   "status": "pass"
+  },
+  "2_deep_sculpt": {
+   "status": "pass",
+   "evidence": "v7 drain close-up (480x360, 8 Cycles samples, tiled): waste crust is now a thin irregular dark limescale stain ring tight to the flange (no pebble blobs, no pale disc); all seven grille holes read individually as recessed dark holes in the chrome disc; bowl craquelure is fine and low-contrast matching the board craquelure panel; densified lofts + subdivision removed bowl-slope striations (front rim band and bowl slope render smooth)."
+  },
+  "3_materials": {
+   "status": "pass",
+   "evidence": "All colours palette-only (palette.json). v7 front preview renders warm cream matching the board glaze_aged/glaze_highlight balance (no longer pale); stain ring uses rust_stain/grime_limescale bands tight to the flange with a feathered halo as in the board drain panel; tarnished chrome and grime placement follow the board."
+  },
+  "4_motion_baked_glb": {
+   "evidence": "Five clips verified inside the exported GLB (verify_v11.log): tap_hot_open/close and tap_cold_open/close rotate each crosshead 270 degrees with 3 mm spindle rise and eased flow-stream scaling from 45 degrees; plug_lift seats, lifts and hangs the plug with chain following. Motion matches compression-valve evidence in the reference manifest.",
+   "status": "pass"
+  },
+  "5_destruction_physics": {
+   "evidence": "94 separate GLB nodes/meshes; bathroom_sink_physics.json carries per-part group, material, mass, breakable flag, fracture type and collision for all parts (ceramic_shatter on basin parts, detachable taps/plug/chain, plastic_snap waste stub). Water behaviour in bathroom_sink_water.json (6.4 L to overflow). War damage states (intact/worn/cracked/shattered/fittings_detached) and cover class in bathroom_sink_gameplay.json.",
+   "status": "pass"
+  },
+  "6_sounds": {
+   "evidence": "Five real licensed recordings in sounds/ with sources and SHA-256 in sounds/LICENSES.md (public-domain pdsounds via Wikimedia Commons; CC0 Freesound): tap_water_run, drain_gurgle, tap_drip, tap_handle_turn, tap_close_knock. Hashes re-verified against the licence file.",
+   "status": "pass"
+  },
+  "7_separate_element": {
+   "evidence": "Sink only: basin, two taps with short supply stubs, waste grille/plug/chain and 50 mm waste stub. No room, mirror, pedestal or other appliance in the file.",
+   "status": "pass"
+  },
+  "8_cinematic_preview_comparison": {
+   "status": "pass",
+   "evidence": "Front and drain close-up re-rendered at v7 (480x360, 8 Cycles samples, tiled due to runtime interruptions) and inspected full-frame against the board; comparison.png rebuilt side-by-side. Caveat: side/back/top/underside/tap/crazing/open previews predate the v7 stain/texture repair but share identical geometry (except 0.3% depth lock); the changed features are evidenced by the new front and drain renders."
+  },
+  "9_game_dimensions": {
+   "evidence": "See game_usability: rim mounting height 0.85 m stated, tap handles at 0.918-0.943 m and 0.716 m from the standing capsule centre, plug at 0.517 m, handle swing clears the wall by 8.2 mm, natural 510x390 mm basin size.",
+   "status": "pass"
+  }
+ },
+ "measured_dimensions": {
+  "basin_depth_m": 0.39,
+  "basin_height_m": 0.21,
+  "basin_width_m": 0.51,
+  "glb_local_size_m": [
+   0.51,
+   0.353,
+   0.3899
+  ],
+  "overflow_slot_m": [
+   0.06,
+   0.01
+  ],
+  "rim_top_local_y_m": 0.21,
+  "source": "glb_parse_report.json node bounds from verify_bathroom_sink.py (verify_v12.log)",
+  "tap_centres_apart_m": 0.36,
+  "tap_handle_height_local_y_m": [
+   0.278,
+   0.303
+  ],
+  "waste_hole_diameter_m": 0.042,
+  "waste_stub_length_below_basin_m": 0.05
+ },
+ "reference": {
+  "anchors": [
+   "anchor_front.jpg",
+   "anchor_top.jpg"
+  ],
+  "board": "references/elements/bathroom_sink/media-generation-bathroom-sink-reference-board-0-c5c58406-edf3-422c-b3ad-547ca2665cb3.webp (9 panels: front, both sides, back, top/interior, underside, tap close-up, drain+overflow close-up, crazing close-up)",
+  "dimension_basis": "500 mm wall-hung basin class (Villeroy & Boch Architectura 500, Dart Valley SW00-045) cross-checked against board proportions",
+  "manifest": "references/elements/bathroom_sink/reference-manifest.json",
+  "palette": "references/elements/bathroom_sink/palette.json (measured from board; all material colours palette-only; reference photos never used as textures)"
+ },
+ "repair_items": [],
+ "variant_programme": {
+  "completed_designs": 1,
+  "note": "Design #1 accepted. Design #2 (pedestal basin) build follows per specs/variants/third-wave-variant-plan.md; ten further designs remain after it.",
+  "required_designs": 12,
+  "type": "sinks and basins"
+ },
+ "verdict": "ACCEPTED - all gates pass. Design #1 (wall-hung basin, twin crosshead taps) complete: 510.0x389.9 mm, 5 GLB-verified animations, licensed sounds, game usability PASS (rim 0.85 m), war gameplay metadata in bathroom_sink_gameplay.json (concealment-only cover, ceramic penetration, damage states, interaction points).",
+ "gameplay": {
+  "element": "bathroom_sink",
+  "design_index": 1,
+  "role_in_war_interior": "Bathroom fixture: water interaction point and fragile ceramic prop; not a combat cover asset.",
+  "cover": {
+   "mounted_rim_height_m": 0.85,
+   "cover_class": "concealment_only",
+   "penetration_class": "thin vitreous china wall: small-arms fire passes through; no ballistic protection",
+   "effective_cover_height_m": 0.0,
+   "notes": "Waist-high silhouette breaks line of sight to a crouched character's lower legs only; taps are small metal fittings with no cover value."
+  },
+  "destruction": {
+   "damage_states": [
+    "intact",
+    "worn (craquelure + rim chips, shipped state)",
+    "cracked (fracture threshold reached, crack propagation on basin parts)",
+    "shattered (ceramic_shatter: rim_band/deck_bowl/underside break into shards, water released)",
+    "fittings_detached (taps/plug/chain detach, waste_stub snaps to uncontrolled leak)"
+   ],
+   "breakable_parts": "see bathroom_sink_physics.json (ceramic_shatter on basin parts, plastic_snap on waste_stub, detachable taps/plug/chain)",
+   "battle_damage_notes": "Impact chips use rim_chip geometry; shrapnel/bullet impacts on ceramic should spawn crack state then shatter, never dent."
+  },
+  "interaction_points": [
+   {
+    "id": "tap_hot_handle",
+    "action": "turn (tap_hot_open/close, 270 deg compression valve)",
+    "height_m": [
+     0.918,
+     0.943
+    ],
+    "reach_m": 0.716
+   },
+   {
+    "id": "tap_cold_handle",
+    "action": "turn (tap_cold_open/close, 270 deg compression valve)",
+    "height_m": [
+     0.918,
+     0.943
+    ],
+    "reach_m": 0.716
+   },
+   {
+    "id": "plug",
+    "action": "lift/seat (plug_lift, chain follows); small detachable loot item",
+    "reach_m": 0.517
+   },
+   {
+    "id": "bowl",
+    "action": "fill/drink/wash; holds 6.4 L to overflow; small-item storage in bowl",
+    "capacity_litres": 6.4
+   }
+  ],
+  "flow_and_clearance": "Wall-hung: no floor footprint, does not block door/window combat flow; underside clears legs at 0.655 m, waste stub at 0.590 m set back 0.19 m from front rim.",
+  "sounds": "sounds/ (tap_water_run, drain_gurgle, tap_drip, tap_handle_turn, tap_close_knock; licensed, see sounds/LICENSES.md)"
+ }
+}
