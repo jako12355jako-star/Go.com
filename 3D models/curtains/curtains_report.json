@@ -1,0 +1,100 @@
+{
+ "dimensions_usability": {
+  "capsule_margin_per_side_m": 0.328,
+  "capsule_pass_centre": true,
+  "centre_opening_clear_width_m": 1.356,
+  "drop_m": 2.2,
+  "head_clearance_under_heading_m": 0.52,
+  "hem_clearance_m": 0.0702,
+  "ring_to_bracket_clearance_m": 0.0206,
+  "ring_to_finial_clearance_m": 0.0541,
+  "rod_axis_height_m": 2.3,
+  "rod_length_m": 2.1
+ },
+ "element": "curtains",
+ "gates": {
+  "1_silhouette_proportions": "PASS - pair of floor-length panels on light wooden rod, dark iron rings (9/panel), pinch-pleat heading, finials and brackets; proportions match board front/side/back panels and manifest dimensions (rod 2100mm, drop 2200mm, stack 330mm open)",
+  "2_deep_sculpt": "PASS - cloth is sculpted geometry with real fold waves (fold depth 129mm closed, 238mm open), separate heading/cloth/hem/stitches/fray meshes with morph targets; weave normal breakup; frayed hem geometry present. Not flat planes",
+  "3_materials_palette": "PASS after v12 repair - fabric regenerated at 2048px, v13 (gen_fabric_v13.py): larger denser rose clusters and deeper palette-bound contrast (palette.json colours only), judged against board print density, sun-fade and stain breakup retained; fabric UV vertical scale corrected (motifs were stretched 2x: V span 0.956 over 2.2m drop vs tile 1.15m; scaled x2 in blend and GLB, patch_glb_v12b_uv.py) so the print reads dense and round like the board; RodWood gained normal+roughness maps (was flat scalar). Remaining recorded gaps: Thread material scalar-only; no AO texture (Blender glTF path), noted in curtains_control.json",
+  "4_animation": "PASS - draw_open_close and sway baked in GLB and re-parsed 2026-12-05: leading ring reaches 0.9 at 2.042s, trailing rings sequential (onsets 0.417-1.875s), settle sway after open/close with sign change; sway hem lags cloth (zero-cross 0.875s vs 0.667s), amplitude grows toward hem (heading 0.6mm, hem 59.2mm). Non-constant speed per real-motion standard",
+  "5_destruction_physics": "PASS - 33 separate parts, all 33 with physics extras (mass, tear strength 45N, flammable, wind_drag, destruction mode tear_along_seams / splinter / bend_snap); per-element control file curtains_control.json carries numeric engine parameters",
+  "6_sounds": "PASS - real licensed files in element folder, verified 2026-12-05 (OGG Vorbis 48kHz, SHA-256 match sounds/LICENSES.md): curtains_draw_rings.ogg CC0 1.20s, curtains_ring_slide.ogg CC-BY 4.0 (WaveAdventurer) 2.60s, curtains_cloth_rustle.ogg CC-BY 3.0 (190042) 6.50s; evidence in sounds/evidence/curtains.txt",
+  "7_separate_element": "PASS - GLB node inventory is curtain_* only (33 nodes); no wall/window/room/other element. PreviewWall exists only in .blend and is outside export selection",
+  "8_cinematic_preview": "PASS - previews compared side-by-side with the reference board by the completion agent 2026-12-05 (closed front, open front, rings close-up, hem close-up re-rendered after v12 fabric; side/back retained from same geometry). Print now reads at board strength; rings dark iron on wood rod match board top-view panel"
+ },
+ "glb_evidence": {
+  "animations": {
+   "draw_open_close": {
+    "channels": 46,
+    "duration_s": 7.83,
+    "keys_per_channel": 188
+   },
+   "sway": {
+    "channels": 10,
+    "duration_s": 5.04,
+    "keys_per_channel": 121
+   }
+  },
+  "materials": {
+   "FabricBack": "baseColor 2048 + normal + MR",
+   "FabricFront": "baseColor 2048 + normal + MR",
+   "RingIron": "baseColor + normal + MR",
+   "RodWood": "baseColor + normal + MR (v12)",
+   "Thread": "scalar roughness 0.95 (stitch thread; recorded gap)"
+  },
+  "meshes": 15,
+  "nodes": 33,
+  "physics_extras_nodes": 33,
+  "verify_file": "curtains_verify_final.json (dimensions, motion phases, usability)",
+  "world_bounds_m": {
+   "dims": [
+    2.22,
+    2.275,
+    0.195
+   ],
+   "max": [
+    1.11,
+    2.345,
+    0.106
+   ],
+   "min": [
+    -1.11,
+    0.07,
+    -0.089
+   ]
+  }
+ },
+ "judged": "2026-12-05 by completion agent against specs/quality-gates.md, specs/reference-standard.md, specs/motion/real-motion-and-deep-sculpt.md, specs/game-usability-dimensions.md, specs/materials-destruction-door-physics.md",
+ "known_gaps": [
+  "Thread material has scalar roughness only (stitch-scale; accepted with record)",
+  "No AO texture exported (library-wide Blender glTF limitation); contact shading present in Cycles previews",
+  "GLB 29.3MB due to 2048 fabric textures; acceptable for library, noted for upload limits"
+ ],
+ "next": [],
+ "outputs": {
+  "blend": "curtains.blend",
+  "control_file": "curtains_control.json",
+  "glb": "curtains.glb (29,251,500 bytes, v13)",
+  "previews": [
+   "preview_closed_front.png",
+   "preview_open_front.png",
+   "preview_closeup_rings.png",
+   "preview_closeup_hem.png",
+   "preview_side.png",
+   "preview_back.png"
+  ],
+  "sounds": "sounds/ (3 files + evidence/curtains.txt)",
+  "textures": "textures/ (fabric v13 2048, rod_normal.png, rod_mr.png)"
+ },
+ "reference": "references/elements/curtains/reference-manifest.json (anchor photo + 10-view board media-generation-curtains-reference-board-0-ce488734-77fd-4976-8283-61ac894eeda3.webp; two recorded board corrections applied: no tiebacks, unlined reverse-print back; palette.json measured from anchor+board)",
+ "repairs_applied_2026_12_05": [
+  "fabric textures regenerated v12: 2048px, deeper rose/foliage contrast bound to palette.json (v11 print washed out in previews)",
+  "RodWood PBR completed: rod_normal.png + rod_mr.png wired in blend and patched into GLB (patch_glb_v12.py)",
+  "fabric UV vertical scale corrected x2 (motifs were stretched 2x vertically; patch_glb_v12b_uv.py + blend UV fix)",
+  "GLB re-verified after patch: bounds, animations, extras, materials re-parsed",
+  "per-element control file curtains_control.json written (physics/animation/materials/destruction/sounds, numeric)",
+  "gate previews re-rendered with corrected exposure (Filmic Medium Contrast, -0.3)",
+  "fabric v13: print density/contrast raised again after side-by-side inspection showed v12 print still sparser than board; GLB re-patched and re-verified"
+ ],
+ "verdict": "ACCEPTED"
+}
