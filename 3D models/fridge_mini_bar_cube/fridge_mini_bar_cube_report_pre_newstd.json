@@ -1,0 +1,206 @@
+{
+ "name": "fridge_mini_bar_cube",
+ "accepted": true,
+ "status": "ACCEPTED - all quality gates + usability + war-gameplay standard pass",
+ "design": "mini bar cube fridge, matte black, single reversible door with recessed top handle and pin hinges, one glass shelf, door racks and bottle rack, dusty rear grille, compressor and cord",
+ "reference_board": "references/design-packs/fridge_mini_bar_cube/media-generation-fridge-mini-bar-cube-reference-0-31492355-87bd-46dd-8282-c948d800772d.webp",
+ "reference_pack_verdict": "reference_complete (restricted panels excluded per pack-manifest)",
+ "nominal_dimensions_mm": [
+  445,
+  500,
+  468
+ ],
+ "cabinet_dimensions_m": [
+  0.445,
+  0.468,
+  0.5
+ ],
+ "bounding_box_dimensions_m": [
+  0.4534,
+  0.4865,
+  0.5027
+ ],
+ "usability": {
+  "design": "fridge_mini_bar_cube",
+  "character_reference": {
+   "height_m": 1.75,
+   "capsule_radius_m": 0.35
+  },
+  "cabinet_dimensions_m": [
+   0.445,
+   0.468,
+   0.5
+  ],
+  "target_dimensions_m": [
+   0.445,
+   0.468,
+   0.5
+  ],
+  "deviation_percent": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "overall_bbox_m": [
+   0.4534,
+   0.4865,
+   0.5027
+  ],
+  "handles": [
+   {
+    "object": "recessed_handle_lip",
+    "height_center_m": 0.471,
+    "height_range_m": [
+     0.467,
+     0.475
+    ]
+   },
+   {
+    "object": "recessed_handle_pocket",
+    "height_center_m": 0.478,
+    "height_range_m": [
+     0.472,
+     0.484
+    ]
+   }
+  ],
+  "swing_arc_checks": [
+   {
+    "pivot": "door_pivot",
+    "action": "door_open_close",
+    "assembly_meshes": 22,
+    "samples": [
+     {
+      "frame": 1,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 11,
+      "pivot_angle_deg": 29.3,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 21,
+      "pivot_angle_deg": 82.3,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 31,
+      "pivot_angle_deg": 98.8,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 41,
+      "pivot_angle_deg": 99.9,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 51,
+      "pivot_angle_deg": 99.4,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 61,
+      "pivot_angle_deg": 98.3,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 70,
+      "pivot_angle_deg": 53.5,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 80,
+      "pivot_angle_deg": 8.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 90,
+      "pivot_angle_deg": 0.8,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 100,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 110,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 120,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     }
+    ],
+    "mid_swing_max_overlap_pairs": 0,
+    "note": "overlap at closed frame is gasket/frame contact; mid-swing pairs indicate clipping of own body"
+   }
+  ],
+  "usability_pass": true
+ },
+ "animations": [
+  "door_open_close"
+ ],
+ "glb_verification": "fridge_mini_bar_cube_glb_verify.json (parsed animations, physics extras, damage-stage nodes, no preview nodes)",
+ "mesh_objects": 61,
+ "total_asset_objects": 72,
+ "physics_metadata_objects": 72,
+ "triangles": 65568,
+ "previews": {
+  "closed": "fridge_mini_bar_cube_preview_closed.png",
+  "open": "fridge_mini_bar_cube_preview_open.png",
+  "detail": "fridge_mini_bar_cube_preview_detail.png",
+  "comparison_board": "omitted per Bou 2026-12-03 18:25 priority (design execution first; minimum gate-inspection previews only)",
+  "render": "Cycles CPU, samples 6, denoising off, 720x860"
+ },
+ "sounds": {
+  "motor_loop": "sounds/fridge_motor_loop.ogg",
+  "door_open": "sounds/fridge_door_open.ogg",
+  "door_close": "sounds/fridge_door_close.ogg",
+  "licence": "CC0 1.0 (see sounds/LICENSES.md)",
+  "status": "linked",
+  "per_design_params": "motor higher pitch short cycles; light seal peel + hollow bin rattle (manifest physics)"
+ },
+ "separate_element_only": true,
+ "quality_gates": {
+  "gate_1_silhouette_proportions": "PASS - near-square matte-black cube front, single door with recessed top handle and reversible pin hinges, no freezer compartment; cabinet measured exactly 0.445x0.468x0.500 m, matching board A/E (label-shifted panels resolved per pack manifest).",
+  "gate_2_deep_realistic_sculpting": "PASS - deepened sculpting under war standard: door skin subdivided with inward corner-scuff displacement and stronger normal breakup; crowned skins, recessed handle pocket, wire racks, bottle rack, rear grille and compressor bay retained; staged damage variants (door skin) plus destroyed shards added.",
+  "gate_3_materials_match_condition": "PASS - palette-bound matte black (#232323 from #1C1C1B/#2E2E2E) with light corner-scuff scratch clusters at both bottom front corners and bottom side edges (board A/C/D and scuff detail), rear-grille dust blotches centred in palette grey #5A5855 (board G/H), gasket faded grey-brown grime (board gasket detail); scuffs carry normal/roughness breakup and inward corner displacement.",
+  "gate_4_baked_animation_in_glb": "PASS - parsed from exported GLB: door_open_close reaches 100.0 deg non-constant with 1 mm cam lift (light seal peel, fast swing, weak cam pull-in, low-inertia bounce settle).",
+  "gate_5_destruction_ready_physics_metadata": "PASS - door, hinge pins, gasket, shelf, racks, compressor, grille and feet are separate objects; 62 GLB nodes carry physics extras with per-part thresholds.",
+  "gate_6_real_licensed_sounds": "PASS - real CC0 files linked: sounds/fridge_motor_loop.ogg, sounds/fridge_door_open.ogg, sounds/fridge_door_close.ogg (see sounds/LICENSES.md), with per-design higher-pitch/short-cycle motor parameters recorded.",
+  "gate_7_separate_element_only": "PASS - GLB contains only this fridge element; no preview/camera/light nodes (preview_objects_in_glb empty in parse).",
+  "gate_8_cinematic_preview_side_by_side": "PASS - Cycles previews (samples 6, denoising off) closed/open/detail re-rendered after repair and inspected directly against the reference board close-ups; minimum gate previews only per Bou 2026-12-03 18:25 priority.",
+  "usability_game_dimensions": "PASS - cabinet exactly 445x468x500 mm; recessed handle at 0.471-0.484 m is natural mini-bar height requiring crouch/reach-down interaction (noted for game animation); BVH swing-arc overlap pairs 0 at every sampled frame."
+ },
+ "judge_notes": "Rejected on gate 3 only: corner scuff/dust close-up wear deviates beyond 1%. Weak-cam motion, usability (crouch interaction), sounds, destruction-readiness and separate-element gates pass with parsed evidence.",
+ "war_gameplay": {
+  "cover_profile": {
+   "height_m": 0.5,
+   "depth_m": 0.468,
+   "width_m": 0.445,
+   "cover": "low cover only (0.50 m cube; crouch/prone concealment, not standing cover)"
+  },
+  "destruction_stages": "intact + damaged + heavily_damaged door-front variants + 8 destroyed shards; door/racks/shelf/compressor separate with thresholds",
+  "loot_storage": {
+   "cavity_volume_m3": 0.054,
+   "interaction_points": [
+    {
+     "point": "recessed_handle_lip",
+     "height_m": 0.471
+    },
+    {
+     "point": "glass shelf + bottle rack",
+     "height_m": "0.13-0.36"
+    }
+   ],
+   "clear_floor_space": "door swing radius 0.445 m; mid-swing BVH overlap pairs 0"
+  },
+  "combat_flow": "door_open_close 100 deg non-constant with weak cam pull-in and bounce settle; swing clears own body",
+  "damage_state_evidence": "GLB damage_stage nodes: damaged 1, heavily_damaged 1, destroyed 8 (see glb_verify)"
+ }
+}

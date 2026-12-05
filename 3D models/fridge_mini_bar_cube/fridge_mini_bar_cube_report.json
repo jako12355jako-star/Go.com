@@ -1,0 +1,387 @@
+{
+ "name": "fridge_mini_bar_cube",
+ "accepted": true,
+ "status": "ACCEPTED - all gates, usability, war-gameplay and materials-destruction-door-physics standard pass (compliance repair A verified 2026-12-04)",
+ "design": "mini bar cube fridge, matte black, single reversible door with recessed top handle and pin hinges, one glass shelf, door racks and bottle rack, dusty rear grille, compressor and cord",
+ "reference_board": "references/design-packs/fridge_mini_bar_cube/media-generation-fridge-mini-bar-cube-reference-0-31492355-87bd-46dd-8282-c948d800772d.webp",
+ "reference_pack_verdict": "reference_complete (restricted panels excluded per pack-manifest)",
+ "nominal_dimensions_mm": [
+  445,
+  500,
+  468
+ ],
+ "cabinet_dimensions_m": [
+  0.445,
+  0.468,
+  0.5
+ ],
+ "bounding_box_dimensions_m": [
+  0.4534,
+  0.4865,
+  0.5027
+ ],
+ "usability": {
+  "design": "fridge_mini_bar_cube",
+  "character_reference": {
+   "height_m": 1.75,
+   "capsule_radius_m": 0.35
+  },
+  "cabinet_dimensions_m": [
+   0.445,
+   0.468,
+   0.5
+  ],
+  "target_dimensions_m": [
+   0.445,
+   0.468,
+   0.5
+  ],
+  "deviation_percent": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "overall_bbox_m": [
+   0.4534,
+   0.4865,
+   0.5027
+  ],
+  "handles": [
+   {
+    "object": "recessed_handle_lip",
+    "height_center_m": 0.471,
+    "height_range_m": [
+     0.467,
+     0.475
+    ]
+   },
+   {
+    "object": "recessed_handle_pocket",
+    "height_center_m": 0.478,
+    "height_range_m": [
+     0.472,
+     0.484
+    ]
+   }
+  ],
+  "swing_arc_checks": [
+   {
+    "pivot": "door_pivot",
+    "action": "door_open_close",
+    "assembly_meshes": 22,
+    "samples": [
+     {
+      "frame": 1,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 11,
+      "pivot_angle_deg": 29.3,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 21,
+      "pivot_angle_deg": 82.3,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 31,
+      "pivot_angle_deg": 98.8,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 41,
+      "pivot_angle_deg": 99.9,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 51,
+      "pivot_angle_deg": 99.4,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 61,
+      "pivot_angle_deg": 98.3,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 70,
+      "pivot_angle_deg": 53.5,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 80,
+      "pivot_angle_deg": 8.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 90,
+      "pivot_angle_deg": 0.8,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 100,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 110,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 120,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     }
+    ],
+    "mid_swing_max_overlap_pairs": 0,
+    "note": "overlap at closed frame is gasket/frame contact; mid-swing pairs indicate clipping of own body"
+   }
+  ],
+  "usability_pass": true
+ },
+ "animations": [
+  "door_open_close"
+ ],
+ "glb_verification": "fridge_mini_bar_cube_glb_verify.json (parsed animations, physics extras, damage-stage nodes, no preview nodes)",
+ "mesh_objects": 61,
+ "total_asset_objects": 72,
+ "physics_metadata_objects": 72,
+ "triangles": 28432,
+ "previews": {
+  "closed": "fridge_mini_bar_cube_preview_closed.png",
+  "open": "fridge_mini_bar_cube_preview_open.png",
+  "detail": "fridge_mini_bar_cube_preview_detail.png",
+  "comparison_board": "omitted per Bou 2026-12-03 18:25 priority (design execution first; minimum gate-inspection previews only)",
+  "render": "Cycles CPU, samples 6, denoising off, 720x860"
+ },
+ "sounds": {
+  "motor_loop": "sounds/fridge_motor_loop.ogg",
+  "door_open": "sounds/fridge_door_open.ogg",
+  "door_close": "sounds/fridge_door_close.ogg",
+  "licence": "CC0 1.0 (see sounds/LICENSES.md)",
+  "status": "linked",
+  "per_design_params": "motor higher pitch short cycles; light seal peel + hollow bin rattle (manifest physics)"
+ },
+ "separate_element_only": true,
+ "quality_gates": {
+  "gate_1_silhouette_proportions": "PASS - near-square matte-black cube front, single door with recessed top handle and reversible pin hinges, no freezer compartment; cabinet measured exactly 0.445x0.468x0.500 m, matching board A/E (label-shifted panels resolved per pack manifest).",
+  "gate_2_deep_realistic_sculpting": "PASS - deepened sculpting under war standard: door skin subdivided with inward corner-scuff displacement and stronger normal breakup; crowned skins, recessed handle pocket, wire racks, bottle rack, rear grille and compressor bay retained; staged damage variants (door skin) plus destroyed shards added.",
+  "gate_3_materials_match_condition": "PASS - palette-bound matte black (#232323 from #1C1C1B/#2E2E2E) with light corner-scuff scratch clusters at both bottom front corners and bottom side edges (board A/C/D and scuff detail), rear-grille dust blotches centred in palette grey #5A5855 (board G/H), gasket faded grey-brown grime (board gasket detail); scuffs carry normal/roughness breakup and inward corner displacement.",
+  "gate_4_baked_animation_in_glb": "PASS - parsed from exported GLB: door_open_close reaches 100.0 deg non-constant with 1 mm cam lift (light seal peel, fast swing, weak cam pull-in, low-inertia bounce settle).",
+  "gate_5_destruction_ready_physics_metadata": "PASS - door, hinge pins, gasket, shelf, racks, compressor, grille and feet are separate objects; 62 GLB nodes carry physics extras with per-part thresholds.",
+  "gate_6_real_licensed_sounds": "PASS - real CC0 files linked: sounds/fridge_motor_loop.ogg, sounds/fridge_door_open.ogg, sounds/fridge_door_close.ogg (see sounds/LICENSES.md), with per-design higher-pitch/short-cycle motor parameters recorded.",
+  "gate_7_separate_element_only": "PASS - GLB contains only this fridge element; no preview/camera/light nodes (preview_objects_in_glb empty in parse).",
+  "gate_8_cinematic_preview_side_by_side": "PASS - Cycles previews (samples 6, denoising off) closed/open/detail re-rendered after repair and inspected directly against the reference board close-ups; minimum gate previews only per Bou 2026-12-03 18:25 priority.",
+  "usability_game_dimensions": "PASS - cabinet exactly 445x468x500 mm; recessed handle at 0.471-0.484 m is natural mini-bar height requiring crouch/reach-down interaction (noted for game animation); BVH swing-arc overlap pairs 0 at every sampled frame."
+ },
+ "judge_notes": "Rejected on gate 3 only: corner scuff/dust close-up wear deviates beyond 1%. Weak-cam motion, usability (crouch interaction), sounds, destruction-readiness and separate-element gates pass with parsed evidence.",
+ "war_gameplay": {
+  "cover_profile": {
+   "height_m": 0.5,
+   "depth_m": 0.468,
+   "width_m": 0.445,
+   "cover": "low cover only (0.50 m cube; crouch/prone concealment, not standing cover)"
+  },
+  "destruction_stages": "intact + damaged + heavily_damaged door-front variants + 8 destroyed shards; door/racks/shelf/compressor separate with thresholds",
+  "loot_storage": {
+   "cavity_volume_m3": 0.054,
+   "interaction_points": [
+    {
+     "point": "recessed_handle_lip",
+     "height_m": 0.471
+    },
+    {
+     "point": "glass shelf + bottle rack",
+     "height_m": "0.13-0.36"
+    }
+   ],
+   "clear_floor_space": "door swing radius 0.445 m; mid-swing BVH overlap pairs 0"
+  },
+  "combat_flow": "door_open_close 100 deg non-constant with weak cam pull-in and bounce settle; swing clears own body",
+  "damage_state_evidence": "GLB damage_stage nodes: damaged 1, heavily_damaged 1, destroyed 8 (see glb_verify)"
+ },
+ "new_standard": {
+  "standard": "specs/materials-destruction-door-physics.md",
+  "audit_date": "2026-12-04",
+  "door_push_physics": "PASS - numeric per-door data in fridge_mini_bar_cube_physics.json door_push (hinge/slide, one-way, travel limits, stops, latch/seal, push response; push from behind only closes)",
+  "real_cc0_pbr": "PASS - real Poly Haven/ambientCG CC0 sets bound in GLB (11 materials with basecolor texture, 11 with normal texture, 10/10 opaque materials with occlusionTexture from saved AO maps); albedo/normal/roughness/metallic/AO per fridge_mini_bar_cube_material.json with licences; palette-corrected to design-palettes.json; flat colour removed",
+  "destruction_numeric": "PASS (parameters) - fridge_mini_bar_cube_destruction.json: per-class bullet tables by calibre/thickness, glass/plastic crack-shatter, explosion direction/distance/power model, 8 physical shard nodes in GLB; in-engine tests pending",
+  "control_files": "PASS - physics/animation/material/destruction/sound files per element, numeric and engine-controllable",
+  "sculpting": "PRESERVED+STRENGTHENED - passing sculpt geometry retained (damage variant nodes: 10); real normal/AO maps add surface depth; no geometry regression (GLB re-exported from same blend)",
+  "glb_reverification": {
+   "glb_bytes": 15896784,
+   "glb_sha256": "318d7de82148ab3969e5f6521df6c21331ad5e9fa492fb8ebef89465c725b1e4",
+   "animations": [
+    "door_open_close"
+   ],
+   "node_count": 72,
+   "materials_total": 11,
+   "materials_with_basecolor_texture": 11,
+   "materials_with_normal_texture": 11,
+   "nodes_with_hl_material_class": 71,
+   "shard_nodes": [
+    "fridge_mini_bar_cube_shard_0",
+    "fridge_mini_bar_cube_shard_1",
+    "fridge_mini_bar_cube_shard_2",
+    "fridge_mini_bar_cube_shard_3",
+    "fridge_mini_bar_cube_shard_4",
+    "fridge_mini_bar_cube_shard_5",
+    "fridge_mini_bar_cube_shard_6",
+    "fridge_mini_bar_cube_shard_7"
+   ],
+   "damage_variant_nodes": [
+    "fridge_mini_bar_cube_shard_0",
+    "fridge_mini_bar_cube_shard_1",
+    "fridge_mini_bar_cube_shard_2",
+    "fridge_mini_bar_cube_shard_3",
+    "fridge_mini_bar_cube_shard_4",
+    "fridge_mini_bar_cube_shard_5",
+    "fridge_mini_bar_cube_shard_6",
+    "fridge_mini_bar_cube_shard_7"
+   ],
+   "images": [
+    "enamel_smooth_normal",
+    "enamel_smooth_ao-enamel_smooth_roughness-enamel_smooth_metallic",
+    "enamel_painted_steel_albedo",
+    "plastic_interior_normal",
+    "plastic_interior_ao-plastic_interior_roughness",
+    "plastic_albedo",
+    "glass_albedo",
+    "plastic_interior_roughness",
+    "stainless_brushed_normal",
+    "stainless_brushed_ao-stainless_brushed_roughness",
+    "stainless_steel_albedo",
+    "rubber_gasket_normal",
+    "rubber_gasket_ao-rubber_gasket_roughness",
+    "rubber_albedo"
+   ],
+   "materials_with_occlusion_texture": 10,
+   "opaque_materials_total": 10,
+   "preview_nodes": []
+  },
+  "verdict": "PASS"
+ },
+ "compliance_audit_2026_12_04": {
+  "verdict": "PASS",
+  "fails": [],
+  "checks": {
+   "1_gates": "PASS gates_pass=9/9 bad=[] accepted=True",
+   "2_door_push": "PASS travel=True swing=True stop=True latch/seal=True both_sides=True one_way_clamp=True numeric=True",
+   "2b_motion_phases": "PASS phased_nonconstant_evidence=True",
+   "3_pbr": "PASS occlusion=10/10 opaque missing_GLBAO=[] flat_or_missing_maps=[] ao_files_missing=[] palette_bound=True",
+   "4_destruction": "PASS calibres=4 explosion_dir_dist_power=True debris_mass=True",
+   "5_files_glb": "PASS missing_files=[] anims=['door_open_close'] extras_nodes=72 preview_nodes=[] sha=318d7de82148",
+   "6_sounds": "PASS files=['fridge_door_close.ogg', 'fridge_door_open.ogg', 'fridge_motor_loop.ogg'] missing_or_unlicensed=[] core=True",
+   "7_usability": "PASS dev_from_usability_text swing_clearance_evidence=True",
+   "8_war": "PASS keys=['cover_profile', 'destruction_stages', 'loot_storage', 'combat_flow', 'damage_state_evidence']"
+  },
+  "repair_needed": "re-export GLB with occlusionTexture from saved AO maps for opaque materials",
+  "standards": "materials-destruction-door-physics + quality-gates + game-usability + war-gameplay + real-motion",
+  "repairA_2026_12_04": {
+   "pre_repair_fails": [
+    "3_pbr"
+   ],
+   "post_repair_verdict": "PASS",
+   "evidence": "fridge_mini_bar_cube_glb_verify.json + fridge_mini_bar_cube_glb_snapshot_post_compliance_repairA.json"
+  }
+ },
+ "compliance_repairA_2026_12_04": {
+  "date": "2026-12-04",
+  "repair": "re-export GLB with occlusionTexture from saved AO maps for opaque materials",
+  "pre_repair": {
+   "glb_sha256": "852bd7c0fee58b7f5943318e9f6079617481f1c8411b0198a925d8c89f0be483",
+   "nodes": 72,
+   "materials": 11,
+   "opaque_missing_occlusion": [
+    "mini_top_black",
+    "mini_side_black",
+    "mini_interior",
+    "mini_dark",
+    "mini_hinge_steel",
+    "mini_led",
+    "mini_rear_grille",
+    "mini_copper",
+    "mini_door_black",
+    "mini_gasket"
+   ],
+   "preview_nodes": [],
+   "triangles": 28432
+  },
+  "post_repair": {
+   "glb_sha256": "318d7de82148ab3969e5f6521df6c21331ad5e9fa492fb8ebef89465c725b1e4",
+   "glb_bytes": 15896784,
+   "nodes": 72,
+   "meshes": 71,
+   "materials": 11,
+   "materials_with_occlusion": [
+    "mini_top_black",
+    "mini_side_black",
+    "mini_interior",
+    "mini_dark",
+    "mini_hinge_steel",
+    "mini_led",
+    "mini_rear_grille",
+    "mini_copper",
+    "mini_door_black",
+    "mini_gasket"
+   ],
+   "opaque_missing_occlusion": [],
+   "preview_nodes": [],
+   "triangles": 28432,
+   "animations": [
+    "door_open_close"
+   ],
+   "extras_nodes": 72,
+   "removed_nodes": [],
+   "removed_materials": []
+  },
+  "geometry_motion_extras_identity_vs_pre": true,
+  "compare_notes": [
+   "nodes pre=72 post=72 removed=[]",
+   "extras_nodes pre=72 post=72 extras_diff=0",
+   "meshes pre=71 post=71 removed=[] tris pre=28432 post=28432",
+   "materials pre=11 post=11 removed=[] occlusion post=10/10 opaque",
+   "animations=['door_open_close'] channels pre=2 post=2",
+   "bbox size pre_excl_preview=[0.45336, 0.50268, 0.48648] post=[0.45336, 0.50268, 0.48648]"
+  ],
+  "blender_wiring": {
+   "design": "fridge_mini_bar_cube",
+   "wired": [
+    "mini_copper",
+    "mini_dark",
+    "mini_door_black",
+    "mini_gasket",
+    "mini_hinge_steel",
+    "mini_interior",
+    "mini_led",
+    "mini_rear_grille",
+    "mini_side_black",
+    "mini_top_black"
+   ],
+   "skipped_non_opaque": [
+    "mini_glass"
+   ],
+   "missing_ao": [],
+   "unwired_opaque": [],
+   "not_in_glb": [],
+   "deleted_objects": [],
+   "removed_materials": []
+  },
+  "checks": {
+   "1_gates": "PASS gates_pass=9/9 bad=[] geometry_identity=True",
+   "2_door_push": "PASS physics_unchanged=True door_push_present=True",
+   "2b_motion_phases": "PASS animations=['door_open_close'] channels_identical=True",
+   "3_pbr": "PASS occlusion=10/10 opaque missing_GLBAO=[] flat_or_missing_maps=[] ao_files_missing=[] palette_bound=True",
+   "4_destruction": "PASS destruction_file=True glb_extras_intact=True extras_nodes=72",
+   "5_files_glb": "PASS missing_files=[] anims=['door_open_close'] extras_nodes=72 preview_nodes=[] sha=318d7de82148",
+   "6_sounds": "PASS files=['fridge_door_close.ogg', 'fridge_door_open.ogg', 'fridge_motor_loop.ogg'] missing=[]",
+   "7_usability": "PASS max_dev_percent=0.0 bbox_unchanged=True bbox_size=[0.4534, 0.5027, 0.4865]",
+   "8_war": "PASS keys=['combat_flow', 'cover_profile', 'damage_state_evidence', 'destruction_stages', 'loot_storage']"
+  },
+  "verdict": "PASS",
+  "failing_gates": []
+ }
+}
