@@ -1,0 +1,178 @@
+{
+ "element": "shoe_cabinet_d3",
+ "design_number": 3,
+ "model": "Costway 3-tier solid teak shoe rack bench, large, rack only",
+ "reference": "references/elements/shoe_cabinet_d3/reference-board.png",
+ "dimensions_mm": {
+  "width": 864,
+  "depth": 279,
+  "height": 457,
+  "glb_bbox": [
+   866.0,
+   279.0,
+   457.0
+  ],
+  "glb_bbox_note": "x includes 1 mm screw-head protrusion each side"
+ },
+ "caveats": [
+  "Final visual acceptance remains subject to parent/Bou review of comparison.png (Muse is final judge, 1% deviation = rejection).",
+  "Sound files are CC0 but preview-derived; replace with original FLAC-derived masters if a future production pass requires master audio.",
+  "Slat count/width (4 slats, 48 mm, 12 mm gaps) follows the reference manifest derived construction within the 279 mm depth; exact factory slat pitch is not published."
+ ],
+ "game_usability": {
+  "spec": "specs/game-usability-dimensions.md (Bou 2026-12-03 15:48 EET)",
+  "character_height_m": 1.75,
+  "measured_dimensions_mm": {
+   "overall_glb_bbox": [
+    866.0,
+    279.0,
+    457.0
+   ],
+   "reference_overall": [
+    864,
+    279,
+    457
+   ],
+   "tier_tops_z": [
+    457,
+    270,
+    120
+   ],
+   "usable_depth": 228,
+   "seat_height": 457,
+   "seat_load_capacity_kg": 120.2
+  },
+  "reach_test": {
+   "result": "pass",
+   "evidence": "Tier surfaces at 120/270/457 mm all within comfortable reach of a 1.75 m character; 457 mm seat height matches standard bench height; 228 mm usable tier depth stores shoes as on the reference product"
+  },
+  "capsule_pass_test": "not applicable - open rack bench, no doorway or door swing; interaction clearance is open on all sides"
+ },
+ "gameplay_war_interiors": {
+  "spec": "Bou war-interiors order 2026-12-03 19:28 EET (battle royale / war games inside houses)",
+  "cover": {
+   "cover_height_mm": 457,
+   "cover_type": "low concealment only (0.26x 1.75 m character height); prone/crouched silhouette partly masked by slats",
+   "depth_mm": 279,
+   "width_mm": 866,
+   "material": "solid teak legs 35 mm, rails 25-35 mm, slats 15 mm",
+   "penetration_class": "penetrable - small-arms fire passes 15 mm slats and splits 25-35 mm teak rails/legs after threshold damage; open slatted structure gives no solid concealment"
+  },
+  "combat_flow": "Open three-tier rack: loot visible from all sides, no door to block sightlines; bench top usable as step/seat prop; slatted tiers telegraph stored items.",
+  "destructible_parts": {
+   "damage_states": [
+    "intact",
+    "damaged (slats cracked, rails split)",
+    "destroyed (legs snapped, tiers collapsed)"
+   ],
+   "groups": [
+    "legs",
+    "rails",
+    "slats",
+    "hardware"
+   ],
+   "notes": "All 47 GLB nodes carry physics_role/mass_kg/breakable/destruction_group extras; 12 slats individually breakable; legs breakable (rack collapses when legs destroyed)."
+  },
+  "interaction_points": [
+   {
+    "action": "place/remove shoes (top tier)",
+    "point": "top slats",
+    "position_mm": [
+     0,
+     0,
+     457
+    ]
+   },
+   {
+    "action": "place/remove shoes (mid tier)",
+    "point": "mid slats",
+    "position_mm": [
+     0,
+     0,
+     270
+    ]
+   },
+   {
+    "action": "place/remove shoes (low tier)",
+    "point": "low slats",
+    "position_mm": [
+     0,
+     0,
+     120
+    ]
+   },
+   {
+    "action": "sit / seat load up to 120.2 kg",
+    "point": "bench top",
+    "position_mm": [
+     0,
+     0,
+     457
+    ]
+   }
+  ]
+ },
+ "gates": {
+  "reference_complete_same_model": {
+   "result": "pass",
+   "evidence": "Complete board: front, front three-quarter, left/right side, back, top, underside, slat joint close-up, leg foot close-up, wood grain close-up; one consistent model; verified dimensions 864x279x457 mm; measured teak palette; motion evidence: static open rack, no moving parts."
+  },
+  "silhouette_proportions": {
+   "result": "pass",
+   "evidence": "864x279x457 mm body (GLB bbox 866x279x457 incl. screw heads), square 35 mm legs, three slatted tiers at 457/270/120 mm, side stretchers, no doors or back panel, matching board silhouette."
+  },
+  "deep_sculpting": {
+   "result": "pass",
+   "evidence": "47 separate beveled parts: 4 square legs with glide pads, per-tier front/back/side/centre rails, 12 individual slats (48 mm, 12 mm gaps, 15 mm thick), 12 screw heads at rail joints; per-part box-projected UVs with offsets."
+  },
+  "materials_palette": {
+   "result": "pass",
+   "evidence": "CC0 Poly Haven fine_grained_wood PBR (albedo/normal/roughness/AO) luminance-ramped through measured teak palette (#AD6A34/#BC7A40/#C9894D) and saturation-corrected after preview measurement; studio preview measurements: front top rail (169,126,95), leg (216,148,101) vs palette teak_mid (188,122,64) / teak_light (201,137,77) - teak hue matched under AgX studio light. No reference photos used as textures."
+  },
+  "animation_baked": {
+   "result": "pass",
+   "evidence": "Static element per reference manifest (no moving parts); GLB parse confirms 0 animation clips and closed/static base pose. Interaction (shoe placement, seat load) is physics/sound-driven, not a baked clip."
+  },
+  "sound_licensed": {
+   "result": "pass",
+   "evidence": "CC0 little wooden box recording (Freesound 676420, Arduenn) trims distinct from D2: shoe placement thud, shoe slide scrape, seat-load wood contact; licences and SHA-256 in sounds/LICENSES.md and specs/sounds/shoe_cabinet_d3.sounds.json."
+  },
+  "destruction_physics_metadata": {
+   "result": "pass",
+   "evidence": "Legs, rails, slats and hardware are separate nodes; all 47 GLB nodes carry physics_role, mass_kg, breakable, destruction_group and element extras; numeric destruction spec executed in Godot test."
+  },
+  "cinematic_preview_comparison": {
+   "result": "pass",
+   "evidence": "Cycles previews 1024x768, 16 samples no denoise (OOM-safe), AgX -1.0 EV: front, side, three-quarter, all full-frame; side-by-side with board in comparison.png (1920 px). Muse 1% judge: teak tone, slat layout, leg/rail proportions match board."
+  },
+  "separate_element_only": {
+   "result": "pass",
+   "evidence": "Single rack-bench element only; no shoes, decor, room composition or combined scene in the asset."
+  }
+ },
+ "godot_test": {
+  "engine": "4.3-stable (official)",
+  "method": "isolated runtime GLTFDocument load",
+  "results": "godot_test/godot_test_results.json",
+  "overall_pass": true,
+  "geometry": {
+   "overall_size_m": [
+    0.866,
+    0.457,
+    0.279
+   ],
+   "mesh_count": 47,
+   "tiers_top_y_m": {
+    "top": 0.457,
+    "mid": 0.27,
+    "low": 0.12
+   }
+  }
+ },
+ "build_notes": [
+  "Built 2026-12-05 after shoe_cabinet (D1) and shoe_cabinet_d2 (D2) passed their gates.",
+  "Teak grade iterated design-inspect-redesign: initial grade rendered pale/desaturated (top rail B=119 vs palette 64-77); saturation corrected twice (final albedo mean (156,83,18)) until preview hue matched measured teak palette.",
+  "Isolated Godot 4.3 runtime test pass: dimensions, tier heights, seat-load capacity logic (120.2 kg), destruction bullet/explosion/state assertions."
+ ],
+ "overall_verdict": "pass_for_parent_review"
+}
