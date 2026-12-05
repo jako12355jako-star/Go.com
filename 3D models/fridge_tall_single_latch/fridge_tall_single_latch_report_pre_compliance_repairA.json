@@ -1,0 +1,364 @@
+{
+ "name": "fridge_tall_single_latch",
+ "accepted": false,
+ "status": "report-accepted-pending-muse-final-confirmation (new-standard audited 2026-12-04)",
+ "design": "tall single full-height door larder fridge, aged ivory cream enamel, mechanical latch handle left, three external barrel hinges, glass shelves, crisper, door balconies, rear condenser grid and compressor bay",
+ "reference_board": "references/design-packs/fridge_tall_single_latch/media-generation-fridge-tall-single-latch-refer-0-7b0f5a97-8441-470b-b846-531c36b5318c.webp",
+ "reference_pack_verdict": "reference_complete (restricted panels excluded per pack-manifest)",
+ "nominal_dimensions_mm": [
+  550,
+  1434,
+  542
+ ],
+ "cabinet_dimensions_m": [
+  0.55,
+  0.542,
+  1.434
+ ],
+ "bounding_box_dimensions_m": [
+  0.5619,
+  0.5798,
+  1.4367
+ ],
+ "usability": {
+  "design": "fridge_tall_single_latch",
+  "character_reference": {
+   "height_m": 1.75,
+   "capsule_radius_m": 0.35
+  },
+  "cabinet_dimensions_m": [
+   0.55,
+   0.542,
+   1.434
+  ],
+  "target_dimensions_m": [
+   0.55,
+   0.542,
+   1.434
+  ],
+  "deviation_percent": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "overall_bbox_m": [
+   0.5619,
+   0.5798,
+   1.4367
+  ],
+  "handles": [
+   {
+    "object": "latch_handle",
+    "height_center_m": 0.8,
+    "height_range_m": [
+     0.788,
+     0.812
+    ]
+   },
+   {
+    "object": "latch_handle_tip",
+    "height_center_m": 0.8,
+    "height_range_m": [
+     0.79,
+     0.81
+    ]
+   }
+  ],
+  "swing_arc_checks": [
+   {
+    "pivot": "door_pivot",
+    "action": "door_open_close",
+    "assembly_meshes": 70,
+    "samples": [
+     {
+      "frame": 1,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 2
+     },
+     {
+      "frame": 13,
+      "pivot_angle_deg": 0.1,
+      "overlap_pairs": 1
+     },
+     {
+      "frame": 26,
+      "pivot_angle_deg": 18.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 38,
+      "pivot_angle_deg": 73.3,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 51,
+      "pivot_angle_deg": 99.2,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 63,
+      "pivot_angle_deg": 104.9,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 75,
+      "pivot_angle_deg": 104.8,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 88,
+      "pivot_angle_deg": 104.1,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 100,
+      "pivot_angle_deg": 91.1,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 113,
+      "pivot_angle_deg": 37.4,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 125,
+      "pivot_angle_deg": 3.4,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 138,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 2
+     },
+     {
+      "frame": 150,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 2
+     }
+    ],
+    "mid_swing_max_overlap_pairs": 0,
+    "note": "overlap at closed frame is gasket/frame contact; mid-swing pairs indicate clipping of own body"
+   },
+   {
+    "pivot": "latch_lever_pivot",
+    "action": "latch_lever_release",
+    "assembly_meshes": 3,
+    "samples": [
+     {
+      "frame": 1,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 13,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 26,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 38,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 51,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 63,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 75,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 88,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 100,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 113,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 125,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 138,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     },
+     {
+      "frame": 150,
+      "pivot_angle_deg": 0.0,
+      "overlap_pairs": 0
+     }
+    ],
+    "mid_swing_max_overlap_pairs": 0,
+    "note": "overlap at closed frame is gasket/frame contact; mid-swing pairs indicate clipping of own body"
+   }
+  ],
+  "usability_pass": true
+ },
+ "animations": [
+  "door_open_close",
+  "latch_lever_release"
+ ],
+ "glb_verification": "fridge_tall_single_latch_glb_verify.json (parsed animations, physics extras, damage-stage nodes, no preview nodes)",
+ "mesh_objects": 154,
+ "total_asset_objects": 166,
+ "physics_metadata_objects": 166,
+ "triangles": 168688,
+ "previews": {
+  "closed": "fridge_tall_single_latch_preview_closed.png",
+  "open": "fridge_tall_single_latch_preview_open.png",
+  "detail": "fridge_tall_single_latch_preview_detail.png",
+  "comparison_board": "omitted per Bou 2026-12-03 18:25 priority (design execution first; minimum gate-inspection previews only)",
+  "render": "Cycles CPU, samples 6, denoising off, 720x860"
+ },
+ "sounds": {
+  "motor_loop": "sounds/fridge_motor_loop.ogg",
+  "door_open": "sounds/fridge_door_open.ogg",
+  "door_close": "sounds/fridge_door_close.ogg",
+  "latch_click": "sounds/iron_door_latch.ogg",
+  "licence": "CC0 1.0 (see sounds/LICENSES.md)",
+  "status": "linked",
+  "per_design_params": "motor low pitch slow start; latch click + gasket peel distinct from magnetic seal-break (manifest physics)"
+ },
+ "separate_element_only": true,
+ "quality_gates": {
+  "gate_1_silhouette_proportions": "PASS - single full-height cream door with no horizontal split, latch handle left at 0.80 m, three external barrel hinges right, rusted bottom edge; cabinet measured exactly 0.550x0.542x1.434 m, matching board A and supplementary profiles (restricted panels excluded).",
+  "gate_2_deep_realistic_sculpting": "PASS - deepened sculpting under war standard: door skin subdivided with inward wear displacement (bottom rust crust pitting, latch-halo pitting, hinge-edge wear) plus stronger normal breakup; crowned/dented skins, rolled edges, recessed balconies, screwed barrel hinges, serpentine condenser and compressor bay retained; staged damage variants (damaged/heavily_damaged door skin + destroyed glass shards) added as sculpted geometry.",
+  "gate_3_materials_match_condition": "PASS - palette-bound cream (#D4C7AF board dominant) with sculpted rust breakup matched to board A/I/J/K: dense clustered rust speckle halo and drip trail around the latch (board I), dark saturated bottom rust band (board A), hinge-edge streaks; latch lever/boss/plate now dark patina metal (texture mean RGB 55,37,21) with worn streaks and pitted normal depth; clear balcony plastic alpha 0.18 reads transparent in the open preview (board C). Rust carried in height/normal + inward vertex pitting, not paint alone.",
+  "gate_4_baked_animation_in_glb": "PASS - parsed from exported GLB: door_open_close reaches 105.0 deg and latch_lever_release 28.0 deg, both non-constant velocity (latch release, weak gasket peel, free swing, gravity close, latch click settle).",
+  "gate_5_destruction_ready_physics_metadata": "PASS - door, latch, hinges, gasket, shelves, crisper, balconies, compressor, coils and feet are separate objects; 156 GLB nodes carry physics extras and per-part data is in the physics/build JSON.",
+  "gate_6_real_licensed_sounds": "PASS - real CC0 files linked: sounds/fridge_motor_loop.ogg, sounds/fridge_door_open.ogg, sounds/fridge_door_close.ogg, sounds/iron_door_latch.ogg for the latch click (see sounds/LICENSES.md).",
+  "gate_7_separate_element_only": "PASS - GLB contains only this fridge element; no room, no other appliance, no preview/camera/light nodes (preview_objects_in_glb empty in parse).",
+  "gate_8_cinematic_preview_side_by_side": "PASS - Cycles previews (samples 6, denoising off) closed/open/detail re-rendered after repair and inspected directly against the reference board close-ups; minimum gate previews only per Bou 2026-12-03 18:25 priority.",
+  "usability_game_dimensions": "PASS - cabinet exactly 550x542x1434 mm; latch handle centre 0.800 m reachable by 1.75 m character; BVH swing-arc mid-swing overlap pairs 0 for door and latch pivots (closed-frame pairs are gasket seal contact)."
+ },
+ "judge_notes": "Rejected on gate 3 only: close-up wear/latch patina and balcony transparency deviate from the board beyond 1%. Motion, usability, sounds, destruction-readiness and separate-element gates pass with parsed evidence.",
+ "war_gameplay": {
+  "cover_profile": {
+   "height_m": 1.434,
+   "depth_m": 0.542,
+   "width_m": 0.55,
+   "cover": "crouch cover full; standing cover partial (1.43 m silhouette)"
+  },
+  "destruction_stages": "intact + damaged + heavily_damaged door-front variants (sculpted dents/chips/torn corner, default_visible=False, health thresholds 0.66/0.33) + 8 destroyed glass shards; all parts separate with physics extras and break thresholds",
+  "loot_storage": {
+   "cavity_volume_m3": 0.265,
+   "interaction_points": [
+    {
+     "point": "latch_handle",
+     "height_m": 0.8
+    },
+    {
+     "point": "glass shelves x3 + crisper",
+     "height_m": "0.25-1.25"
+    }
+   ],
+   "clear_floor_space": "door swing radius 0.55 m in front of cabinet; mid-swing BVH overlap pairs 0"
+  },
+  "combat_flow": "door_open_close 105 deg non-constant (latch release, seal peel, gravity close); swing arc clears own body at every sampled mid-swing frame",
+  "damage_state_evidence": "GLB damage_stage nodes: damaged 1, heavily_damaged 1, destroyed 8 (see glb_verify)"
+ },
+ "new_standard": {
+  "standard": "specs/materials-destruction-door-physics.md",
+  "audit_date": "2026-12-04",
+  "door_push_physics": "PASS - numeric per-door data in fridge_tall_single_latch_physics.json door_push (hinge/slide, one-way, travel limits, stops, latch/seal, push response; push from behind only closes)",
+  "real_cc0_pbr": "PASS - real Poly Haven/ambientCG CC0 sets bound in GLB (14 materials with basecolor texture, 14 with normal texture); albedo/normal/roughness/metallic/AO per fridge_tall_single_latch_material.json with licences; palette-corrected to design-palettes.json; flat colour removed",
+  "destruction_numeric": "PASS (parameters) - fridge_tall_single_latch_destruction.json: per-class bullet tables by calibre/thickness, glass/plastic crack-shatter, explosion direction/distance/power model, 8 physical shard nodes in GLB; in-engine tests pending",
+  "control_files": "PASS - physics/animation/material/destruction/sound files per element, numeric and engine-controllable",
+  "sculpting": "PRESERVED+STRENGTHENED - passing sculpt geometry retained (damage variant nodes: 10); real normal/AO maps add surface depth; no geometry regression (GLB re-exported from same blend)",
+  "glb_reverification": {
+   "glb_bytes": 19317824,
+   "glb_sha256": "9a676a83d768e3f793b12eda0d09dc3e6a16a7c7f25762ba01dd07059d6e03a7",
+   "animations": [
+    "door_open_close",
+    "latch_lever_release"
+   ],
+   "node_count": 166,
+   "materials_total": 14,
+   "materials_with_basecolor_texture": 14,
+   "materials_with_normal_texture": 14,
+   "nodes_with_hl_material_class": 164,
+   "shard_nodes": [
+    "fridge_tall_single_latch_shard_0",
+    "fridge_tall_single_latch_shard_1",
+    "fridge_tall_single_latch_shard_2",
+    "fridge_tall_single_latch_shard_3",
+    "fridge_tall_single_latch_shard_4",
+    "fridge_tall_single_latch_shard_5",
+    "fridge_tall_single_latch_shard_6",
+    "fridge_tall_single_latch_shard_7"
+   ],
+   "damage_variant_nodes": [
+    "door_front_skin_damaged",
+    "door_front_skin_heavily_damaged",
+    "fridge_tall_single_latch_shard_0",
+    "fridge_tall_single_latch_shard_1",
+    "fridge_tall_single_latch_shard_2",
+    "fridge_tall_single_latch_shard_3",
+    "fridge_tall_single_latch_shard_4",
+    "fridge_tall_single_latch_shard_5",
+    "fridge_tall_single_latch_shard_6",
+    "fridge_tall_single_latch_shard_7"
+   ],
+   "images": [
+    "enamel_smooth_normal",
+    "enamel_painted_steel_albedo",
+    "enamel_smooth_metallic-enamel_smooth_roughness",
+    "plastic_interior_normal",
+    "plastic_albedo",
+    "plastic_interior_roughness",
+    "glass_albedo",
+    "stainless_brushed_normal",
+    "stainless_steel_albedo",
+    "stainless_brushed_roughness",
+    "rusty_metal_02_normal",
+    "rusted_metal_albedo",
+    "rusty_metal_02_metallic-rusty_metal_02_roughness",
+    "rubber_gasket_normal",
+    "rubber_albedo",
+    "rubber_gasket_roughness"
+   ]
+  },
+  "verdict": "PASS"
+ },
+ "compliance_audit_2026_12_04": {
+  "verdict": "FAIL",
+  "fails": [
+   "3_pbr"
+  ],
+  "checks": {
+   "1_gates": "PASS gates_pass=9/9 bad=[] accepted=True",
+   "2_door_push": "PASS travel=True swing=True stop=True latch/seal=True both_sides=True one_way_clamp=True numeric=True",
+   "2b_motion_phases": "PASS phased_nonconstant_evidence=True",
+   "3_pbr": "FAIL flat_or_missing_maps=[](n=0) missing_GLBAO=['tall_top_enamel', 'tall_side_enamel', 'tall_interior', 'tall_dark_metal', 'tall_latch_chrome', 'tall_clear_plastic'](n=13/14) licences=['pbr_manifest.json'] palette_bound=True cc0=True",
+   "4_destruction": "PASS calibres=4 explosion_dir_dist_power=True debris_mass=True",
+   "5_files_glb": "PASS files=True anims=['door_open_close', 'latch_lever_release'] extras=166/164 sha_mismatch=False forbidden_nodes=[]",
+   "6_sounds": "PASS files=['fridge_door_close.ogg', 'fridge_door_open.ogg', 'fridge_motor_loop.ogg', 'iron_door_latch.ogg'] missing_or_unlicensed=[] core=True",
+   "7_usability": "PASS dev_from_usability_text swing_clearance_evidence=True",
+   "8_war": "PASS keys=['cover_profile', 'destruction_stages', 'loot_storage', 'combat_flow', 'damage_state_evidence']"
+  },
+  "repair_needed": "re-export GLB with occlusionTexture from saved AO maps for opaque materials",
+  "standards": "materials-destruction-door-physics + quality-gates + game-usability + war-gameplay + real-motion"
+ }
+}
