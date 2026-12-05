@@ -1,0 +1,226 @@
+{
+ "caveats": [
+  "Generated reference board front width is compressed; geometry follows verified IKEA dimensions and the real photo, as recorded in reference.md.",
+  "Board underside pads and plywood-layer close-up are generation artifacts; model follows real BILLY construction (no pads, particleboard with plastic edge banding).",
+  "Preview renders are Blender 4.2.8 Cycles CPU, 640x800 main views and 640x640 close-ups, maximum 64 adaptive samples (threshold 0.04, minimum 16) with denoising; the first v13 front attempt was interrupted after tile rendering but before file save and was rerun; the v13 front then exposed UV wrap seams and overly visible scratch dashes, both fixed in v14; v15 cut the edge banding at the chip notches and v16 replaced the rectangular inserts with irregular recessed core prisms; previews were rendered in checkpointed strips after OOM/runtime restarts and stitched.",
+  "Battle damage nodes are toggleable extras (damage_state_min); state 0 intact matches the reference.",
+  "Sounds are real CC0 files but have not been auditioned inside Godot; animation and destruction were tested in the isolated Godot project."
+ ],
+ "element": "bookshelf",
+ "gates": [
+  {
+   "gate": 1,
+   "name": "Silhouette and proportions match reference",
+   "result": "pass",
+   "evidence": "Frame remains exactly 800x280x1060 mm; v16 GLB bounds are 802.2x280.5x1061.5 mm including fastener protrusions (verify_v16.log). Three empty compartments, shelf tops at 404/724 mm on the 32 mm pin grid, no doors, dividers or feet."
+  },
+  {
+   "gate": 2,
+   "name": "Deep realistic sculpting",
+   "result": "pass",
+   "evidence": "Bevelled flat-pack panels and 1 mm joint gaps; 32 mm pin-hole discs with countersink rims; flanged brass pins; back nails and cam covers; 3 mm middle-shelf sag. V13-V16 cut nine irregular chip notches into panel/shelf/plinth edges and through their edge banding, with irregular recessed exposed-core prisms visible on the front faces, four recessed shelf-top scratch grooves (two with core strips), and three shallow side-panel dents (repair_v16.log)."
+  },
+  {
+   "gate": 3,
+   "name": "Materials match reference condition",
+   "result": "pass",
+   "evidence": "CC0 Poly Haven PBR sets are palette-corrected in make_birch_textures_v14.py. Birch vertical albedo mean #b79977 and horizontal #bb9f7e, with low luminance spread (vertical p5-p95 140.5-162.8) from blurred/contrast-compressed CC0 luminance plus fine straight grain and flecks; no cathedral or pinstripe figure. World-scale UVs use one 1.20 m tile on all panels and birch normal strength is 0.35. Edge banding mean #c2a384, plain fibreboard back #8d6b4c, speckled chip core #8c6b49, brass palette #A67C2E. No reference photo is used as a texture."
+  },
+  {
+   "gate": 4,
+   "name": "Open/close baked animation in GLB",
+   "result": "pass",
+   "evidence": "The bookshelf has no doors; its real motion is shelf repositioning. The GLB contains shelf_reposition_32mm and shelf_pins_reposition_32mm. In the isolated Godot 4.7.2 test both animations are present and the shelf moves dy=0.032 m (godot_destruction_test/godot_destruction_test.log)."
+  },
+  {
+   "gate": 5,
+   "name": "Destruction-ready separate parts with physics metadata",
+   "result": "pass",
+   "evidence": "The v16 GLB has 36 mesh nodes, all carrying the bookshelf element extra; structural panels carry mass, material, joint, breakable, destruction, HP, cover and damage-state metadata. The isolated Godot test passes damage-state visibility 0-3, bullet destruction of the side panel, panel separation at state 3, and movement of all 42 explosion debris bodies."
+  },
+  {
+   "gate": 6,
+   "name": "Real licensed sounds",
+   "result": "pass",
+   "evidence": "Three real CC0 Freesound files are present in sounds/ with sources in sounds/SOUNDS.md: shelf seat wood knock, shelf impact knock, and panel break crack."
+  },
+  {
+   "gate": 7,
+   "name": "Separate element only",
+   "result": "pass",
+   "evidence": "The exported GLB contains only bookshelf meshes, materials, animations and loot-zone empties; preview floor, lights and camera are created only in render scripts and are not exported. The unit is empty, with no books or room objects."
+  },
+  {
+   "gate": 8,
+   "name": "Cinematic preview compared with reference board",
+   "result": "pass",
+   "evidence": "V16 Cycles previews (front, three-quarter, back, pin close-up and wear close-up) are rendered close with the element filling the frame. Muse compared them with reference_board.webp and comparison.png: the silhouette and shelf lines match the verified dimensions, the side grain is straight and low-contrast rather than pinstripe/bark, the birch reads warm rather than pale peach, and the wear close-up shows recessed chip/groove geometry rather than flat surface plates."
+  }
+ ],
+ "judgment": "accepted",
+ "judgment_note": "V16 replacement repair after rejection for pale peach colour, pinstripe grain, absent wear and low-sample previews: CC0 birch PBR was regenerated with compressed straight grain and warm palette means (#b79977 vertical, #bb9f7e horizontal), all panel UVs were remapped to a consistent no-wrap 1.20 m world scale, veneer normal strength was reduced to 0.35, and wear was cut into the geometry as chip notches, shelf grooves and side dents with recessed core inserts. Previews were rerendered at up to 64 adaptive Cycles samples and judged against the reference board under the 1% rule. The isolated Godot destruction test passes; Desert Storm was not modified.",
+ "measurements": {
+  "animation_duration_s": 2.5,
+  "animations": [
+   "shelf_reposition_32mm",
+   "shelf_pins_reposition_32mm"
+  ],
+  "exported_bounds_m_including_fastener_protrusions": [
+   0.8022,
+   0.2805,
+   1.0615
+  ],
+  "frame_size_m": [
+   0.8,
+   0.28,
+   1.06
+  ],
+  "glb_triangles": 38050,
+  "glb_vertices": 66859,
+  "mesh_objects": 36,
+  "glb_nodes": 39,
+  "render_engine": "Blender 4.2.8 Cycles CPU, 640x800 main previews and 640x640 close-ups, maximum 64 adaptive samples (threshold 0.04, minimum 16), denoised",
+  "birch_vertical_texture_mean": "#b79977",
+  "birch_horizontal_texture_mean": "#bb9f7e",
+  "edge_banding_texture_mean": "#c2a384",
+  "back_fibreboard_texture_mean": "#8d6b4c",
+  "uv_tile_m": 1.2,
+  "engine_test": "Godot 4.7.2 headless isolated project: GODOT_DESTRUCTION_TEST_ALL_PASS"
+ },
+ "model": "IKEA BILLY bookcase 80x106 cm, birch veneer (article 802.797.86), empty",
+ "outputs": {
+  "blend": "processed/rebuilt/elements/bookshelf/bookshelf.blend",
+  "comparison": "processed/rebuilt/elements/bookshelf/comparison.png",
+  "glb": "processed/rebuilt/elements/bookshelf/bookshelf.glb",
+  "previews": [
+   "processed/rebuilt/elements/bookshelf/preview_front.png",
+   "processed/rebuilt/elements/bookshelf/preview_threequarter.png",
+   "processed/rebuilt/elements/bookshelf/preview_back.png",
+   "processed/rebuilt/elements/bookshelf/preview_pin_closeup.png",
+   "processed/rebuilt/elements/bookshelf/preview_wear_closeup.png"
+  ],
+  "sounds": [
+   "processed/rebuilt/elements/bookshelf/sounds/shelf_seat_wood_knock_cc0.mp3",
+   "processed/rebuilt/elements/bookshelf/sounds/shelf_impact_knock_cc0.mp3",
+   "processed/rebuilt/elements/bookshelf/sounds/panel_break_crack_cc0.mp3"
+  ],
+  "textures": [
+   "processed/rebuilt/elements/bookshelf/textures/birch_vertical.png",
+   "processed/rebuilt/elements/bookshelf/textures/birch_vertical_normal.png",
+   "processed/rebuilt/elements/bookshelf/textures/birch_vertical_roughness.png",
+   "processed/rebuilt/elements/bookshelf/textures/birch_vertical_ao.png",
+   "processed/rebuilt/elements/bookshelf/textures/birch_horizontal.png",
+   "processed/rebuilt/elements/bookshelf/textures/birch_horizontal_normal.png",
+   "processed/rebuilt/elements/bookshelf/textures/birch_horizontal_roughness.png",
+   "processed/rebuilt/elements/bookshelf/textures/birch_horizontal_ao.png",
+   "processed/rebuilt/elements/bookshelf/textures/edge_banding.png",
+   "processed/rebuilt/elements/bookshelf/textures/back_fibreboard.png",
+   "processed/rebuilt/elements/bookshelf/textures/chip_core.png",
+   "processed/rebuilt/elements/bookshelf/textures/brass_pin.png"
+  ],
+  "verification": [
+   "processed/rebuilt/elements/bookshelf/verify_v16.log",
+   "processed/rebuilt/elements/bookshelf/repair_v16.log",
+   "processed/rebuilt/elements/bookshelf/godot_destruction_test/godot_destruction_test.log"
+  ]
+ },
+ "reference": {
+  "board": "references/elements/bookshelf/reference_board.webp",
+  "clear_compartments_mm": [
+   296,
+   301,
+   317
+  ],
+  "palette": "references/elements/bookshelf/palette.json",
+  "path": "references/elements/bookshelf/reference.md",
+  "photo": "references/elements/bookshelf/billy_front_photo.jpg",
+  "shelf_tops_mm": {
+   "adjustable_middle_top": 404,
+   "adjustable_upper_top": 724,
+   "bottom_fixed_top": 89
+  },
+  "sources_licences": "Wikimedia Commons photo by Magnus B\u00e4ck (public domain) for reference only; IKEA product dimensions/materials; Wikipedia construction notes; generated board checked against photo/dimensions. No photo used as a texture.",
+  "verified_dimensions_mm": {
+   "back_thickness": 3,
+   "depth": 280,
+   "height": 1060,
+   "panel_thickness": 19,
+   "pin_hole_spacing": 32,
+   "width": 800
+  },
+  "views": [
+   "front empty",
+   "left side",
+   "right side",
+   "back with nails",
+   "top",
+   "underside",
+   "pin-hole close-up",
+   "brass pin close-up",
+   "edge/joint close-up",
+   "grain close-up"
+  ]
+ },
+ "gameplay": {
+  "cover": {
+   "class": "crouch_low_cover",
+   "height_m": 1.06,
+   "width_m": 0.8,
+   "depth_m": 0.28,
+   "penetration_class": "19mm_particleboard_rifle_penetrable_pistol_partial",
+   "concealment": "full frontal concealment when crouched behind unit; open shelves do not block sightlines through compartments from front"
+  },
+  "destruction": {
+   "states": [
+    "0_intact",
+    "1_impacted",
+    "2_splintered_cracked",
+    "3_broken_separate_panel"
+   ],
+   "panel_hp": {
+    "side": 120,
+    "top": 100,
+    "bottom": 100,
+    "adjustable_shelf": 70,
+    "back": 30,
+    "plinth": 50
+   },
+   "debris_class": "particleboard_panel_splinters",
+   "battle_damage_nodes": [
+    "battle_impact_side_right",
+    "battle_splinter_shelf_middle",
+    "battle_crack_back_panel",
+    "battle_scorch_plinth"
+   ]
+  },
+  "interaction": {
+   "loot_zones": [
+    {
+     "node": "loot_zone_bottom",
+     "shelf_top_m": 0.089,
+     "zone_m": "0.762x0.260x0.296",
+     "reach": "standing_reach"
+    },
+    {
+     "node": "loot_zone_middle",
+     "shelf_top_m": 0.404,
+     "zone_m": "0.762x0.260x0.301",
+     "reach": "standing_reach"
+    },
+    {
+     "node": "loot_zone_top",
+     "shelf_top_m": 0.724,
+     "zone_m": "0.762x0.260x0.317",
+     "reach": "standing_reach"
+    }
+   ],
+   "shelf_max_load_kg": 30,
+   "shelf_reposition": "32mm pin grid, baked animation"
+  },
+  "usability": {
+   "result": "PASS",
+   "character_height_m": 1.75,
+   "checks": "Frame 800x280x1060 mm real size; all shelf tops (89/404/724 mm) within standing reach; unit height 1.06 m below character height; no opening parts to clip; interior width 762 mm; GLB bounds and usability checks verified in verify_v16.log."
+  }
+ }
+}
