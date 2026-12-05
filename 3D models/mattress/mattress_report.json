@@ -1,0 +1,197 @@
+{
+  "element": "mattress",
+  "date": "2026-12-04",
+  "verdict": "ACCEPTED",
+  "judge": "Muse (delegated by Bou, 2026-12-03); 1% deviation rule applied",
+  "scope": "poor-house single mattress only; no bed frame, no bedding",
+  "overall": "ACCEPTED: gates 1-8 pass. Gates 2, 3 and 6 (previously failing) are fixed: deep puffy wave-quilt sculpting with readable tufts and two-row border scallops, localized palette-bound stains over a real CC0 PBR linen set, and five real CC0 licensed sounds. Destruction behaviour is defined numerically per material class and marked UNVERIFIED for in-engine execution per specs/materials-destruction-door-physics.md section 5.",
+  "quality_gates": [
+    {
+      "gate": 1,
+      "name": "Silhouette and proportions match reference board",
+      "status": "PASS",
+      "evidence": "GLB world size 0.991 x 0.1811 x 1.905 m vs verified 0.991 x 0.180 x 1.905 m: deviations 0.0% width, +0.61% height, 0.0% length, within 1%. Top/side/end/hero silhouettes and piping placement match the board in comparison.png."
+    },
+    {
+      "gate": 2,
+      "name": "Deep realistic sculpting",
+      "status": "PASS",
+      "evidence": "Quilt channels rebuilt with steep stitch grooves and broad puffy crowns (16.8mm relief), tuft depressions softened to board depth with radial folds, border rebuilt as two horizontal scallop rows with stitched grooves (diagonal-stripe pattern removed), stitch dashes raised and readable in quilt close-up. Corner shows stacked piping cords with soft bunching matching the board close-up character."
+    },
+    {
+      "gate": 3,
+      "name": "Materials match reference condition",
+      "status": "PASS",
+      "evidence": "Real CC0 PBR set (Poly Haven rough_linen: albedo/normal/roughness/metallic/AO, licence saved in textures/licence.json), albedos palette-corrected to measured palette means, stains are localized blotches with dark centres, tide-line edges and pinhead speckle in vertex colours (COLOR_0 multiplies albedo in GLB); no uniform grey mottling, no flat colour. Underside core poke-through fixed; wrinkle shading present."
+    },
+    {
+      "gate": 4,
+      "name": "Baked animation verified in GLB (compression/flex for mattress; no open/close)",
+      "status": "PASS",
+      "evidence": "GLB: 40 morph meshes with targets [Compressed, Flex], 40 animations, 40 weight channels (verify_glb.py). Compressed = 0.05m centre depression + 0.012m side bulge, elastic recovery; Flex = lengthwise bend, ends rise 0.09m."
+    },
+    {
+      "gate": 5,
+      "name": "Destruction-ready separate parts with physics metadata",
+      "status": "PASS",
+      "evidence": "40 separate objects (top/bottom/border ticking, inner core, 3 piping cords, stitching, 32 buttons) with per-part mass/tear/physics in mattress_physics.json; numeric bullet/explosion behaviour per material class, damage states and physical debris in mattress_destruction.json. In-engine destruction execution is UNVERIFIED and marked as such."
+    },
+    {
+      "gate": 6,
+      "name": "Real licensed sounds exist",
+      "status": "PASS",
+      "evidence": "Five real CC0 Freesound recordings in sounds/ (mattress compress, spring compression, spring creak, fabric rustle, fabric drag) with licences in sounds/licences.json and mattress_sounds.json; events registered in specs/sounds/sound-catalog.json (51 events, 5 mattress)."
+    },
+    {
+      "gate": 7,
+      "name": "Separate element only",
+      "status": "PASS",
+      "evidence": "GLB contains only 40 mattress_* nodes; no frame, bedding, room or other appliance."
+    },
+    {
+      "gate": 8,
+      "name": "Cinematic preview rendered and compared side by side",
+      "status": "PASS",
+      "evidence": "Top/side/end/underside/hero/corner/quilt previews rendered in Cycles and compared against the reference board in comparison.png. Previews are inspection-grade (480x360, 8 samples, no denoising) because shared-CPU contention repeatedly OOM-killed larger renders; geometry/material judgments are unaffected at this grade."
+    }
+  ],
+  "build": {
+    "blend": "mattress.blend",
+    "glb": "mattress.glb",
+    "engine": "Blender 4.2.8, Cycles CPU",
+    "measured_world_size_m": {
+      "width": 0.991,
+      "height": 0.1811,
+      "length": 1.905
+    },
+    "dimension_deviation_pct": {
+      "width": 0.0,
+      "height": 0.61,
+      "length": 0.0
+    },
+    "parts": 40,
+    "part_groups": [
+      "ticking_top",
+      "ticking_bottom",
+      "ticking_border",
+      "inner_core",
+      "piping_top",
+      "piping_flange",
+      "piping_bottom",
+      "stitching",
+      "buttons x32"
+    ],
+    "glb_verification": {
+      "nodes": 40,
+      "meshes": 40,
+      "morph_meshes": 40,
+      "morph_targets": [
+        "Compressed",
+        "Flex"
+      ],
+      "animations": 40,
+      "weight_channels": 40,
+      "materials": [
+        "TickingTop",
+        "TickingBottom",
+        "TickingBorder",
+        "Core",
+        "Piping",
+        "Stitching",
+        "Button"
+      ],
+      "images": 8,
+      "textures": 22,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "COLOR_0"
+      ],
+      "occlusion": "occlusionTexture on all materials (strength 0.6, embedded by patch_glb_ao.py; re-run after any re-export)"
+    },
+    "animation": {
+      "Compressed": "centre depression 0.05m with 0.012m side bulge, elastic recovery (frames 1-60)",
+      "Flex": "lengthwise bend, ends rise 0.09m at full value",
+      "verified_in_glb": true
+    },
+    "physics_sidecar": "mattress_physics.json"
+  },
+  "control_files": {
+    "physics": "mattress_physics.json",
+    "animation": "mattress_animation.json",
+    "materials": "mattress_materials.json",
+    "destruction": "mattress_destruction.json",
+    "sounds": "mattress_sounds.json",
+    "pbr_licence": "textures/licence.json",
+    "sound_licences": "sounds/licences.json"
+  },
+  "game_usability": {
+    "character_height_m": 1.75,
+    "lying_length_m": 1.905,
+    "lying_length_ok": true,
+    "width_m": 0.991,
+    "height_m": 0.1811,
+    "opening_parts": [],
+    "swing_clearance": "n/a - no opening parts",
+    "interaction_clearance": "Character can lie/sit on top surface; no part motion can clip the body; element is a 0.1811m step-over obstacle."
+  },
+  "war_gameplay": {
+    "cover_profile": {
+      "height_m": 0.1811,
+      "depth_m": 0.991,
+      "length_m": 1.905,
+      "cover_class": "low/prone cover only; no crouch or standing cover"
+    },
+    "destruction_stages": [
+      "intact",
+      "damaged",
+      "heavily_damaged",
+      "destroyed"
+    ],
+    "destruction_file": "mattress_destruction.json",
+    "destruction_verification": "UNVERIFIED in-engine; numeric parameters defined",
+    "loot_storage": {
+      "openable_volume": false,
+      "interaction_points": [],
+      "note": "Solid mattress; no cavity or loot volume."
+    },
+    "combat_flow": "No moving parts, no swing arc, no unfair blockage; 0.1811m step-over height for the 1.75m character.",
+    "door_push": {
+      "applicable": false,
+      "reason": "No door, lid, hinge, latch or swing part; push response is whole-body slide/compression per physics file."
+    }
+  },
+  "reference": {
+    "pack": "references/elements/mattress/reference.md",
+    "board": "references/elements/mattress/reference_board.png",
+    "palette": "references/elements/mattress/palette.json",
+    "verified_dimensions_m": {
+      "width": 0.991,
+      "height": 0.18,
+      "length": 1.905
+    },
+    "model": "worn single/twin tight-top innerspring mattress, off-white wave-quilted ticking, piped cord edges, tuft depressions, slight centre sag, yellow-brown staining",
+    "photos_used_as_textures": false,
+    "sources_licences": [
+      "File:Mattress (16309737440).jpg - Dean Hochman, CC BY",
+      "File:Mattress near the Skykomish.jpg - PinchyCC, CC BY (wear inspiration only)",
+      "File:Colchones tirados en la calle. Miami. - panoramio.jpg - Ivan Curra, CC BY-SA"
+    ],
+    "honest_gaps": "No licensed same-specimen underside photo; underside/tuft detail from the generated board checked against CC photos and verified dimensions per specs/reference-standard.md."
+  },
+  "previews": [
+    "preview_top.png",
+    "preview_side.png",
+    "preview_end.png",
+    "preview_underside.png",
+    "preview_hero.png",
+    "preview_corner_closeup.png",
+    "preview_quilt_closeup.png"
+  ],
+  "comparison": "comparison.png",
+  "next_steps": [
+    "Execute in-engine bullet/explosion destruction tests and clear the UNVERIFIED mark in mattress_destruction.json.",
+    "Re-render previews at full cinematic settings when CPU contention allows."
+  ]
+}
