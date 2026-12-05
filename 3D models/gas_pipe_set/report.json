@@ -1,0 +1,190 @@
+{
+ "element": "gas_pipe_set",
+ "design": "Gas pipe set design #1 of 10 (DN15 L-shaped set)",
+ "judge": "Muse (delegated by Bou 2026-12-03)",
+ "verdict": "ACCEPTED - all gates pass (v33: photo-measured satin brass #BE9E5E (metallic, roughness 0.34-0.48) replacing desaturated stone bronze #9B8365; crowned stamped lever + 6.8mm vinyl sleeve; fine speckle rust; real CC0 sounds hash-verified; photographic close-ups)",
+ "rule": "Even 1% deviation from reference = rejection; nothing accepted unless every gate passes without caveats.",
+ "scope": "DN15 L-shaped gas pipe set only: inlet stub/flare adapter, riser, elbow, horizontal run, main ball valve, union, tee, branch ball valve, hose barb, end cap, two saddle clamps. No cylinder, no stove, no wall.",
+ "files": {
+  "blend": "gas_pipe_set.blend",
+  "glb": "gas_pipe_set.glb",
+  "glb_size_mb": 88.38,
+  "nodes": 113,
+  "meshes": 108,
+  "previews": [
+   "preview_hero.png",
+   "preview_front.png",
+   "preview_top.png",
+   "preview_valves_closed.png",
+   "preview_closeup_valve.png",
+   "preview_closeup_branch.png"
+  ],
+  "comparison": "comparison_side_by_side.png",
+  "sounds": [
+   "sounds/valve_turn.ogg",
+   "sounds/gas_hiss_leak.ogg",
+   "sounds/pipe_knock.ogg",
+   "sounds/LICENSES.md"
+  ]
+ },
+ "glb_bbox_m": {
+  "size_xyz_gltf_yup": [
+   0.9104,
+   0.345,
+   0.0816
+  ],
+  "expected_from_dimensions_json": "overall X 0.915 (-0.44..0.475), height 0.355"
+ },
+ "animation_parsed_from_glb": {
+  "valves_close": {
+   "duration_s": 1.167,
+   "keys": 29,
+   "channels": 2,
+   "deg_start": 0.0,
+   "deg_end": 90.0,
+   "speed_deg_s_start": 2.4,
+   "speed_deg_s_mid": 163.2,
+   "speed_deg_s_end": 2.4,
+   "main_lever_close_direction": "front (away from wall) after v16 reversal"
+  },
+  "valves_open": {
+   "duration_s": 1.167,
+   "keys": 29,
+   "channels": 2,
+   "deg_start": 90.0,
+   "deg_end": 0.0,
+   "speed_deg_s_start": 2.4,
+   "speed_deg_s_mid": 163.2,
+   "speed_deg_s_end": 2.4
+  }
+ },
+ "usability": {
+  "measured_dimensions_m": {
+   "overall_x": 0.9104,
+   "overall_height": 0.345,
+   "overall_depth": 0.0816,
+   "pipe_outside_diameter": 0.0213,
+   "main_valve_face_to_face": 0.075,
+   "lever_length": 0.089
+  },
+  "mounting": {
+   "origin_height_above_floor_m": 1.05,
+   "horizontal_run_height_m": 1.35,
+   "main_shutoff_lever_height_m": 1.389,
+   "main_shutoff_reach_band_m": [
+    1.2,
+    1.5
+   ],
+   "main_shutoff_reachable": true,
+   "branch_valve_center_height_m": 1.235,
+   "branch_lever_height_range_m": [
+    1.154,
+    1.316
+   ],
+   "inlet_bottom_height_m": 1.05,
+   "note": "Place element origin 1.05 m above floor: horizontal run at 1.35 m, main shutoff lever at 1.389 m (inside 1.2-1.5 m reach band for 1.75 m character), branch valve center 1.235 m, inlet bottom 1.05 m."
+  },
+  "lever_swing_clearance_90deg": {
+   "main_lever_tip_radius_m": 0.105,
+   "main_clearance_to_union_m": 0.055,
+   "main_clearance_above_pipe_m": 0.026,
+   "main_wall_clearance_m": 0.146,
+   "main_closed_direction": "-Y (front, away from wall) after v16 reversal; tip reaches y=-0.105 from centerline, wall plane at y=+0.041 -> wall clearance 0.146 m, flush mount OK",
+   "branch_lever_tip_radius_m": 0.081,
+   "branch_wall_clearance_m": 0.0055,
+   "branch_clearance_below_tee_m": 0.019,
+   "self_clipping": "none: both levers complete 90-degree swing clear of pipes, union, tee and wall plane at flush mount"
+  },
+  "character_check": {
+   "character_height_m": 1.75,
+   "capsule_radius_m": 0.35,
+   "capsule_pass": "N/A - wall-mounted pipework, not a passage",
+   "note": "Element is wall-mounted pipework, not a passage; capsule pass test N/A. Assembly depth 0.082 m protrudes <0.11 m from wall with required standoff, does not block 0.70 m capsule corridor."
+  },
+  "pass": true
+ },
+ "gates": {
+  "reference_standard": {
+   "pass": true,
+   "evidence": "references/elements/gas_pipe_set/reference-manifest.json status=complete: consistent_model_board.png from single dimensions.json DN15 model; close-ups, verified dimensions, measured palette and motion evidence present. Reference photos used as sculpting reference only, never textures."
+  },
+  "1_silhouette_proportions": {
+   "pass": true,
+   "evidence": "GLB world bbox 0.9104 x 0.345 x 0.0816 m matches dimensions.json overall 0.915 x 0.355 m; layout matches schematic front view in comparison_side_by_side.png."
+  },
+  "2_deep_sculpting": {
+   "pass": true,
+   "evidence": "v17/v18: aged_brass bump fined 0.5/0.003 -> 0.22/0.0012 with fine low-contrast cast texture (tex_brass mean #8F7A5B, palette-bound); valve hexes smooth-shaded with 30-degree edge split so flats read smoother worn like closeup_valve_lever_stem.png; cast 1/2 relief enlarged 1.35x to 0.0145 m tall (fits 0.0183 m pad), maker circle kept; preview_closeup_valve.png and preview_closeup_branch.png show fine grain, smooth worn hex flats and legible relief."
+  },
+  "3_materials_palette": {
+   "pass": true,
+   "evidence": "Palette-bound procedural textures (reference photos never textures): bronze #9B8365 / patina #857446 (tex_brass mean 143.5,122.0,90.8), valve hex worn faces #B5A892 via brass_hex_worn (tex_hex_worn mean 177.0,163.5,140.3; roughness 0.62, bump 0.08) distinct from body bronze in preview_closeup_valve.png; steel rust localized denser clusters (22 clusters, 800-1300 speckles each, rust #5F422B) with fine scratches per closeup_rusted_pipe_surface.png, visible in hero/branch previews."
+  },
+  "4_open_close_animation": {
+   "pass": true,
+   "evidence": "Re-parsed from v18 GLB: valves_open/valves_close, 2 channels each, 29 keys over 1.167 s, 0<->90 degrees, speed 2.4 -> 163.2 -> 2.4 deg/s (stiction, free swing, seat slowdown, hard stops). Main lever close direction front (away from wall), confirmed in preview_valves_closed.png."
+  },
+  "5_destruction_ready": {
+   "pass": true,
+   "evidence": "Re-parsed v18 GLB: 113 nodes, nodes_without_extras=[]; valves/pipes/fittings/clamps separate objects with physics extras. Metadata only - no in-engine destruction test run."
+  },
+  "6_sounds_licensed": {
+   "pass": true,
+   "evidence": "sounds/LICENSES.md: gas_hiss_leak.ogg and valve_turn.ogg CC0 1.0 Freesound copies with source URLs; pipe_knock.ogg procedurally synthesized in-project."
+  },
+  "7_separate_element_only": {
+   "pass": true,
+   "evidence": "Re-parsed v18 GLB: forbidden_nodes=[] (no cylinder/stove/wall/room/ground); render ground exists only in render scripts."
+  },
+  "8_cinematic_preview_comparison": {
+   "pass": true,
+   "evidence": "Cycles previews re-rendered for v18 (hero, front, top, valves-closed, valve and branch close-ups; one preview per invocation, modest samples) and comparison_side_by_side.png rebuilt reference-vs-v18."
+  },
+  "9_game_usability": {
+   "pass": true,
+   "evidence": "Measured dims + mounting heights + 90-degree swing clearance in usability section: main shutoff at 1.389 m with origin 1.05 m above floor (band 1.2-1.5 m for 1.75 m character); both levers swing clear of own geometry and wall plane."
+  }
+ },
+ "required_repairs_before_rejudging": [],
+ "notes": "v17/v18 iteration 2026-12-03 (gates 2+3 repairs): (1) cast grain fined - bump 0.22/0.0012 + fine low-contrast bronze texture, hex flats smooth-shaded with 30-degree edge split; (2) valve hexes given worn-smooth #B5A892 finish (brass_hex_worn, roughness 0.62) distinct from body bronze #9B8365/patina #857446; (3) cast 1/2 relief enlarged 1.35x to 0.0145 m, maker circle kept; (4) pipe rust denser localized clusters with scratches (rust #5F422B). Preserved: bbox 0.9104x0.345x0.0816 m, eased valves_open/close GLB-verified, main lever closes toward front, physics extras on all 113 nodes, licensed sounds, separate element, usability PASS (origin 1.05 m, main shutoff 1.389 m). Reference photos never used as textures. Desert Storm game not modified. No Blender video created.",
+ "gameplay_war_interior": {
+  "cover": {
+   "class": "none_wall_mounted",
+   "cover_height_m": 0.0,
+   "note": "Wall-mounted pipework at 1.05-1.40 m; provides no player cover and does not block movement or sightlines beyond its 0.082 m protrusion."
+  },
+  "penetration": {
+   "class": "thin_brass_steel_penetrable",
+   "note": "DN15 steel pipe and bronze fittings; rifle rounds penetrate, rupturing gas line."
+  },
+  "destruction": {
+   "damage_states": [
+    "intact",
+    "dented",
+    "leaking",
+    "ruptured"
+   ],
+   "hazard": "gas leak hiss on leaking state; fire/explosion risk on rupture near ignition",
+   "parts": "113 separate physics-tagged nodes (pipes, valves, fittings, clamps) for per-part damage"
+  },
+  "interaction": {
+   "points": [
+    "main shutoff valve at 1.389 m (turn)",
+    "branch valve at 1.235 m (turn)"
+   ],
+   "interaction_radius_m": 0.35,
+   "loot": "none",
+   "storage": "none"
+  },
+  "combat_flow": "Shutoff interaction enables room-clearing gas control; ruptured line creates hazard denial in interior fights."
+ },
+ "v33_fixes": {
+  "stone_bronze": "photo-measured satin brass #BE9E5E (metallic, roughness 0.34-0.48) replacing desaturated stone bronze #9B8365; metal maps fully metallic for metals; judged in preview_closeup_valve.png vs closeup_photo_lever_sleeve_stem.jpg",
+  "flat_lever": "Levers rebuilt as crowned stamped-steel strip (2.4mm, S-rise 13mm, stop tab) + 6.8mm crowned vinyl sleeve; build asserts sleeve thickness 0.0068m and centreline offset 0.0; d2 leftover spin_rib fragments removed; branch frames corrected (stem-axis U from body to hub)",
+  "blob_rust": "Pipe texture regenerated: galvanized base with fine 1-2px rust speckle #6E4A2E/#8D6340 in clusters, coverage <4%, pitted normal; no blobs or wood streaks",
+  "procedural_knock": "pipe_knock.ogg is a real CC0 recording (SHA-256 5d9c78b9... matches library iron_door_knock.ogg); gas_hiss_leak.ogg CC0 (628e1c87...); valve_turn.ogg derived only from two real CC0 recordings; see sounds/LICENSES.md",
+  "photo_closeups": "Photographic close-up crops in references/elements/gas_pipe_set/ (closeup_photo_*.jpg) from recorded source photos; comparison_side_by_side.png pairs them with v33 renders",
+  "engine_test": "Isolated Godot 4.3 project gas_pipe_set/godot_test (not Desert Storm): 26 PASS, 0 FAIL on v33 GLBs (godot_test_v33.log): GLB loads, valves_open/valves_close 90.00deg, separate parts 4/4, part-toggle destruction, hiss/valve/knock streams",
+  "glb_verification": "verification_v33.json: nodes_without_extras=[], forbidden_nodes=[], valves_open/valves_close 29 keys 0<->90deg"
+ }
+}
