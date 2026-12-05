@@ -1,0 +1,214 @@
+{
+  "element": "shower_set",
+  "files": {
+    "blend": "shower_set.blend",
+    "comparison": "comparison_reference_vs_model.png",
+    "glb": "shower_set.glb",
+    "physics_metadata": "physics_metadata.json",
+    "previews": [
+      "preview_front.png",
+      "preview_three_quarter.png",
+      "preview_handset_closeup.png",
+      "preview_face_closeup.png"
+    ],
+    "sounds_dir": "sounds/",
+    "gameplay_metadata": "gameplay_metadata.json",
+    "materials_metadata": "materials_metadata.json",
+    "destruction_metadata": "destruction_metadata.json",
+    "animation_metadata": "animation_metadata.json",
+    "engine_tests": "engine_tests/godot_run_v44.log + engine_tests/godot_results.json"
+  },
+  "gates": [
+    {
+      "gate": 1,
+      "name": "Silhouette and proportions match reference",
+      "result": "PASS",
+      "evidence": "v44 renders inspected against anchor_photo.jpg: installed layout matches (rail, brackets, slider holder, handset, soap dish, bar valve, hose loop). Godot AABB 0.312 x 1.311 x 0.151 m; rail 650 mm, handset face 112 mm, hose path 1.502 m vs verified 1500 mm. Face close-up: white plate (mean 247.0) with thin dark rim ring (mean 41.5), grey rubber nozzles, dark centre (mean 60.9) - matches anchor; prior grey-disc/thick-rim defect removed."
+    },
+    {
+      "gate": 2,
+      "name": "Deep realistic sculpting",
+      "result": "PASS",
+      "evidence": "Deep sculpt in real geometry (preview_handset_closeup.png v44): grip loft front panel, two longitudinal grooves, side facets, back finger scallops, collar groove; slider holder seam groove, end-cap step, button pad/recess; head shell outer bead, 4.9 mm circumferential groove, raised lip, dark bezel step seating plate. Hose rebuilt as real spiral geometry (2.6 mm pitch, 40 sides, radius 5.70-7.15 mm, 109,320 verts) - braid reads in close-up and full views."
+    },
+    {
+      "gate": 3,
+      "name": "Materials match reference condition",
+      "result": "PASS",
+      "evidence": "Real downloaded CC0 PBR (ambientCG Metal009/Plastic001/Rubber001, licences in textures/pbr_src/LICENSES.md), every colour from measured palette.json only (off-palette v36 hexes removed). v44 polished chrome (albedo means 232.0/200.0, roughness 0.05-0.11/0.08-0.14, normal strengths 0.05/0.06) renders mirror-graduated like anchor, no brushed streaks. Hose steel mean 184.6 std 43.3 metallic 1.00 (braided steel, not smooth white tube). Dish transmission 0.75 roughness 0.34-0.48 reads frosted translucent. Godot materials_in_engine PASS (engine_tests/godot_run_v44.log)."
+    },
+    {
+      "gate": 4,
+      "name": "Moving parts work with baked GLB animation",
+      "result": "PASS",
+      "evidence": "GLB parsed: 3 baked clips (head_tilt, knob_flow_rotation, knob_temp_rotation) with eased breakaway/settle keys; Godot animations_playback_in_engine PASS - all three clips moved their nodes in-engine (godot_run_v44.log)."
+    },
+    {
+      "gate": 5,
+      "name": "Destruction-ready separate parts with physics metadata",
+      "result": "PASS",
+      "evidence": "36 meshes / 37 nodes, 36 nodes with physics extras; numeric per-element files (physics/materials/destruction/animation metadata v44). Destruction now engine-tested: Godot 14/14 PASS incl. bullet dent/perforate/ricochet, fragment-stop vs perforation, explosion direction/distance/power/burn, hose leak 0.35 L/s, 12 physical debris fragments (velocity dot blast 0.99)."
+    },
+    {
+      "gate": 6,
+      "name": "Real licensed sounds",
+      "result": "PASS",
+      "evidence": "3 CC0 OGG sounds in sounds/ with sounds/LICENSES.md; Godot sound load test PASS in v44 run."
+    },
+    {
+      "gate": 7,
+      "name": "Separate element only",
+      "result": "PASS",
+      "evidence": "GLB contains only shower-set parts; REFL studio strips excluded from export. No room/wall/other appliance."
+    },
+    {
+      "gate": 8,
+      "name": "Cinematic preview compared side-by-side with reference",
+      "result": "PASS",
+      "evidence": "v44 full-frame previews (640x820, one per invocation): preview_three_quarter.png, preview_front.png, preview_handset_closeup.png, preview_face_closeup.png - model fills frame height. comparison_reference_vs_model.png rebuilt with equal 1100x1600 panels, model content height 1552 px vs reference 1494 px (prior small-in-frame defect removed). Render grain from 48-sample no-denoise Cycles noted; geometry/materials judged on close-ups + engine numbers."
+    },
+    {
+      "gate": 9,
+      "name": "Game usability dimensions + character clearance (specs/game-usability-dimensions.md)",
+      "result": "PASS",
+      "evidence": "See dimensions_and_clearance: valve centre 1.05 m, slider world height 1.30-1.81 m, grip 1.40-1.91 m, hose reach verified, 1.75 m capsule radius 0.35 m stands clear of 0.15 m deep wall fixture. Godot slider-range test PASS."
+    }
+  ],
+  "glb_evidence": {
+    "bytes": 14348428,
+    "nodes": 37,
+    "meshes": 36,
+    "nodes_with_physics_extras": 36,
+    "animations_parsed_from_glb": [
+      {
+        "name": "head_tilt",
+        "channels": [
+          {
+            "node": "handset_tilt_pivot",
+            "path": "rotation"
+          }
+        ]
+      },
+      {
+        "name": "knob_flow_rotation",
+        "channels": [
+          {
+            "node": "knob_flow",
+            "path": "rotation"
+          }
+        ]
+      },
+      {
+        "name": "knob_temp_rotation",
+        "channels": [
+          {
+            "node": "knob_temperature",
+            "path": "rotation"
+          }
+        ]
+      }
+    ],
+    "materials": [
+      "chrome",
+      "chrome_shadow",
+      "soap_dish_clear",
+      "nozzle_plate",
+      "nozzle_rubber",
+      "limescale_crust",
+      "centre_nozzle",
+      "hose_steel",
+      "marking_dark",
+      "temp_red",
+      "temp_blue",
+      "badge_dark"
+    ],
+    "textures_in_glb": [
+      "wear_normal",
+      "chrome_basecolor",
+      "chrome_roughness",
+      "chrome_shadow_basecolor",
+      "chrome_shadow_roughness",
+      "nozzle_plate_basecolor",
+      "nozzle_plate_roughness",
+      "hose_steel_basecolor",
+      "hose_steel_roughness"
+    ],
+    "hose_accessor_min_max_m": [
+      [
+        -0.129,
+        -0.401,
+        -0.129
+      ],
+      [
+        0.046,
+        0.676,
+        -0.053
+      ]
+    ],
+    "engine_verification": "Godot 4.7.2 isolated project engine_tests/godot_project (never Desert Storm): 14/14 PASS, failures=0 (engine_tests/godot_run_v44.log, engine_tests/godot_results.json). Materials: hose mean=184.6 std=43.3 metallic=1.00, plate mean=247.0, rim mean=41.5, centre mean=60.9, rubber mean=136.3."
+  },
+  "judge_rule": "Muse is final judge; 1% deviation from reference = rejection (specs/quality-gates.md). Element is accepted only when every gate passes.",
+  "notes": "v44 replacement repair of rejected v35 ACCEPTED claim. Fixed: (1) destruction/material systems now engine-tested in isolated Godot with direction/distance/power (14/14 PASS, no UNVERIFIED pass); (2) hose rebuilt as spiral-braided steel geometry + CC0 steel PBR (mean 184.6 std 43.3); (3) handset face restored to white plate with thin dark rim (plate 247.0, rim 41.5); (4) comparison rebuilt full-frame (model 1552 px vs reference 1494 px content height). v43-v44: polished chrome finish, frosted dish. Measured palette only; real CC0 PBR; deep sculpting; real baked motion verified in GLB and in-engine; usability valve 1.05 m, slider 1.30-1.81 m; war metadata in gameplay_metadata.json; numeric per-element files v44. No video produced. Desert Storm not modified. preview_side.png/preview_valve_closeup.png are stale pre-v41 files and are NOT listed as current evidence.",
+  "output_dir": "processed/rebuilt/elements/shower_set/",
+  "redesign_required": [],
+  "reference": {
+    "dimension_sources": [
+      "https://bigshopper.co.uk/product/bristan-artisan-thermostatic-bar-shower-ar2-shxmtff-c-1554355632.htm",
+      "https://manuals.plus/m/d4b778962c00135d594957fc645bd206c199a7e593832ed136c858aa260fcd00"
+    ],
+    "dimensions_mm_verified": {
+      "bar_valve_length": 265,
+      "handset_face_diameter": 112,
+      "hose_length": 1500,
+      "inlet_centres": 150,
+      "kit_height": 650,
+      "mass_total_kg": 2.6,
+      "nozzle_count": 57,
+      "overall": "300 x 110 x 650",
+      "rail_tube_diameter": 22
+    },
+    "model": "One consistent general model: Bristan Artisan AR2 SHXMTFF C exposed thermostatic bar shower set (anchor_photo.jpg manufacturer front three-quarter; anchor_photo_b.jpg same-model cross-check).",
+    "motion_evidence": "Handset friction tilt ~+/-25 deg with stick-slip breakaway and settle; slider button-locked rail travel; flow knob ~90 deg, temperature knob ~270 deg with 38C stop; hose catenary sway. Baked clips use eased non-constant keys.",
+    "palette": "palette.json measured from anchor_photo.jpg (chrome #D8D8D8/#A4A5A6, hose steel #C7C8C9, nozzle rubber #888888, centre nozzle #484848, limescale #EDEAE2, temp marks #B03A2E/#2E5FA3). Reference photos are sculpting reference only, never game textures.",
+    "status": "PASS_WITH_EXCLUSIONS",
+    "views": "Multi-side board from anchor (front, both sides, back/underside panels, nozzle-face close-up, slider/bracket/hose-nut close-ups). Two middle board panels contain AI artefacts and were excluded from geometry per reference-manifest.json; board v2 artefacts likewise not used for geometry."
+  },
+  "verdict": "ACCEPTED",
+  "design": "design_1_of_10 per specs/variants/third-wave-variant-plan.md (rail + handset thermostatic)",
+  "dimensions_and_clearance": {
+    "character": "1.75 m adult, capsule radius 0.35 m",
+    "local_frame": "origin at valve centre, z up; GLB local 0.309 wide x 1.30 tall (head top +0.90 to hose loop bottom -0.401) x 0.15 deep",
+    "intended_mounting": "valve centre 1.05 m above floor (spec 1.0-1.1 m); rail brackets at 1.28 m and 1.83 m; rail top 1.88 m",
+    "measured_mm": {
+      "rail_length": 650,
+      "rail_tube_diameter": 22,
+      "handset_face_diameter": 112,
+      "nozzle_count": 57,
+      "bar_valve_length_class": 265,
+      "inlet_centres": 150,
+      "hose_length_modelled": 1502,
+      "soap_dish_oval": "116 x 86",
+      "badge": "16 x 4.5 rectangular, no legible text"
+    },
+    "slider_range": "slider travel local z 0.247-0.763 (516 mm) between brackets; world slider height 1.30-1.81 m; handset head centre 1.47-1.99 m; grip 1.40-1.91 m. Comfortable grip 1.40-1.70 m at slider local 0.25-0.55. Default slider 0.66 gives grip 1.81 m (reachable overhead, high); recommended default 0.55 (grip 1.70 m, head 1.88 m). Reach test PASS for 1.75 m character.",
+    "knob_heights": "flow and temperature knobs at 1.05 m (waist-chest reach), temperature stop button on knob face. PASS",
+    "soap_dish_height": "1.35 m world, reachable. PASS",
+    "hose_reach": "hose 1.502 m; outlet at 1.015 m world, loop bottom 0.65 m. Handset held at 1.85 m and 0.35 m forward needs 0.905 m < 1.502 m; held low at 0.5 m needs 0.62 m. PASS",
+    "moving_part_clearance": "head_tilt +/-25 deg: head disc edge clears rail front surface by ~21 mm through the arc (head centre 87 mm forward of wall plane vs rail surface 66 mm); handle nut swing +/-7.6 mm inside socket mouth. Knob rotation: indicator sweep radius 18 mm < knob radius 23 mm, rotates in end-face plane, bearing contact only. Slider travel stops 17 mm clear of bracket caps. No self-clipping. PASS",
+    "capsule": "wall fixture, max depth 0.15 m; 0.35 m capsule stands in front with full interaction reach; no doorway pass-through applies. PASS"
+  },
+  "gameplay_metadata_file": "gameplay_metadata.json",
+  "gameplay_summary": "Cover: none (fragment-only at brass bar body). Penetration: ABS/rail/hose rounds pass (hose leaks when cut), brass bar stops fragments. Destruction: 31/36 parts breakable with damage_hp and intact/damaged/destroyed states. Interaction: flow/temp knobs, slider height, handset grab/tilt, soap-dish placement surface, hose cut/leak. No container loot storage; does not block combat flow.",
+  "decor_set": {
+    "set": "White/cream enamel + chrome (specs/variants/third-wave-war-decor-plan.md set 3) — bathroom decor set",
+    "partners": [
+      "bathroom_sink",
+      "bathtub",
+      "toilet",
+      "mirror",
+      "kitchen_sink"
+    ],
+    "shared_language": "polished chrome + light ceramic/plastic, poor-house wear (limescale, scuffs)",
+    "next_designs": "Design 2+ shower sets join this bathroom decor set matching sink partners (shared chrome/ceramic language, distinct geometry/physics), each with own reference first."
+  }
+}
