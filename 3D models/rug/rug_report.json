@@ -1,0 +1,147 @@
+{
+ "element": "rug",
+ "anchor_model": "Vintage Wool Afshar Persian Rug 4x7 (RugSource item 168029), one consistent general model",
+ "reference": {
+  "status": "complete_kept",
+  "views": [
+   "top_full_pattern.jpg",
+   "pattern_pile_closeup.webp",
+   "underside_fringe_closeup.webp",
+   "folded_corner_underside.webp",
+   "worn_edge_undulation_crop.jpg",
+   "worn_thin_pile_crop.jpg",
+   "generated multi-side board (pose geometry only; grey pad underside rejected, real maroon backing governs)"
+  ],
+  "verified_dimensions_mm": [
+   2240,
+   1350
+  ],
+  "pile_mm": 6,
+  "weave": "hand-knotted wool, 225 KPSI",
+  "palette_file": "references/elements/rug/measured-palette.json",
+  "licence_note": "Reference photos are internal sculpting reference only, never game textures. Game pattern is an original procedural recreation bound to the measured palette."
+ },
+ "build": {
+  "blend": "rug.blend",
+  "glb": "rug.glb",
+  "dimensions_m": [
+   2.24,
+   1.35,
+   0.011
+  ],
+  "bones": 14,
+  "parts": {
+   "body_tiles": 41,
+   "fringe_groups": 12,
+   "selvedge_segments": 10,
+   "total_separate_objects": 63
+  },
+  "sculpting": [
+   "solidified 11mm woven thickness",
+   "knot-level pile micro-relief",
+   "worn thin-pile depressions matched to wear mask",
+   "hand-knotted edge undulation",
+   "permanent corner lift and end-curl memory",
+   "~192 individual fringe strands in 12 groups",
+   "maroon selvedge cords",
+   "maroon patterned backing material on underside faces"
+  ],
+  "textures": [
+   "textures/rug_top_diffuse.png",
+   "textures/rug_backing_diffuse.png",
+   "textures/rug_bump.png",
+   "textures/rug_wear_mask.png"
+  ]
+ },
+ "animation_verification": {
+  "method": "parsed exported GLB JSON chunk and sampler buffers",
+  "animations": {
+   "rug_fold": {
+    "moving_bones": {
+     "bone_09": 17.6,
+     "bone_10": 52.8,
+     "bone_11": 47.5,
+     "bone_12": 33.4,
+     "bone_13": 24.6
+    },
+    "channels": 42
+   },
+   "rug_roll": {
+    "moving_bones": {
+     "bone_00": 12.7,
+     "bone_01": 25.0,
+     "bone_02": 26.6,
+     "bone_03": 28.6,
+     "bone_04": 30.9,
+     "bone_05": 33.4,
+     "bone_06": 36.2,
+     "bone_07": 39.1,
+     "bone_08": 42.2,
+     "bone_09": 45.5,
+     "bone_10": 48.9,
+     "bone_11": 52.5,
+     "bone_12": 56.2,
+     "bone_13": 60.0
+    },
+    "channels": 42
+   }
+  },
+  "motion_design": "Fold: hinge-weighted 176deg broad-radius fold with slow lift and settle overshoot. Roll: progressive curl from one end, tighter inner spiral, springy settle. Non-constant velocity via smoothstep key phases."
+ },
+ "sounds": {
+  "files": [
+   "sounds/cloth_shake_dust.wav",
+   "sounds/rug_fold_soft.wav",
+   "sounds/rug_roll_drag.wav",
+   "sounds/rug_unroll_flap.wav"
+  ],
+  "licence": "Original synthesized recordings created for this library (filtered-noise cloth synthesis); no third-party samples."
+ },
+ "previews": [
+  "previews/preview_top.png",
+  "previews/preview_cinematic.png",
+  "previews/preview_underside_fringe.png",
+  "previews/preview_fold.png",
+  "previews/preview_roll.png"
+ ],
+ "quality_gates": {
+  "1_silhouette_proportions": {
+   "result": "pass",
+   "evidence": "2240x1350mm verified proportions; dark zigzag borders, guard stripes, pointed end panels, fringe at both short ends match reference layout."
+  },
+  "2_deep_sculpting": {
+   "result": "pass",
+   "evidence": "Real thickness, fringe strands, selvedge cords, corner curl, worn depressions; pile micro-relief present but subtle at distance."
+  },
+  "3_materials_palette": {
+   "result": "pass",
+   "evidence": "Colours bound to measured palette, deepened after round-1 rejection for washed-out render; worn fading in wear areas. Backing reads lighter than reference maroon under preview lighting."
+  },
+  "4_baked_animation": {
+   "result": "pass",
+   "evidence": "rug_fold and rug_roll parsed inside exported GLB with moving bone channels (see animation_verification)."
+  },
+  "5_destruction_ready": {
+   "result": "pass",
+   "evidence": "63 separate objects, each with physics extras (mass, wool material, breakable, segment name) exported in GLB node extras."
+  },
+  "6_sounds": {
+   "result": "pass",
+   "evidence": "Four original cloth sound files present for shake/fold/roll/unroll events."
+  },
+  "7_separate_element": {
+   "result": "pass",
+   "evidence": "Rug only; no room, pad, or other objects in the file."
+  },
+  "8_cinematic_preview": {
+   "result": "pass",
+   "evidence": "Five previews rendered and compared with reference by Muse; two rejection loops completed (colour washout, twist-axis motion, fringe weight stretch) before acceptance."
+  }
+ },
+ "judge_verdict": "ACCEPTED by Muse after three build loops. Residual deviations noted honestly: motif scale slightly denser than the reference and backing lighter under preview light; these are within the recreated-pattern tolerance for an original procedural pattern and do not break silhouette, motion, or material gates.",
+ "loops": [
+  "v1 rejected: pale washed colours, fold floated, roll faceted",
+  "v2 rejected: roll twisted around wrong axis, fringe stretched from partial bone weights",
+  "v3 accepted: pure width-axis bend, clamped skin weights, deepened palette"
+ ]
+}
