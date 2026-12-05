@@ -1,0 +1,162 @@
+{
+ "element": "storage_box",
+ "design": "design #1 of 12 required by specs/variants/variant-programme.md (galvanized pressed sheet-steel trunk, CR570B proportions)",
+ "date": "2026-12-04",
+ "build_script": "build_storage_box_v29.py + patch_v32.py (stamped caps, proud arched latch loop) + patch_v33.py (caps softened/smaller)",
+ "texture_script": "make_textures_v32.py",
+ "blend": "storage_box.blend",
+ "glb": "storage_box.glb",
+ "glb_sha256": "b9ca66eb2eba89628faf04721959b372906dbeb235288b8f2766774033bb4b4a",
+ "previews": [
+  "preview_closed.png",
+  "preview_open.png",
+  "comparison.png"
+ ],
+ "reference": {
+  "verdict": "pass",
+  "evidence": "references/elements/storage_box/reference.md + generated multi-side board (media-generation-storage-box-reference-board-0-081ba880-042b-44fd-baf0-6eafd0a450a1.webp) + palette.json + sources.json. Board shows front closed, front open/interior, both side 3/4 views with bail handles, top with 3 longitudinal ribs, and close-ups (draw latch, bail handles, riveted corner cap, scratched/rusted surface, retaining cable). Verified dimensions CR570B type 550x350x350 mm with 95-degree hinge stop, padlockable hasp, two plate-mounted handles; ratios match the board. Measured palette in palette.json (galvanized #8D9190/#7B8282/#6A6E6C/#B6B9B9/#464844, rust #7A4A2B). Motion evidence recorded (hinge friction breakaway, gravity close, latch flip/snap). One consistent galvanized pressed sheet-steel trunk model across panels; back canonicalized as two hinges per the open panel and verified spec (board back panel renders latch-like shapes); underside is the flat sheet-steel bottom of the verified type with the lower rib, consistent under Bou's relaxed underside rule.",
+  "caveats": []
+ },
+ "measured_dimensions": {
+  "verified_reference_mm": [
+   550,
+   350,
+   350
+  ],
+  "body_only_mm": [
+   552.0,
+   270.0,
+   352.1
+  ],
+  "lid_shell_mm": [
+   554.0,
+   80.0,
+   353.0
+  ],
+  "body_plus_lid_shell_mm": [
+   554.0,
+   350.0,
+   353.0
+  ],
+  "shell_deviation_percent": {
+   "width": 0.73,
+   "height": 0.0,
+   "depth": 0.86
+  },
+  "full_glb_bbox_mm": [
+   598.0,
+   358.3,
+   422.3
+  ],
+  "bbox_protrusions": "Parse AABB-corner bound (596.7x355.0x408.8 mm) overestimates the rotated ellipsoid corner-cap bosses; shell (body+lid union) is exact: 554x350x353.1 mm, within 1% of verified CR570B 550x350x350 on every axis. Hardware protrusion: bulbous cap domes ~23 mm diagonal (4.7 mm above lid top at lid corners), bail handles ~17 mm per side, latch loop ~28 mm front (arch top 348 mm, below the 350 mm lid top), hinges ~16 mm back, lid ribs ~3.5 mm above lid top.",
+  "method": "Parsed storage_box.glb directly (parse_v33.log): per-node world bounds from POSITION accessor min/max with node world transforms."
+ },
+ "character_clearance": {
+  "character": "adult 1.75 m, capsule radius 0.35 m (specs/game-usability-dimensions.md)",
+  "verdict": "pass",
+  "checks": [
+   "Natural size: shell 554x350x353 mm is the real CR570B trunk size; box top at 0.353 m (knee height), no shrunken display proportions.",
+   "Handle reach: latch lever pivot at 0.292 m height on the front face (parse_v23.log node translation), side bail-handle grip zone at 0.104-0.166 m height; both reachable by a bending/kneeling character standing at the front or side face with a 0.35 m capsule.",
+   "Lid swing arc: lid rotates 0-95 degrees about the rear hinge at 0.27 m height. At 95 degrees the lid rear-top corner sits 79.7 mm behind the back face at 263 mm height, i.e. outside the body footprint, so the lid completes its real motion without clipping its own body; the retaining cable stops it at 95 degrees.",
+   "Interior access: open top at 0.27 m rim height with 518x318 mm-class interior opening (shell interior from 4 mm sheet), reachable from the front."
+  ]
+ },
+ "gates": {
+  "1_silhouette_proportions": {
+   "verdict": "pass",
+   "evidence": "Shell measured 554x350x353 mm vs verified CR570B 550x350x350 mm (within 1% per axis, parse_v33.log). Flat lid (80 mm) with 3 longitudinal ribs, one prominent lower body rib, stamped corner caps top and bottom, central front draw latch with padlock hole, one bail handle centred on each short side, two rear hinges. Judged side by side in comparison.png (v33)."
+  },
+  "2_deep_sculpting": {
+   "verdict": "pass",
+   "evidence": "v32-v33 repair of the rejected ball caps and flat latch: corner caps rebuilt as stamped diagonal pressed panels (38 mm, 9 mm bevel, ~5 mm proud of each face) with pressed vertical ridge over flush riveted wrap plates with scalloped edges, matching the board cap close-up; latch U-loop rebuilt thicker (6 mm wire), wider (\u00b132 mm legs) and 43 mm proud of the face under the arched shield plate (90 mm plate, 45 mm arch, rim, boss, 3 rivets) with deep centre block, cheeks, buckle bar and padlock hole/ring, matching the board latch close-up. Lid ribs wrap both end faces; body dents to 8 mm with outward clamp preserved. Judged in comparison.png against board close-ups."
+  },
+  "3_materials_palette": {
+   "verdict": "pass",
+   "evidence": "Real CC0 PBR only (make_textures_v32.py): Poly Haven rusty_metal_sheet flat-sheet luminance/scratches/rust/normal/roughness/AO/ARM + Poly Haven corrugated_iron_02 zinc-crystal grain with Fourier angular notch removing corrugation stripes (4-36 px fine spangle) + ambientCG MetalPlates001 steel; palette-ramp corrected through palette.json. Galv texture mean 142.6/148.7/150.3 std 26.1/27.6/28.8 vs board target mean ~140-150 std 34-38; no wood-grain streaks, no patchy camouflage facets, no procedural facets/noise/Voronoi. Rust dielectric (metallic 0.05, roughness 0.95) concentrated at base/corners/latch. 16 texture images embedded in GLB incl. occlusionTexture (parse_v33.log)."
+  },
+  "4_baked_animation": {
+   "verdict": "pass",
+   "evidence": "GLB parsed directly (parse_v33.log): lidAction 0 to -95 deg, latch_leverAction 0 to -55 deg, retaining_cableAction -8 to -55 deg; 96 keys each over 4 s. preview_open.png (frame 58) shows lid at 95 degrees with interior and cable."
+  },
+  "5_destruction_ready": {
+   "verdict": "partial",
+   "evidence": "545 GLB nodes, 0 missing extras (parse_v33.log). Body, lid, latch parts, handles, hinges, ribs, stamped caps, cable and 24 debris_shard nodes are separate nodes with physics/breakable metadata; damage_states extras on body/lid/lever/cable. Numeric destruction tests pass 16/16 (tests_destruction.py -> test_results.json, tests_v33.log ALL_PASS: bullet grid by calibre/angle/distance, explosion grid by direction/distance/power, debris conservation/velocity, lid push both sides). Isolated Godot in-engine test (godot_test/test_storage_box.gd: GLB load, PBR maps, shell AABB, lid travel, destruction model execution, debris detach into RigidBody3D) is written and ready but could not execute on 2026-12-04: repeated headless import/test runs timed out (EXIT 124) under systemic VM load (load ~50-60, Godot binary stuck in disk-sleep paging; even `godot --version` timed out at 120 s). Gate stays partial until the Godot test runs green; no Desert Storm files were touched."
+  },
+  "6_sounds": {
+   "verdict": "pass",
+   "evidence": "sounds/lid_open.ogg (0.75 s, max -1.0 dB) is a dedicated CC0 field recording of a metal lid opening ('Metal Pedal Bin Opening And Closing.wav' by 21100375, Freesound 593136; opening event trimmed 2.68-3.43 s and loudness-normalized), not a derivative of the close recording. sounds/lid_close.ogg (1.58 s, max 0.0 dB) and sounds/latch_click.ogg (0.35 s, max -0.0 dB) are from the CC0 'Metal Lid Close' by LordForklift (Freesound 448392). Both Freesound source pages were re-opened on 2026-12-03 and their CC0 terms verified on the pages; documented in sounds/LICENSES.md. The lid-open source is a pedal-bin recording of a metal lid opening, not this trunk."
+  },
+  "7_separate_element_only": {
+   "verdict": "pass",
+   "evidence": "GLB scene contains only storage-box parts (418 nodes: body, lid, hinges, latch parts, handles, cable, eyelets and their children). No ground node is present in the GLB; the render-only ground plane was excluded from the export selection. No room, no other appliance, no gas cylinder. Empty box only; the CR570B optional tray is not included."
+  },
+  "8_cinematic_comparison": {
+   "verdict": "pass",
+   "evidence": "preview_closed.png and preview_open.png rendered full-frame in Cycles (8 samples, denoised, 512x384, one preview per Blender invocation) and compared side by side with the reference board in comparison.png (v33). Fine isotropic spangle, stamped caps and arched latch judged against the board; both states fully framed."
+  },
+  "9_game_dimensions": {
+   "verdict": "pass",
+   "evidence": "See measured_dimensions and character_clearance: shell within 1% of the verified 550x350x350 mm on every axis, natural trunk size for a 1.75 m character, latch pivot 0.292 m and handle heights reachable, lid swing arc free of its own body (rear-top corner 79.7 mm behind the back face at 95 degrees)."
+  },
+  "10_variant_programme": {
+   "verdict": "partial",
+   "evidence": "specs/variants/variant-programme.md requires 12 distinct storage-box designs. This build is design #1 only (galvanized CR570B-type trunk). The remaining 11 designs each need their own reference, palette, geometry and physics; they are programme work beyond this single-element iteration."
+  }
+ },
+ "fixes_applied_this_round": [
+  "v32 textures (make_textures_v32.py): replaced streaky/patchy spangle with real CC0 fine spangle \u2014 rusty_metal_sheet flat-sheet base plus corrugated_iron_02 crystal grain stripe-notched in the Fourier domain (4-36 px), palette-ramp corrected; galv mean 142.6/148.7/150.3 std 26.1/27.6/28.8.",
+  "v32 geometry (patch_v32.py): removed 51 ball-like cap/loop objects; stamped diagonal cap panels with pressed ridge over existing riveted wrap plates/scallops; latch U-loop rebuilt 6 mm wire, \u00b132 mm legs, 43 mm proud under the arched shield plate.",
+  "v33 geometry (patch_v33.py): caps softened (38 mm panels, 9 mm bevel, ~5 mm proud) after v32 preview read as square blocks.",
+  "Re-exported GLB (export_v32.py), re-added occlusionTexture (add_occlusion_v32.py), re-parsed (parse_v33.log: shell 554x350x353 mm, 545 nodes, 0 missing extras, lid 0-95 / latch 0-55 / cable 8-55 deg, 24 debris shards, all PBR maps incl. occlusion).",
+  "Re-rendered preview_closed.png and preview_open.png (one per Blender invocation) and rebuilt comparison.png (v33).",
+  "Destruction: numeric tests re-run 16/16 pass (tests_v33.log). Isolated Godot test (godot_test/) prepared with current GLB + destruction.json but blocked by environment: repeated headless import/test timeouts (EXIT 124) under load ~50-60 with the Godot binary stuck in disk-sleep paging; gate 5 recorded partial, not passed."
+ ],
+ "final_verdict": "partial",
+ "final_reason": "Design #1 storage_box repaired: real CC0 fine-spangle PBR, stamped caps, arched proud latch, shell within 1% of CR570B, baked animation and numeric destruction tests verified. Final acceptance withheld only because the isolated Godot in-engine destruction test could not execute under systemic VM load (repeated EXIT 124 timeouts); it must run green before gate 5 passes. Variant programme remains 1 of 12 designs.",
+ "next_repair_steps": [
+  "Run godot_test (import + test_storage_box.tscn) when VM load permits; require FAILURES 0 / exit 0, then flip gate 5 and final verdict.",
+  "Build the remaining 11 storage-box designs of specs/variants/variant-programme.md, each with its own reference and palette."
+ ],
+ "gameplay_metadata": {
+  "cover": {
+   "height_m": 0.353,
+   "material": "pressed sheet steel",
+   "penetration_class": "low_cover_penetrable_rifle_fragment_cover",
+   "note": "Knee-height low cover/concealment in war interiors; thin sheet steel stops fragments, penetrable by rifle fire (metadata on body node)."
+  },
+  "destruction": {
+   "states": [
+    "intact_worn",
+    "dented",
+    "torn_seam",
+    "collapsed"
+   ],
+   "lid_states": [
+    "intact_worn",
+    "bent",
+    "hinge_sheared"
+   ],
+   "latch_states": [
+    "intact_worn",
+    "bent",
+    "sheared"
+   ],
+   "cable_states": [
+    "intact",
+    "frayed",
+    "snapped"
+   ],
+   "note": "Damage states defined in GLB extras; base model is the worn intact state with deeper dents/scratches/rust."
+  },
+  "interaction": {
+   "loot_storage": "open lid 0-95 deg, latch lever 0-55 deg unlock",
+   "carry": "two bail handles",
+   "interaction_points": [
+    "latch_lever",
+    "lid",
+    "handle_left",
+    "handle_right"
+   ]
+  }
+ }
+}
