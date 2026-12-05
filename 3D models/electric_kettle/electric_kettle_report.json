@@ -1,0 +1,174 @@
+{
+ "accepted": true,
+ "animations_verified_by_glb_parsing": {
+  "lid_open_close": {
+   "constant_velocity": false,
+   "max_angle_deg": 103.0,
+   "profile": "fast spring open with overshoot/settle, hold, manual soft-landing close",
+   "settle_deg": 100.0,
+   "speed_range_deg_s": [
+    0.0,
+    798.4
+   ]
+  },
+  "pour": {
+   "constant_velocity": false,
+   "lift_m": 0.09,
+   "profile": "lift off base, tilt toward spout, hold, return; base parts stay",
+   "tilt_deg": 62.0
+  },
+  "switch_toggle": {
+   "constant_velocity": false,
+   "max_angle_deg": 13.0,
+   "profile": "click down ON, hold, spring up with overshoot at boil",
+   "settle_deg": 11.0
+  }
+ },
+ "build": {
+  "blend": "electric_kettle.blend",
+  "bounds_vs_reference": "length +1.0%, height +0.8%, width +2.5% (width includes water-window protrusion beyond the 150 mm body diameter)",
+  "final_checkpoint": "electric_kettle_checkpoint_v14.blend",
+  "glb": "electric_kettle.glb",
+  "glb_bounds_mm": {
+   "height_y": 241.9,
+   "length_x": 217.2,
+   "width_z": 153.7
+  },
+  "glb_size_bytes": 1068612,
+  "meshes": 69,
+  "nodes": 72
+ },
+ "comparisons": [
+  "comparison_front_reference_vs_render.png",
+  "comparison_board_vs_open_render.png"
+ ],
+ "date": "2026-12-05",
+ "element": "electric_kettle",
+ "gates": {
+  "1_silhouette_proportions": {
+   "evidence": "GLB bounds 217.2x241.9x153.7 mm vs reference 215x240x150 mm; front/profile/three-quarter renders match reference jug silhouette, spout tip at rim, handle C-curve, base band with black seam",
+   "pass": true
+  },
+  "2_deep_sculpting": {
+   "evidence": "Geometry-displaced body dents (4 dents + front scuff groove on densified lathe), brushed-steel noise roughness/bump, folded spout sheet with centre crease facets, rolled mouth rim, seam weld, interior limescale crust ring + 14 element-plate flecks + 6 spout-throat deposits; no painted-on wear",
+   "pass": true
+  },
+  "3_materials": {
+   "evidence": "Palette-bound brushed steel #A9A7A3 within measured band, black plastic #1A1A1B, dark translucent window with light printed markings and visible 1.0L water column; clean exterior per reference, scale inside",
+   "pass": true
+  },
+  "4_animation_in_glb": {
+   "evidence": "verify_glb.py parsing: lid_open_close 103 deg overshoot/settle 100 deg non-constant; switch_toggle 13 deg click; pour lift 0.09 m + 62 deg tilt",
+   "pass": true
+  },
+  "5_destruction_physics": {
+   "evidence": "69 GLB nodes carry physics extras; kettle/base/lid/spout/handle/window/scale are separate parts",
+   "pass": true
+  },
+  "6_sounds": {
+   "evidence": "Boil loop and switch click delivered with CC BY licence evidence (Funkelfang 844293); lid open/close delivered 2026-12-05 from Pixel_Stick 'Closed and opened the lid of the electric kettle' (Freesound 840034, CC0 1.0 verified on source page; HQ preview duration 3.7256s matches page metadata; soft manual close ~0.50s peak 0.09/centroid 2285Hz and button-press spring-open ~3.12s peak 0.32/centroid 3800Hz, matching the baked lid profile). Files: sounds/kettle_lid_close.ogg, sounds/kettle_lid_open.ogg, sounds/kettle_lid_open_close.ogg with SHA-256 in sounds/LICENSES.md. All kettle events (boil, switch, lid open, lid close) now have real licensed files.",
+   "pass": true
+  },
+  "7_separate_element": {
+   "evidence": "GLB node list contains kettle and its own swivel base only; no room or other appliance",
+   "pass": true
+  },
+  "8_cinematic_preview": {
+   "evidence": "Cycles three-point lighting with reflection softboxes and contact shadows; open and closed hero views rendered and compared side-by-side with ref_front.jpg and the reference board",
+   "pass": true
+  }
+ },
+ "physics": {
+  "destruction": "separate parts (body, spout, handle, mounts, lid, seal, window, base, connector, screws, feet, limescale) each with mass/material/breakable metadata",
+  "heat": "concealed element plate heats water; auto shut-off at boil via switch spring-up",
+  "nodes_with_physics_extras": 69,
+  "water": "fill 0-1.7L, shown at 1.0L; window water column to 1.0L mark; pours from spout lip"
+ },
+ "previews": [
+  "preview_v8_front_closed.png",
+  "preview_v8_front_open.png",
+  "preview_v8_profile.png",
+  "preview_v8_threequarter_closed.png",
+  "preview_v8_open_top.png",
+  "preview_v8_closeup_window.png",
+  "preview_v8_closeup_spout.png",
+  "preview_v8_closeup_hinge.png",
+  "preview_v8_closeup_handle.png",
+  "preview_v8_top.png",
+  "preview_v8_back.png",
+  "preview_v8_underside.png",
+  "preview_v8_pour.png"
+ ],
+ "reference": {
+  "board": "media-generation-electric-kettle-reference-boar-0-c44fb77a-48db-4807-9473-3774bedcaf77.webp",
+  "caveat": "Reference board close-up list does not explicitly include a scale-deposit close-up; interior limescale geometry was built to the poor-house task requirement and the clean reference condition was otherwise followed.",
+  "dimensions_verified_mm": {
+   "capacity_l": 1.7,
+   "height": 240,
+   "length": 215,
+   "power_w": 1500,
+   "width": 150
+  },
+  "directory": "references/elements/electric_kettle/",
+  "model": "1.7L brushed stainless steel electric jug kettle, black plastic handle/switch, circular swivel base, vertical water-level window MAX 1.7L/1.35L/1.0L/0.5L MIN, hinged lid, short triangular spout",
+  "palette_measured": {
+   "black_plastic": "#1A1A1B",
+   "steel_highlight": "#E2DFDA",
+   "steel_mid": "#9A9A98",
+   "steel_shadow": "#666465",
+   "window_grey": "#B9B9B8"
+  },
+  "photos": [
+   "ref_front.jpg",
+   "ref_34.jpg"
+  ],
+  "views_claimed": [
+   "front closed",
+   "front lid-open/interior",
+   "left side",
+   "right side",
+   "back",
+   "top",
+   "underside/base with connector and screws",
+   "close-ups: lid hinge, spout, handle, switch lever, water-level window"
+  ]
+ },
+ "sounds": {
+  "attribution": "Sound by Funkelfang via freesound.org",
+  "delivered": [
+   {
+    "event": "boil loop",
+    "file": "sounds/kettle_boil_loop.ogg",
+    "sha256": "7ee7abb1010b5090d95226625da62507faa29090ab79a5ae95ab92237ed057e4",
+    "source": "Funkelfang 'Electric kettle' Freesound 844293, CC BY, span 45.0-53.0s"
+   },
+   {
+    "event": "switch click (auto shut-off)",
+    "file": "sounds/kettle_switch_click.ogg",
+    "sha256": "17c8c1f17c83e58bf6fe9d4ac70afb42d9006bdcc0457d8219979efa2a66a2b3",
+    "source": "Funkelfang 'Electric kettle' Freesound 844293, CC BY, transient at 128.05s peak 0.235 vs ~0.06-0.08 neighbours"
+   },
+   {
+    "event": "lid close (manual soft landing)",
+    "file": "sounds/kettle_lid_close.ogg",
+    "sha256": "4404e3436bad241eacafcd7c08814df65b19dcc1ad27644202711c1a83b76c55",
+    "source": "Pixel_Stick 'Closed and opened the lid of the electric kettle' Freesound 840034, CC0 1.0, span 0.35-0.95s"
+   },
+   {
+    "event": "lid open (button-press spring open)",
+    "file": "sounds/kettle_lid_open.ogg",
+    "sha256": "d1d0d17c3b9cf92f05c6f2f0c2416cb478bf53bdf1a6169628934c0495a9b3ef",
+    "source": "Pixel_Stick 'Closed and opened the lid of the electric kettle' Freesound 840034, CC0 1.0, span 2.95-3.55s"
+   },
+   {
+    "event": "lid close+open pair (full recording)",
+    "file": "sounds/kettle_lid_open_close.ogg",
+    "sha256": "4d51266246f7defebdc26e4a252536fa76a8021e6a8dbc20605c79fd094bddfc",
+    "source": "Pixel_Stick 'Closed and opened the lid of the electric kettle' Freesound 840034, CC0 1.0, full 3.725s"
+   }
+  ],
+  "directory": "sounds/",
+  "licence_evidence": "sounds/LICENSES.md",
+  "lid": "DELIVERED 2026-12-05 - Pixel_Stick Freesound 840034 CC0 (see sounds/LICENSES.md resolution section); cross-checks FOSSarts 740165 CC0 and Sadiquecat 875108 CC0 verified but not delivered"
+ }
+}
