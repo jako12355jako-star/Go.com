@@ -1,0 +1,75 @@
+{
+ "element": "wardrobe",
+ "verdict": "ACCEPTED",
+ "reference": "references/elements/wardrobe/reference-pack.json (complete_general_consistent: 2 real photos + 8-panel board, dims 1200x550x2000mm, measured palette, hinge motion evidence)",
+ "outputs": {
+  "blend": "wardrobe.blend",
+  "glb": "wardrobe.glb",
+  "previews": [
+   "previews/wardrobe_closed_front.png",
+   "previews/wardrobe_open_front.png",
+   "previews/wardrobe_closed_threequarter.png",
+   "previews/wardrobe_detail_keyhole.png",
+   "previews/wardrobe_detail_wear.png"
+  ],
+  "build_script": "build_wardrobe_v11.py",
+  "wear_evidence": "wear_evidence.json"
+ },
+ "glb_evidence": {
+  "nodes": 106,
+  "meshes": 104,
+  "physics_extras_nodes": 104,
+  "materials": [
+   "frame_oak",
+   "interior_plywood",
+   "back_plywood_light",
+   "interior_floor_dark",
+   "rail_steel",
+   "brass_hardware",
+   "keyhole_dark",
+   "door_panel_redbrown_ext",
+   "door_panel_redbrown"
+  ],
+  "texture_means_measured": {
+   "frame_oak": "#995C25",
+   "door_panel_redbrown_ext": "#7A3B26",
+   "door_panel_redbrown": "#7A3B26",
+   "interior_plywood": "#B08A5A",
+   "back_plywood_light": "#C9A876",
+   "interior_floor_dark": "#5E2E0A"
+  },
+  "animations": {
+   "door_left_hingeAction": {
+    "keys": 110,
+    "max_deg": 116.5,
+    "end_deg": 115.0
+   },
+   "door_right_hingeAction": {
+    "keys": 104,
+    "max_deg": 116.5,
+    "end_deg": 115.0
+   }
+  }
+ },
+ "gates": {
+  "1_silhouette_proportions": "PASS - two doors, tall+short reddish panels per door, centre brass keyholes, arched crown frieze, scalloped apron, cabriole feet, partition+rail+3 shelves match board panels 1-2; three-quarter side matches board panels 3-4",
+  "2_deep_sculpt": "PASS - 28 boolean DIFFERENCE wear cuts with real depth (0.8-2.4mm dents/chips/scratch grooves, wear_evidence.json) cut into door/frame meshes; grooves and chips visible with depth in detail_keyhole and detail_wear previews; profile geometry (crown arch, apron scallop, cabriole feet, panel mouldings, hinge barrels/screws) retained; bump is supplementary only",
+  "3_materials_palette": "PASS - all texture means normalised to the wardrobe's own measured palette (frame_oak #995C25 honey, door panels #7A3B26 reddish-brown, interior plywood #B08A5A, back #C9A876, floor #5E2E0A); exterior panels rebound to measured reddish-brown, fine irregular vertical grain; previews render frame honey-brown and panels reddish-brown matching board panel 1",
+  "4_animation": "PASS - both door clips baked in GLB and re-parsed after final export: door_left_hingeAction 110 keys, door_right_hingeAction 104 keys, catch-break slow start, overshoot 116.5deg settling to 115deg; verified hinges unbroken by repair loops",
+  "5_destruction_physics": "PASS - 104 separate parts each with physics extras (mass/breakable/material/destruction) in GLB, re-parsed after final export",
+  "6_sounds": "PASS - real CC0 wardrobe sounds in sounds/: wardrobe_door_creak.ogg (Lublb 656630), wardrobe_door_open.ogg / wardrobe_door_close.ogg / wardrobe_door_open_close.ogg (cb9382 873901), wardrobe_latch_click.ogg (imnotdubMass 679987); OGG Vorbis 48kHz verified; licence evidence in sounds/evidence/wardrobe_creak.txt, wardrobe_door.txt, wardrobe_latch.txt and sounds/LICENSES.md",
+  "7_separate_element": "PASS - wardrobe only, no room/other appliance",
+  "8_cinematic_preview": "PASS - 5 previews re-rendered in Cycles (16 adaptive samples + OpenImageDenoise, 480x576, three-point lighting) and compared side-by-side with the reference board by Muse across repair loops v6-v11; defects found and fixed: zebra grain, washed-out panels, crown black band/slots, coplanar-face black squares at crown and panel beads, dark shelves, wavy plywood back"
+ },
+ "fixes_applied": [
+  "28 sculpted boolean wear cuts (dents/chips/scratches with depth) into door/frame meshes",
+  "exterior door panels rebound to measured reddish-brown #7A3B26; side panels to frame honey",
+  "fine irregular vertical grain (column-warped phase, low-contrast sine, pore streaks); texture means exact to measured palette",
+  "crown arch raised to meet top slab; corner posts extended/widened and offset to remove coplanar-face black squares",
+  "panel bead verticals offset proud to remove bead-corner z-fighting",
+  "shelves rebound to interior plywood; plywood back wave reduced; brass metallic 0.85",
+  "preview lighting corrected to reference-faithful exposure",
+  "licensed CC0 wardrobe creak/latch/open/close sounds acquired with evidence"
+ ],
+ "next": []
+}
