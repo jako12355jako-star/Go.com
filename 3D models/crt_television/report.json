@@ -1,0 +1,162 @@
+{
+ "character_clearance": {
+  "capsule_pass_test": "not applicable - the television is not a doorway or passage; placed on a stand it does not obstruct the character capsule.",
+  "character": "Adult about 1.75 m, capsule radius about 0.35 m (specs/game-usability-dimensions.md)",
+  "handle_height_test": "pass - push buttons sit 0.54-0.95 m above the floor across the 0.5-0.9 m stand range, reachable by the 1.75 m character.",
+  "interaction_clearance": "pass - power_press/button_press travel 1.8 mm inward and return with 0.2 mm overshoot; no moving part clips the TV body. No antenna (absent from reference unit).",
+  "natural_size": "pass - cabinet body is exactly the reference 360x335x365 mm; no shrunken display proportions.",
+  "placement": "Table/stand 0.5-0.9 m high, stand depth at least 0.40 m for the 0.365 m body depth plus rear cable clearance; recommended stand 0.85-0.90 m.",
+  "screen_centre": "0.69 m on a 0.5 m table to 1.09 m on a 0.9 m stand; about 1.08 m at the recommended placement, below the character eye line."
+ },
+ "element": "crt_television",
+ "gameplay_metadata": {
+  "cover_value": "low - small appliance; blocks sightlines on a stand, not character cover",
+  "damage_states": [
+   "screen_shatter (crt_glass_implosion_hazard)",
+   "casing_crack",
+   "button_break",
+   "vent_slat_break",
+   "grille_mesh_tear",
+   "cord_sever",
+   "burnt"
+  ],
+  "interaction": [
+   "power_press",
+   "button_press",
+   "power_on_static"
+  ],
+  "mass_kg": 9
+ },
+ "measured_dimensions": {
+  "body_incl_controls_evaluated_m": {
+   "D": 0.3816,
+   "H": 0.335,
+   "W": 0.36,
+   "note": "Body without cord, including buttons/hook/label protrusions (GLB body_no_cord bbox)."
+  },
+  "cabinet_only_evaluated_m": {
+   "D": 0.365,
+   "H": 0.335,
+   "W": 0.36,
+   "note": "GLB cabinet bbox exactly 360x335x365 mm (WxHxD), matching verified Daewoo 14Q3T reference body."
+  },
+  "control_heights_local_m": {
+   "channel_buttons": 0.038,
+   "power_button": 0.045
+  },
+  "full_glb_bbox_m": {
+   "X": 0.484,
+   "Y": 0.335,
+   "Z": 0.6163,
+   "note": "Full GLB bbox includes power cord trailing rear-left; cabinet body alone is 360x335x365 mm. No antenna: reference unit has rear RF input only."
+  },
+  "reference_body_mm": {
+   "D": 365,
+   "H": 335,
+   "W": 360
+  },
+  "screen_centre_height_local_m": 0.192,
+  "weight_kg": 9
+ },
+ "model_reference": "Daewoo 14Q3T 14-inch CRT television",
+ "outputs": {
+  "blend": "crt_television.blend",
+  "comparison": "comparison.png",
+  "glb": "crt_television.glb",
+  "previews": [
+   "preview_front.png",
+   "preview_threequarter.png",
+   "preview_back.png",
+   "preview_side.png"
+  ],
+  "sounds": [
+   "sounds/tv_button_click.ogg",
+   "sounds/tv_static_loop.ogg"
+  ]
+ },
+ "quality_gates": {
+  "1_silhouette_proportions": {
+   "note": "v5.14: front silhouette/screen proportion/control layout match front.jpg; side profile is a gentle convex slope to a z=0.266 rear face with upper-rear vent field per img015 (no straight wedge, no belly); rear vents/label per img016. Cabinet exactly 360x335x365 mm (GLB-verified). No antenna (reference unit has rear RF input only).",
+   "result": "pass"
+  },
+  "2_deep_sculpting": {
+   "note": "v5.14: R0.80 spherical-cap CRT screen (centre 2 mm proud, 13 mm side sagitta) with analytic sphere normals and correct ring topology in a flat-faced thick rounded bezel (20/16 mm radii) with bezel-toned gasket step; cabinet-coloured vent ribs (5.2 mm pitch) over dark recesses on sides/rear; fine 2.1 mm speaker mesh; seams; thin inset plinth; legible rear rating label as text geometry.",
+   "result": "pass"
+  },
+  "3_materials_condition": {
+   "note": "v5.14: matte charcoal cabinet; darker reflective CRT glass (albedo #454C57 centre/#1D2129 edge, roughness 0.13-0.23, clearcoat) matched to the darker-reflective fix; real CC0 PBR maps palette-bound in textures/; label print as geometry, no photo textures.",
+   "result": "pass"
+  },
+  "4_animation_in_glb": {
+   "note": "power_press and button_press verified by parsing exported GLB and by isolated Godot 4.3 headless test (animations play, ALL PASS). Momentary push buttons: 1.8 mm travel, hold, spring return with 0.2 mm overshoot. No rotary knob, no antenna animation.",
+   "result": "pass"
+  },
+  "5_destruction_ready": {
+   "note": "344 GLB nodes, all 344 carry physics extras (mass, breakable, material, destruction_ready); screen flagged crt_glass_implosion_hazard; 16 glass + 18 plastic + 8 vent destruction fragments toggle in the Godot test; buttons/screen/casing separate parts.",
+   "result": "pass"
+  },
+  "6_sounds": {
+   "note": "Real licensed files: CC0 Kenney button click and CC BY 4.0 static loop; SHA-256 re-verified; licences in sounds/LICENSES.md.",
+   "result": "pass"
+  },
+  "7_separate_element": {
+   "note": "Television only; no room or other appliance. Power cord is part of the TV element.",
+   "result": "pass"
+  },
+  "8_cinematic_preview_compared": {
+   "note": "Full-frame front/side/back/three-quarter previews rendered and compared side by side with same-model reference photos in comparison.png. Previews are Cycles 8-sample 640x480 without denoising (shared-memory limit; higher-sample renders were OOM-killed), so grain is render noise, not geometry.",
+   "result": "pass"
+  },
+  "9_game_usability_dimensions": {
+   "note": "Natural 360x335x365 mm body; push buttons at 0.038-0.045 m local height reachable at 0.5-0.9 m stand placement; screen centre 0.192 m local (about 1.08 m at recommended 0.85-0.90 m stand); 1.8 mm button travel, no self-clipping.",
+   "result": "pass"
+  }
+ },
+ "reference": {
+  "dimensions_mm": {
+   "D": 365,
+   "H": 335,
+   "W": 360
+  },
+  "gaps": [
+   "No direct underside photo; underside inferred as plinth + four feet + panel/ribs/screws consistent with side/back base views. Re-checked 2026-12-03: the source gallery contains exactly 12 same-model photos and none shows the underside or a dedicated top view, so no verifiable same-model underside photo is available; inference recorded per Bou's general-consistent relaxation.",
+   "Right side mirrored from photographed side and back view",
+   "Top vent field evidenced from side/back views, no dedicated top photo"
+  ],
+  "notes_file": "references/elements/crt_television/reference-notes.md",
+  "palette_file": "references/elements/crt_television/palette.json",
+  "photo_set": "12 same-model gallery photos (front off/on, side, back, label close-up, interior) in references/elements/crt_television/",
+  "source": "https://crtdatabase.com/crts/daewoo/daewoo-14-q3-t",
+  "weight_kg": 9
+ },
+ "sounds_licences": [
+  {
+   "file": "sounds/tv_button_click.ogg",
+   "licence": "CC0 1.0 (Kenney Interface Sounds click_001 via Cinevva)",
+   "sha256": "8f472c5513d252404e1892952e02c220eb1713f078b57db19c847064b95ee055"
+  },
+  {
+   "file": "sounds/tv_static_loop.ogg",
+   "licence": "CC BY 4.0 (Sounds of Changes / Fredrik Johansson, Wikimedia Commons; audio extracted and trimmed to 10 s)",
+   "sha256": "3a4cef06c70f8fdd19804b4683b2a025a9ed427eb9f27d79e46f723510c6ba1b"
+  }
+ ],
+ "variant_programme": {
+  "design_number": 1,
+  "designs_required_minimum": 12,
+  "status": "This build is television design #1 only (Daewoo 14Q3T, charcoal, own reference/palette/physics). The remaining 11 distinct television designs required by specs/variants/variant-programme.md are outstanding and outside this single-element iteration; a colour swap of this geometry would not count as another design.",
+  "type": "televisions"
+ },
+ "verdict": "Design #1 (Daewoo 14Q3T) v5.14 passes all nine gates at this inspection: curved darker reflective CRT screen in a flat-faced thick rounded bezel, curved side profile with visible upper-rear vents, fine dark speaker mesh, small flush push buttons (no round knobs), legible geometry rating label, no antenna, power_press/button_press GLB- and Godot-verified, licensed sounds, usability PASS. Honest caveats: gate previews are low-sample/grainy due to shared-memory render limits; the screen reads darker than the reference photo's room reflection (darker-reflective fix as directed); underside is general-consistent inference (no same-model underside photo exists); right side modelled symmetric to the photographed left side. Television designs #2-#12 of the variant programme remain outstanding.",
+ "verification": {
+  "animations_verified_by": "parsing GLB JSON chunk (verify_glb.py) and isolated Godot 4.3 headless test godot_test/ (ALL PASS, exit 0; Desert Storm not touched)",
+  "dimensions_verified_by": "GLB cabinet bbox parsed from exported GLB: 0.360 x 0.335 x 0.365 m (WxHxD); Godot cabinet AABB (0.36, 0.3315, 0.365) within test tolerance",
+  "glb_animations": [
+   "power_press",
+   "button_press"
+  ],
+  "glb_nodes": 344,
+  "glb_nodes_with_physics_extras": 344,
+  "renderer": "Blender 4.2.8 Cycles CPU, 8 samples, no denoising, 640x480 (gate inspection previews; memory-limited)"
+ }
+}
