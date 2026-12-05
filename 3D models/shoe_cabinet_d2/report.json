@@ -1,0 +1,214 @@
+{
+ "caveats": [
+  "Final visual acceptance remains subject to parent/Bou review of comparison.png (Muse is final judge, 1% deviation = rejection).",
+  "Board open panel shows interior with flap out of frame; flap tilt geometry follows the verified product type.",
+  "Flap sounds are CC0 preview-derived trims of a little wooden box recording; replace with FLAC master only if master fidelity is later required."
+ ],
+ "design_number": 2,
+ "dimensions_mm": {
+  "depth": 241,
+  "glb_bbox": [
+   552.0,
+   279.5,
+   826.0
+  ],
+  "height": 826,
+  "width": 540
+ },
+ "element": "shoe_cabinet_d2",
+ "game_usability": {
+  "capsule_pass_test": "not applicable - furniture flaps, not a room doorway; interaction clearance verified by tilt-arc test",
+  "character_height_m": 1.75,
+  "measured_dimensions_mm": {
+   "flap_tilt_stop_degrees": 40,
+   "handle_centre_z": {
+    "lower": 407,
+    "upper": 783
+   },
+   "overall_glb_bbox": [
+    552.0,
+    275.5,
+    826.0
+   ],
+   "shelf_tops_z_closed": {
+    "lower": 225,
+    "upper": 601
+   }
+  },
+  "reach_test": {
+   "evidence": "Handles at 392/768 mm reachable by 1.75 m character (lower flap with bend, natural for shoe storage); open flap presents bin shelf tilted toward user; cabinet height 826 mm natural size",
+   "result": "pass"
+  },
+  "spec": "specs/game-usability-dimensions.md",
+  "swing_arc_test": {
+   "lower_flap_clips": 0,
+   "method": "world-space box overlap 0-40 deg in 4 deg steps (swing_test_d2.py, usability.json)",
+   "result": "pass - both flap tilt arcs clear frame, plinth and each other",
+   "upper_flap_clips": 0
+  }
+ },
+ "gameplay_war_interiors": {
+  "combat_flow": "Tilt-out flaps open toward the user with a 217 mm forward sweep at full tilt, briefly blocking the looter's own sightline; shallow 241 mm depth keeps the cabinet flush in narrow hallways without blocking movement lanes.",
+  "cover": {
+   "cover_height_mm": 826,
+   "cover_type": "crouch cover (0.47x character height); narrow 552 mm width gives single-character frontal concealment",
+   "depth_mm": 263,
+   "material": "painted MDF 15-18 mm panels, 16 mm flaps",
+   "penetration_class": "penetrable - small-arms fire passes MDF; visual concealment only, not ballistic cover",
+   "width_mm": 552
+  },
+  "destructible_parts": {
+   "damage_states": [
+    "intact",
+    "damaged (flap cracked/hanging, shelf collapsed)",
+    "destroyed (flaps detached, carcass splintered)"
+   ],
+   "groups": [
+    "carcass",
+    "flap_lower",
+    "flap_upper",
+    "hardware"
+   ],
+   "notes": "Flaps detach at pivot pins under damage; bin shelves fall with flap destruction; plinth crush zone at base."
+  },
+  "interaction_points": [
+   {
+    "action": "tilt open/close upper compartment",
+    "point": "upper flap strip handle",
+    "position_mm": [
+     0,
+     -145,
+     768
+    ]
+   },
+   {
+    "action": "tilt open/close lower compartment",
+    "point": "lower flap strip handle",
+    "position_mm": [
+     0,
+     -145,
+     392
+    ]
+   },
+   {
+    "action": "loot placement x2 compartments plus cabinet top at 826 mm",
+    "point": "bin shelf loot surfaces",
+    "position_mm": [
+     0,
+     -20,
+     601
+    ]
+   }
+  ],
+  "spec": "Bou war-interiors order 2026-12-03 19:28 EET"
+ },
+ "gates": {
+  "animation_baked": {
+   "evidence": "GLB parse: flap_lower_open/close and flap_upper_open/close, 28 keys each over 1.17 s, 0-40 deg about bottom pivots, non-constant phasing (breakaway resistance, gravity-assisted tilt, damped stop; damped seat on close); base pose closed.",
+   "result": "pass"
+  },
+  "cinematic_preview_comparison": {
+   "evidence": "Cycles previews 1024x768, 16 samples no denoise, AgX -1.3 EV: front closed, front open (upper flap 40 deg), three-quarter, handle close-up, all full-frame; side-by-side with board in comparison.png. Muse 1% judge: bead-corner specks absent, handles protruding bars matching board close-up.",
+   "result": "pass"
+  },
+  "deep_sculpting": {
+   "evidence": "Separate beveled carcass/plinth panels, shaker flap frames with recessed panels and speck-free bead steps (flat-shaded, 0.6 mm bevel), protruding bar handles on flanges, bin shelves with lips/cheeks/battens, pivot pins (8 mm) on axis, stop links/blocks, shelf pin holes, back battens/screws, edge wear. Plinth-side coplanar-face black strips eliminated (plinth sides offset 8 mm behind plinth front; black base pixels 580 -> 0).",
+   "result": "pass"
+  },
+  "destruction_physics_metadata": {
+   "evidence": "85 GLB nodes all carry physics_role/mass_kg/breakable/destruction_group/element extras; flaps, shelves, carcass, plinth and hardware are separate nodes with distinct masses from design #1.",
+   "result": "pass"
+  },
+  "materials_palette": {
+   "evidence": "Palette-bound white paint textures (orange-peel normal detail, mean 233,233,230) calibrated to board panel tones; interior paint, dark hinge metal #48453C, scuff shadow #9E9F9D. No reference photos as textures.",
+   "result": "pass"
+  },
+  "reference_complete_same_model": {
+   "evidence": "Complete generated board checked against manufacturer specs: closed/open/sides/back/top/underside/handle/flap-pivot/shelf-pin close-ups, verified 540x241x826 mm, measured palette, tilt-out motion evidence.",
+   "result": "pass"
+  },
+  "separate_element_only": {
+   "evidence": "Cabinet only; no shoes, room or props in the exported asset.",
+   "result": "pass"
+  },
+  "silhouette_proportions": {
+   "evidence": "540x241x826 mm body (GLB bbox 552x275.5x826 incl. top overhang and protruding 160x22x16 mm bar handles), two stacked shaker flaps, recessed plinth, flat overhanging top.",
+   "result": "pass"
+  },
+  "sound_licensed": {
+   "evidence": "CC0 little wooden box recording (Freesound 676420, Arduenn) trims: soft lift for tilt-open, seat thud for close, short seat transient; no room-door latch/lock/handle sounds. Licences and SHA-256 in sounds/LICENSES.md and specs/sounds/shoe_cabinet_d2.sounds.json.",
+   "result": "pass"
+  }
+ },
+ "glb_verification_summary": {
+  "animation_targets": [
+   "flap_lower_pivot",
+   "flap_upper_pivot"
+  ],
+  "animations": [
+   "flap_lower_close",
+   "flap_lower_open",
+   "flap_upper_close",
+   "flap_upper_open"
+  ],
+  "embedded_images": 4,
+  "materials": 5,
+  "meshes": 83,
+  "nodes": 85,
+  "nodes_with_physics_extras": 85
+ },
+ "model": "HOMCOM 837-414V80WT white two-flap tilt-out shoe cabinet (cabinet only, empty compartments)",
+ "outputs": {
+  "blend": "processed/rebuilt/elements/shoe_cabinet_d2/shoe_cabinet_d2.blend",
+  "comparison": "processed/rebuilt/elements/shoe_cabinet_d2/comparison.png",
+  "glb": "processed/rebuilt/elements/shoe_cabinet_d2/shoe_cabinet_d2.glb",
+  "glb_verification": "processed/rebuilt/elements/shoe_cabinet_d2/glb_verification.json",
+  "preview_closed": "processed/rebuilt/elements/shoe_cabinet_d2/preview_closed.png",
+  "preview_open": "processed/rebuilt/elements/shoe_cabinet_d2/preview_open.png",
+  "preview_threequarter": "processed/rebuilt/elements/shoe_cabinet_d2/preview_threequarter.png",
+  "sounds": [
+   "processed/rebuilt/elements/shoe_cabinet_d2/sounds/shoe_cabinet_d2_flap_open.ogg",
+   "processed/rebuilt/elements/shoe_cabinet_d2/sounds/shoe_cabinet_d2_flap_close.ogg",
+   "processed/rebuilt/elements/shoe_cabinet_d2/sounds/shoe_cabinet_d2_flap_seat_click.ogg"
+  ],
+  "usability": "processed/rebuilt/elements/shoe_cabinet_d2/usability.json"
+ },
+ "overall_verdict": "pass_for_parent_review",
+ "reference": {
+  "board": "references/elements/shoe_cabinet_d2/reference-board.png",
+  "directory": "references/elements/shoe_cabinet_d2/",
+  "manifest": "references/elements/shoe_cabinet_d2/reference-manifest.json",
+  "palette": "references/elements/shoe_cabinet_d2/palette.json",
+  "photos_used_as_textures": false,
+  "views": [
+   "front_closed",
+   "front_open_interior",
+   "left_side",
+   "right_side",
+   "back",
+   "top",
+   "underside",
+   "handle_closeup",
+   "flap_pivot_closeup",
+   "shelf_pin_closeup"
+  ]
+ },
+ "variant_programme": {
+  "next_design": "design #3 open shoe rack cabinet (shoe_cabinet_d3)",
+  "spec": "specs/variants/variant-programme.md + third-wave-variant-plan.md",
+  "this_design": "design #2 of 6 (tilt-out shoe cabinet, flap physics)",
+  "type_target_designs": 6
+ },
+ "godot_test": {
+  "engine": "4.3-stable (official)",
+  "method": "isolated runtime GLTFDocument load, OBB SAT push/swing sweeps",
+  "results": "godot_test/godot_test_results.json",
+  "overall_pass": true
+ },
+ "repair_notes": [
+  "v11: protruding bar handles (160x22x16 mm on flanges) replacing thin slot handles; bead frames rebuilt flat-shaded speck-free.",
+  "v12-v17: plinth sides recessed and offset behind plinth front, eliminating coplanar black base strips (580 -> 0 black pixels); stop links lowered behind plinth.",
+  "v18: pivot pins reduced to 8 mm diameter; Blender push test pass (opening clip-free 40 deg, reverse stop contact 0.5 deg, pin axis error 0).",
+  "Isolated Godot 4.3 runtime test pass: flap clips swept 40 deg, push/swing OBB pass, destruction pass."
+ ]
+}
