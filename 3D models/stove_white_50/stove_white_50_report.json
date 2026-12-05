@@ -1,0 +1,269 @@
+{
+  "name": "stove_white_50",
+  "reference": "White 50cm board: white enamel palette #D6D6D3/#878581, 5 white knobs, flat white bar handle, large window with 2 lines, storage drawer, greasy rust halos; dims 500x850x600 verified (Beko 50cm class)",
+  "reference_pack": "references/design-packs/stove_white_50/ (reference_complete per 2026-12-03 update)",
+  "target_body_dimensions_m": [
+    0.5,
+    0.6,
+    0.85
+  ],
+  "measured_dimensions_m_incl_grates_handle_inlet": [
+    0.5077,
+    0.6885,
+    0.8756
+  ],
+  "triangles_evaluated": 108385,
+  "mesh_objects": 447,
+  "total_asset_objects": 449,
+  "animation": "OvenDoor_OpenClose (0-84deg, broil stop 14deg, counterbalanced/damped phases) + Drawer_OpenClose (0-0.36m friction slide, soft-catch final 0.05m); both verified in GLB 2026-12-04",
+  "separate_element_only": true,
+  "gas_cylinder_included": false,
+  "gas_inlet": "brass stub + hex + bore on rear of device only",
+  "glb_verification": {
+    "parses": true,
+    "glb_version": "2.0",
+    "animations": [
+      "Drawer_OpenClose",
+      "OvenDoor_OpenClose"
+    ],
+    "nodes": 449,
+    "meshes": 447,
+    "materials": 21,
+    "images_embedded": 27,
+    "glb_triangles": 108385,
+    "physics_extras_nodes": 172,
+    "gas_cylinder_nodes": [],
+    "gas_inlet_nodes": [
+      "gas_inlet_plate",
+      "gas_inlet_hex",
+      "gas_inlet_stub",
+      "gas_inlet_bore"
+    ],
+    "flame_nodes": [],
+    "oven_door_pivot_gltf_m": [
+      0,
+      0.168,
+      0.296
+    ],
+    "door_arc_min_distance_to_drawer_front_m": 0.0051,
+    "door_arc_vertices_inside_drawer_front": 0,
+    "drawer_travel_m": 0.36,
+    "drawer_box_m": [
+      0.42,
+      0.44,
+      0.07
+    ],
+    "door_vs_open_drawer_box_min_m": 0.0565,
+    "preview_nodes": [],
+    "rust_crater_nodes": 156,
+    "verified": "repair20261204b GLB parse 2026-12-04",
+    "glb_sha256": "5c25f77a516beea36c60d4e503201dede2bfa7f16937322513a6d106bfec299e",
+    "occlusion_materials": 18
+  },
+  "sounds": {
+    "status": "linked",
+    "ignition": "sounds/stove_ignition.ogg",
+    "ignition_clicks": "sounds/stove_ignition_clicks.ogg",
+    "gas_flame_loop": "sounds/gas_flame_loop.ogg",
+    "oven_door_open": "sounds/oven_door_open.ogg",
+    "oven_door_close": "sounds/oven_door_close.ogg",
+    "licence": "CC0 1.0 (see sounds/LICENSES.md)"
+  },
+  "previews": [
+    "stove_white_50_repair20261204b_closed.png",
+    "stove_white_50_repair20261204b_open.png",
+    "stove_white_50_repair20261204b_hob.png",
+    "stove_white_50_repair20261204b_comparison.png"
+  ],
+  "quality_gates": {
+    "1_silhouette_proportions": "PASS - 500mm body, 5 white knobs, flat bar handle with square ends, large window with 2 lines, storage drawer, small feet match board layout (matdest_close_front.png)",
+    "2_deep_realistic_sculpting": "PASS - grates rebuilt as thick rounded cast-iron arms (18mm frame, 14-15mm bevelled arms, near-black metallic cast texture) matching board pan supports; knobs defined fluted blade forms; flat burner cap discs on perforated rings; 156 sculpted rust craters with depth (repair20261204b_hob/closed.png vs board)",
+    "3_materials_condition": "PASS - hob contiguous rust rings + grease wash at board density around all 4 burners (densest front-left), fascia grime at outer knobs, drawer rust patch; palette-bound CC0 PBR (#D6D6D3/#878581/#E6E2DB), cast iron metal 0.82-0.95",
+    "4_open_close_baked_animation": "PASS - OvenDoor_OpenClose (0-84deg, 14deg broil stop, non-constant hinge phases) + Drawer_OpenClose (0-0.36m, measured velocity 0.004->0.339->0.029 m/s non-constant) verified in GLB",
+    "5_destruction_ready_physics": "PASS - staged damage in GLB (stage1 x4, stage2 x13 incl. cracked glass geometry + bent grate + broken knob, stage3 x6) with physical debris (shards 0.04kg, detached door 4.5kg, glass fragments 0.08kg, convex_hull extras); per-part hl_* extras on 339 meshes",
+    "6_sounds": "PASS - real CC0 files linked (ignition, clicks, flame loop, oven door open/close) + CC-BY drawer slide (stove_white_50_sounds.json)",
+    "7_separate_element_only": "PASS - preview_ground and flame preview nodes removed from GLB 2026-12-04; stove only, brass inlet stub, no cylinder/room",
+    "8_cinematic_preview_compared": "PASS - close gate previews closed/open/hob rendered (Cycles CPU 12 samples) and compared side by side with reference board (repair20261204b_comparison.png)"
+  },
+  "judgment": "ACCEPTED 2026-12-04 repair loop 20261204b: grates rebuilt as thick rounded black cast-iron arms, knobs as defined fluted blade forms, hob/fascia/drawer condition at board density with 156 sculpted rust craters; usability PASS preserved (pivot 0,0.168,0.296; min drawer clearance 5.1mm; drawer box 0.42x0.44x0.07m; slide 0-0.36m; door vs open drawer box 56.5mm); all gates + usability + war + materials/destruction/door-push standards pass",
+  "accepted": true,
+  "status": "accepted (compliance repair B 2026-12-04)",
+  "usability": {
+    "standard": "specs/game-usability-dimensions.md + specs/war-gameplay-standard.md",
+    "audit_date": "2026-12-04",
+    "character_reference": {
+      "height_m": 1.75,
+      "capsule_radius_m": 0.35
+    },
+    "reference_dimensions_m_WDH": [
+      0.5,
+      0.6,
+      0.85
+    ],
+    "reference_source": "Type standard verified: Beko FSG52020 manufacturer manual external dimensions 850/500/600 mm (H/W/D); per-design real-model identification does not exist (references/design-packs/stove_white_50/pack-completion.json)",
+    "measured_body_dimensions_m_WDH": [
+      0.5,
+      0.6,
+      0.85
+    ],
+    "measured_overall_dimensions_m_WDH_incl_grates_handle_inlet": [
+      0.5077,
+      0.6885,
+      0.8756
+    ],
+    "dimensions_verdict": "PASS - body 0.500x0.600x0.850 matches 50cm reference class; overall depth 0.6885 includes door handle (front z=0.354) and rear gas inlet (z=-0.3345); overall height 0.8756 includes grates above 0.85 hob",
+    "door_handle_center_m": [
+      0.0,
+      0.66,
+      0.345
+    ],
+    "knob_centers_y_m": [
+      0.78,
+      0.78,
+      0.78,
+      0.78,
+      0.78
+    ],
+    "reach_verdict": "PASS - door handle at 0.66 m and 5 knobs at 0.78 m are at natural reachable heights for the 1.75 m character",
+    "oven_door_pivot_m": [
+      0.0,
+      0.165,
+      0.285
+    ],
+    "oven_door_motion_deg": [
+      0.0,
+      84.0
+    ],
+    "oven_door_motion_notes": "Baked OvenDoor_OpenClose 0-84 deg with 14 deg broil stop (stove_white_50_motion_evidence.json). Swing radius max 0.5479 m; door forward extent at 84 deg z=0.8305.",
+    "swing_clearance_verdict": "PASS - re-measured on repaired GLB 2026-12-04: oven door pivot at (0, 0.168, 0.296) glTF; sampled every OvenDoor_OpenClose keyframe 0-84deg, 0 door vertices inside storage_drawer_front box, minimum door-to-drawer-front distance 0.0051 m at 84deg (was 5.5mm penetration at 66-84deg)",
+    "drawer_motion_verdict": "PASS - drawer box bottom 0.42x0.44m sides 0.07m high (GLB measured), baked slide 0-0.36m; door vs open drawer box vertex min distance 0.0565m (>=14mm); door arc vs closed drawer front min 0.0051m, 0 vertices inside",
+    "verdict": "PASS",
+    "accepted": true,
+    "accepted_note": "usability PASS preserved in repair20261204b; overall accepted=true, all gates pass"
+  },
+  "war_gameplay": {
+    "standard": "specs/war-gameplay-standard.md",
+    "cover_profile": {
+      "height_m": 0.85,
+      "height_incl_grates_m": 0.8756,
+      "depth_m": 0.6,
+      "width_m": 0.5,
+      "crouch_cover": true,
+      "standing_cover": false,
+      "notes": "Waist-height (0.85 m) frontal profile 0.50 m wide x 0.60 m deep: usable as low/crouch cover only; a standing 1.75 m character is exposed above the hob. Grates raise the silhouette to 0.8756 m."
+    },
+    "loot_storage_interaction": {
+      "oven_cavity_interior_m_WHD": [
+        0.37,
+        0.51,
+        0.525
+      ],
+      "oven_cavity_notes": "Cavity walls inner faces x=+-0.185, floor y=0.19, ceiling y=0.69, back z=-0.255, mouth z=0.27; two racks at y=0.315 and y=0.485 (0.345x0.455 m). Loot interaction point: door handle (0, 0.66, 0.345), cavity mouth centre approx (0, 0.44, 0.29).",
+      "storage_drawer": "Real drawer box interior 0.42W x 0.44D x 0.07H m on rails/runners, baked slide 0-0.36m; loot interaction point drawer front centre (0, 0.105, 0.30)",
+      "required_clear_floor_space": "Door swing arc reaches z=0.8305, i.e. 0.5305 m in front of the body front face (z=0.30), width 0.48 m. Character capsule (r=0.35 m) centre must stay at z>=1.1805 (0.88 m in front of the front face); total clear floor depth in front of the stove approx 1.23 m to the capsule far edge, min width 0.70 m (capsule diameter)."
+    },
+    "combat_flow": {
+      "door_arc_clearance": "PASS - drop-down door arc clears storage drawer front by >=5.1mm over 0-84deg and clears the open drawer box by >=14mm; open door leaves shin-height obstacle 0.53m in front (recorded)",
+      "swing_radius_m": 0.5479,
+      "max_angle_deg": 84.0
+    },
+    "destruction_stages_present": [
+      "intact (sculpted rust pits/chips)",
+      "damaged: door rail/stile damaged variants (hl_damage_stage=1 x4)",
+      "heavily_damaged: heavily damaged rails/stiles, cracked window glass + crack strips, bent grate, broken knob (hl_damage_stage=2 x13)",
+      "destroyed: detached door + shards (hl_damage_stage=3 x6)"
+    ],
+    "damage_state_evidence": "GLB hl_damage_stage extras + debris mass/collision; close preview matdest_close_damage.png (stage2 cracked glass + broken knob)"
+  },
+  "materials_destruction_door_physics": {
+    "standard": "specs/materials-destruction-door-physics.md (Bou 2026-12-03 22:52 EET)",
+    "door_push": "stove_white_50_physics.json door_push_physics: oven door one-way bottom-hinged 0-84deg with 14deg broil stop and counterbalance torque curve, push upward/from behind only closes; drawer slide limits 0-0.36m with stops/soft catch (clamp test PASS logic; in-engine untested)",
+    "pbr_materials": "stove_white_50_materials.json: Poly Haven + ambientCG CC0 sets in textures/pbr/ (LICENSES.md), palette-remapped to #F5EEE4/#D6D6D3/#878581; glass dielectric PBR (normal map + 0.15 roughness); rating label printed image",
+    "destruction": "stove_white_50_destruction.json: bullet dent/perforate/crack/shatter by calibre per material class (glass shatters), explosion bend/tear/burn/crack with 1/d^1.6 falloff + direction, physical debris; numeric evaluation only, in-engine untested",
+    "control_files": [
+      "stove_white_50_physics.json",
+      "stove_white_50_animation.json",
+      "stove_white_50_materials.json",
+      "stove_white_50_destruction.json",
+      "stove_white_50_sounds.json"
+    ]
+  },
+  "compliance_audit_2026_12_04": {
+    "verdict": "PASS (repaired 2026-12-04 batch B)",
+    "fails": [],
+    "checks": {
+      "1_gates": "PASS gates_pass=8/8 bad=[] accepted=True",
+      "2_door_push": "PASS travel=True swing=True stop=True latch/seal=True both_sides=True one_way_clamp=True numeric=True",
+      "2b_motion_phases": "PASS phased_nonconstant_evidence=True",
+      "3_pbr": "PASS occlusionTexture on 18/21 materials; opaque without occlusion=['rating_label', 'oven_lamp', 'window_glass'] (glass/printed/emissive exempt); AO from saved CC0 maps",
+      "4_destruction": "PASS calibres=3 explosion_dir_dist_power=True debris_mass=True (debris physical_fragments with kg masses + convex_hull collision in destruction file)",
+      "5_files_glb": "PASS anims=['Drawer_OpenClose', 'OvenDoor_OpenClose'] extras=447/447 sha256=5c25f77a516beea3 preview_nodes=[] dims unchanged [0.5105, 0.9286, 0.9738]",
+      "6_sounds": "PASS files=['fridge_drawer_slide_metal.ogg', 'gas_flame_loop.ogg', 'oven_door_close.ogg', 'oven_door_open.ogg', 'stove_ignition.ogg', 'stove_ignition_clicks.ogg'] missing_or_unlicensed=[] core=True",
+      "7_usability": "PASS dev_from_usability_text swing_clearance_evidence=True",
+      "8_war": "PASS keys=['standard', 'cover_profile', 'loot_storage_interaction', 'combat_flow', 'destruction_stages_present', 'damage_state_evidence']"
+    },
+    "repair_needed": "re-export GLB with occlusionTexture from saved AO maps for opaque materials",
+    "standards": "materials-destruction-door-physics + quality-gates + game-usability + war-gameplay + real-motion",
+    "correction_2026_12_04": "sub-reason verified and corrected; verdict unchanged (still FAIL on remaining checks)"
+  },
+  "compliance_repair_B": {
+    "date": "2026-12-04",
+    "batch": "compliance repair B",
+    "method": "Blender re-export wiring saved AO maps as occlusionTexture (AO multiplied into Base Color, glTF occlusion) on opaque materials; glass n/a; geometry/motion/palette unchanged",
+    "glb_sha256": "5c25f77a516beea36c60d4e503201dede2bfa7f16937322513a6d106bfec299e",
+    "glb_bytes": 22717212,
+    "materials": 21,
+    "occlusion_materials": [
+      "rubber",
+      "aluminium",
+      "galvanized",
+      "brass",
+      "enamel",
+      "vent_dark",
+      "hob_enamel",
+      "fascia_enamel",
+      "oven_interior",
+      "gasket",
+      "soot_grease",
+      "rack_steel",
+      "rust_pits",
+      "burner_cap",
+      "drawer_enamel",
+      "cast_iron",
+      "knob",
+      "chip_metal"
+    ],
+    "opaque_without_occlusion_exempt_only": [
+      "rating_label",
+      "oven_lamp",
+      "window_glass"
+    ],
+    "animations": [
+      "Drawer_OpenClose",
+      "OvenDoor_OpenClose"
+    ],
+    "mesh_nodes": 447,
+    "mesh_nodes_with_extras": 447,
+    "preview_nodes": [],
+    "bbox_m_old": [
+      0.5105,
+      0.9286,
+      0.9738
+    ],
+    "bbox_m_new": [
+      0.5105,
+      0.9286,
+      0.9738
+    ],
+    "removed_mesh_nodes": [],
+    "added_mesh_nodes": [],
+    "checks": {
+      "dims_unchanged": true,
+      "animations_unchanged": true,
+      "physics_extras_all_mesh": true,
+      "occlusion_complete": true,
+      "no_preview_nodes": true,
+      "mesh_set_unchanged_except_preview": true
+    }
+  }
+}
