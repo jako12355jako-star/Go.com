@@ -1,0 +1,375 @@
+{
+ "element": "standing_fan_d2",
+ "design": "Fan design #2 of 12 - 5-blade quiet pedestal (specs/variants/third-wave-variant-plan.md): finer grille, lower-noise physics. Distinct from design #1 in geometry (5 sickle blades, thick rim band, neck button panel, ribbed collar, rectangular feet), colours (glossy black/chrome vs aged cream) and physics (lower top speed, longer coast-down, heavier base).",
+ "date": "2026-12-03",
+ "files": {
+  "blend": "standing_fan_d2.blend",
+  "glb": "standing_fan_d2.glb",
+  "physics": "standing_fan_d2_physics.json",
+  "build_script": "build_standing_fan_d2.py",
+  "previews": [
+   "preview_front.png",
+   "preview_side.png",
+   "preview_back.png",
+   "preview_top.png",
+   "preview_underside.png",
+   "preview_closeup_grille.png",
+   "preview_control.png"
+  ],
+  "comparison": "standing_fan_d2_comparison.png",
+  "sounds_dir": "sounds/"
+ },
+ "reference": {
+  "genuine_standing_fan": true,
+  "honest_note": "Reference built before sculpting: d2_anchor_front.png + d2_anchor_side.png (real product photos of one glossy-black 5-blade pedestal fan, Raks SF-16 Eco Plus class) and a multi-view board generated from those two same-model photos (media-generation-d2-reference-board-0-a6e3367b-1a57-4634-b834-3e544dd67ab9.webp: front full height, both sides, rear motor/vents, top, base underside with feet, control panel close-up, grille/blades close-up). Board front head proportion is compressed versus the anchor; anchor proportions govern geometry. Brand text excluded (plain cap).",
+  "manifest": "references/elements/standing_fan_d2/reference-manifest.json",
+  "palette_file": "references/elements/standing_fan_d2/palette.json (measured 2026-12-03 from anchors)",
+  "reference_photos_never_textures": "GLB contains 0 images/textures; colour is per-vertex COLOR_0 from palette hex values only."
+ },
+ "measured_dimensions_m": {
+  "overall_bbox_xyz": [
+   0.464,
+   1.279,
+   0.6286
+  ],
+  "overall_height": 1.279,
+  "blade_hub_centre_height": 1.045,
+  "grille_diameter": 0.464,
+  "base_diameter": 0.42,
+  "control_panel_centre_height": 0.9,
+  "button_heights": [
+   0.939,
+   0.861
+  ],
+  "height_collar_centre": 0.5,
+  "tilt_wing_knob_height": 0.995,
+  "oscillation_clutch_knob_height": 1.124,
+  "method": "Measured from exported GLB node world bounding boxes (verify_clearance.py), glTF Y-up metres."
+ },
+ "game_usability": {
+  "character_reference": "1.75 m adult, capsule radius ~0.35 m",
+  "height_band_1.1_to_1.3m": "PASS - 1.279 m",
+  "blade_centre_band_1.0_to_1.2m": "PASS - 1.045 m",
+  "controls_reachable": "PASS - panel buttons 0.861-0.939 m, tilt knob 0.995 m, clutch knob 1.124 m, collar 0.50 m",
+  "footprint": "Round base 0.42 m diameter",
+  "motion_clearance_vs_stand_mm": {
+   "oscillation": {
+    "yaw_-40deg": [
+     80.3,
+     [
+      -0.061,
+      0.966,
+      0.072
+     ]
+    ],
+    "yaw_-20deg": [
+     80.3,
+     [
+      -0.032,
+      0.966,
+      0.089
+     ]
+    ],
+    "yaw_0deg": [
+     80.3,
+     [
+      -0.0,
+      0.966,
+      0.094
+     ]
+    ],
+    "yaw_20deg": [
+     80.3,
+     [
+      0.032,
+      0.966,
+      0.089
+     ]
+    ],
+    "yaw_40deg": [
+     80.3,
+     [
+      0.061,
+      0.966,
+      0.072
+     ]
+    ]
+   },
+   "tilt": {
+    "tilt_-20deg": [
+     25.8,
+     [
+      0.0,
+      0.97,
+      -0.04
+     ]
+    ],
+    "tilt_-12deg": [
+     87.9,
+     [
+      -0.0,
+      0.971,
+      0.102
+     ]
+    ],
+    "tilt_0deg": [
+     80.3,
+     [
+      -0.0,
+      0.966,
+      0.094
+     ]
+    ],
+    "tilt_6deg": [
+     63.4,
+     [
+      -0.0,
+      0.811,
+      0.077
+     ]
+    ],
+    "tilt_8deg": [
+     56.9,
+     [
+      -0.0,
+      0.808,
+      0.071
+     ]
+    ],
+    "tilt_10deg": [
+     50.4,
+     [
+      -0.0,
+      0.806,
+      0.064
+     ]
+    ],
+    "tilt_12deg": [
+     43.7,
+     [
+      -0.0,
+      0.804,
+      0.058
+     ]
+    ],
+    "tilt_14deg": [
+     37.0,
+     [
+      -0.0,
+      0.802,
+      0.051
+     ]
+    ],
+    "tilt_20deg": [
+     16.5,
+     [
+      -0.0,
+      0.798,
+      0.031
+     ]
+    ]
+   },
+   "minimum_in_baked_range_mm": 16.5
+  },
+  "motion_clearance_vs_control_housing_mm": {
+   "values": {
+    "yaw-40_tilt-12": [
+     9.2,
+     [
+      0.014,
+      0.979,
+      -0.008
+     ]
+    ],
+    "yaw-40_tilt0": [
+     12.7,
+     [
+      0.016,
+      0.983,
+      -0.01
+     ]
+    ],
+    "yaw-40_tilt20": [
+     6.1,
+     [
+      -0.025,
+      0.811,
+      0.03
+     ]
+    ],
+    "yaw0_tilt-12": [
+     9.2,
+     [
+      0.005,
+      0.979,
+      -0.015
+     ]
+    ],
+    "yaw0_tilt0": [
+     12.7,
+     [
+      0.005,
+      0.983,
+      -0.018
+     ]
+    ],
+    "yaw0_tilt20": [
+     12.8,
+     [
+      0.029,
+      0.801,
+      0.033
+     ]
+    ],
+    "yaw40_tilt-12": [
+     9.2,
+     [
+      -0.005,
+      0.979,
+      -0.015
+     ]
+    ],
+    "yaw40_tilt0": [
+     12.7,
+     [
+      -0.007,
+      0.983,
+      -0.017
+     ]
+    ],
+    "yaw40_tilt20": [
+     6.1,
+     [
+      0.025,
+      0.811,
+      0.03
+     ]
+    ]
+   },
+   "minimum_mm": 6.1,
+   "method": "Per-part bounding boxes vs head vertices at yaw -40/0/+40 x tilt -12/0/+20 (baked tilt max +18); no intersection."
+  }
+ },
+ "animations_glb_verified": {
+  "method": "Read back from exported GLB (verify_glb_deep.py); all clips non-constant-velocity.",
+  "fan_spin": {
+   "duration_s": 4.017,
+   "keys": 241,
+   "behaviour": "Quiet-design spin-up (tau 0.6 s) to ~1050 rpm class, 60 revolutions over 4 s"
+  },
+  "fan_spin_down": {
+   "duration_s": 6.017,
+   "keys": 361,
+   "behaviour": "Long coast-down, 30 revolutions to rest"
+  },
+  "fan_oscillation": {
+   "duration_s": 12.017,
+   "keys": 721,
+   "behaviour": "+/-40 deg sweep, 12 s period, reversal dwell"
+  },
+  "fan_tilt": {
+   "duration_s": 7.017,
+   "keys": 421,
+   "behaviour": "Friction holds 0/+18/-12/0 deg"
+  }
+ },
+ "physics_destruction": {
+  "parts": 138,
+  "total_mass_kg": 7.023,
+  "glb_extras_match": "138/138 parts with extras; missing [], mass mismatches []",
+  "destruction_modes": {
+   "crack": 8,
+   "detach": 22,
+   "cut": 1,
+   "bend": 11,
+   "snap": 24,
+   "crack_burn": 1,
+   "none": 60,
+   "bend_detach": 6,
+   "crack_detach": 1,
+   "shake_off": 4
+  },
+  "glb_stats": {
+   "meshes": 138,
+   "nodes": 142,
+   "foreign_nodes": []
+  }
+ },
+ "materials_palette": {
+  "rule": "Palette hex values only (references/elements/standing_fan_d2/palette.json); grime mixes only between palette entries; COLOR_0 export.",
+  "deep_sculpt_evidence": "Finer wire grille (120 front spokes + 44 rings, 96 rear spokes + 36 rings, thinner wire), thick rim band, 5 solidified sickle blades with strong sweep, lathe glossy base/motor with domed rear and 60 vent recesses, ribbed collar (16 ribs), neck housing with panel + 4 rectangular buttons, motor seam ring + 4 rear screws, 3 grille clips, base seam ring, cord plug with prongs, geometric dust, noise bump."
+ },
+ "sounds": {
+  "licence": "Creative Commons 0, verified on Freesound source pages 2026-12-03 (see sounds/LICENSES.md)",
+  "files": [
+   "sounds/fan_spin_up.ogg",
+   "sounds/fan_spin_down.ogg",
+   "sounds/fan_run_loop.ogg",
+   "sounds/fan_button_click.ogg"
+  ]
+ },
+ "gameplay_war_interior": {
+  "cover": {
+   "class": "concealment_only_soft",
+   "concealment_band_m": "grille disc 0.82-1.28 m (centre 1.045 m); finer grille occludes sight more than design #1",
+   "penetration_class": {
+    "grille_blades_pole_base": "thin plastic/steel wire - penetrable by all small-arms classes",
+    "motor_housing": "soft cover - steel-core motor stops fragments/low-energy pistol in game terms",
+    "weighted_base": "low soft cover 0.055 m, negligible"
+   },
+   "cover_value_note": "Not hard cover; sightline blocker and noise source."
+  },
+  "destruction_damage_states": [
+   "intact: full function, quiet running",
+   "damaged: grille bend/detach, blade snap, clip detach - runs rough",
+   "destroyed: motor crack_burn, head detach, base crack, tip-over"
+  ],
+  "interaction_points": [
+   {
+    "point": "panel buttons x4",
+    "height_m": [
+     0.861,
+     0.939
+    ],
+    "action": "off/1/2/3 speed select"
+   },
+   {
+    "point": "oscillation clutch knob",
+    "height_m": 1.124,
+    "action": "engage/disengage oscillation"
+   },
+   {
+    "point": "tilt wing knob",
+    "height_m": 0.995,
+    "action": "tilt +18/-12 deg"
+   },
+   {
+    "point": "height collar knob",
+    "height_m": 0.5,
+    "action": "height adjust"
+   }
+  ],
+  "loot_storage": "none - no storage volume; not a loot container",
+  "combat_flow": "Freestanding footprint 0.42 m, heavier weighted base (tip-over threshold higher than design #1); quiet running = weaker audio mask, finer grille = stronger sight blockage. Head sweep clears stand >=16.5 mm.",
+  "battle_wear": "Light dust/grime on glossy black (palette-bound); battle damage via per-part destruction modes in standing_fan_d2_physics.json."
+ },
+ "gates": {
+  "1_reference_complete_consistent": "PASS - same-model anchors + board (front, both sides, rear, top, underside, panel and grille close-ups), class dimensions, measured palette, motion evidence",
+  "2_game_usability_dimensions": "PASS - height 1.279 m, blade centre 1.045 m, controls 0.50-1.124 m, motion clears stand (>=16.5 mm) and housing (>=6.1 mm per-part)",
+  "3_silhouette_proportions": "PENDING_PREVIEW_INSPECTION",
+  "4_deep_sculpting": "PENDING_PREVIEW_INSPECTION - geometry evidence recorded under materials_palette",
+  "5_materials_palette": "PASS - palette-bound vertex colours, glossy black/chrome per measured palette",
+  "6_baked_animation_glb_verified": "PASS - spin/spin-down/oscillation/tilt read back from GLB, non-constant velocity, quiet-design phasing",
+  "7_destruction_ready_physics": "PASS - 138 separate parts with GLB extras and physics entries",
+  "8_licensed_sounds": "PASS - CC0 recordings linked in sounds/ with licences verified on source pages",
+  "9_separate_element_only": "PASS - single fan element (142 nodes), no room or other appliance",
+  "10_cinematic_preview_comparison": "PENDING_FINAL_RENDER",
+  "11_war_interior_gameplay_metadata": "PASS - cover/penetration/damage states/interaction points recorded"
+ },
+ "honest_deviations": [
+  "Board front panel compresses head proportion; anchor proportions govern.",
+  "Sounds are generic CC0 fan recordings shared with design #1, not recordings of this exact model; quiet character is in animation/physics metadata.",
+  "Grille overall diameter 464 mm including rim band (wire grille 450 mm class)."
+ ],
+ "verdict": "PENDING - objective gates pass; final acceptance after preview/comparison inspection"
+}
