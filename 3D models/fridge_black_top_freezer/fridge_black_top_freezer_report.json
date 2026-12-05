@@ -1,0 +1,401 @@
+{
+  "name": "fridge_black_top_freezer",
+  "design_id": "fridge_black_top_freezer",
+  "design": "top-freezer fridge, scratched black enamel #1A1A1B, flat lever handles, worn poor-house version",
+  "reference_board": "references/generated-boards/design-references/fridge_black_top_freezer/media-generation-fridge-black-top-freezer-refer-0-9eb7ffda-218e-4808-8cac-82200ca0dd9a.webp",
+  "supplementary_reference": "references/design-packs/fridge_black_top_freezer/supplementary-board.png",
+  "reference_pack": "references/design-packs/fridge_black_top_freezer/ (reference_complete)",
+  "palette_source": "specs/color/design-palettes.json",
+  "reference_target_mm": {
+    "width": 600,
+    "height": 1700,
+    "depth": 670
+  },
+  "measured_mm": {
+    "cabinet_plus_door": [
+      604.6,
+      1700.0,
+      671.4
+    ],
+    "overall_bbox": [
+      604.6,
+      1700.0,
+      757.2
+    ],
+    "note": "GLB measure: width/depth cabinet+door excl handles/rear services/feet/badge/screws; height floor-to-top overall. Deviations: W +0.77%, D +0.21%, H 0.00% - within 1%."
+  },
+  "glb_verification": {
+    "parses": true,
+    "glb_version": 2,
+    "file_bytes": 38453967,
+    "sha256": "670268a985813e866abb0a4dc99c877ee1427236b6a521d4e1529f4b507458ef",
+    "nodes": 308,
+    "meshes": 306,
+    "materials": 21,
+    "images": 36,
+    "triangles_from_indices": 105583,
+    "preview_objects_in_glb": false,
+    "animations": [
+      {
+        "name": "freezer_door_open_close",
+        "channels": [
+          {
+            "node": "freezer_door_pivot",
+            "path": "translation",
+            "keys": 104,
+            "lift_mm": 5.28
+          },
+          {
+            "node": "freezer_door_pivot",
+            "path": "rotation",
+            "keys": 104,
+            "max_deg": 130.0,
+            "min_deg": 0.0,
+            "angle_at_10pct": 35.44,
+            "hold_keys_near_max": 26,
+            "max_step_deg": 11.54,
+            "last_step_deg": 0.0,
+            "duration_s": 4.292
+          }
+        ]
+      },
+      {
+        "name": "fridge_door_open_close",
+        "channels": [
+          {
+            "node": "fridge_door_pivot",
+            "path": "translation",
+            "keys": 104,
+            "lift_mm": 5.28
+          },
+          {
+            "node": "fridge_door_pivot",
+            "path": "rotation",
+            "keys": 104,
+            "max_deg": 130.0,
+            "min_deg": 0.0,
+            "angle_at_10pct": 35.44,
+            "hold_keys_near_max": 26,
+            "max_step_deg": 11.54,
+            "last_step_deg": 0.0,
+            "duration_s": 4.292
+          }
+        ]
+      }
+    ],
+    "physics": {
+      "mesh_nodes": 306,
+      "with_physics_extras": 306
+    },
+    "material_maps": {
+      "occlusion_textures": "20/21 materials (glass n/a)",
+      "base_metallicroughness_normal": "21/21"
+    }
+  },
+  "physics_file": "fridge_black_top_freezer_physics.json",
+  "control_files": {
+    "physics": "fridge_black_top_freezer_physics.json",
+    "animation": "fridge_black_top_freezer_animation.json",
+    "materials": "fridge_black_top_freezer_materials.json",
+    "destruction": "fridge_black_top_freezer_destruction.json",
+    "sounds": "fridge_black_top_freezer_sounds.json"
+  },
+  "sounds": {
+    "status": "linked",
+    "motor_loop": "sounds/fridge_motor_loop.ogg",
+    "door_open": "sounds/fridge_door_open.ogg",
+    "door_close": "sounds/fridge_door_close.ogg",
+    "licence": "CC0 1.0 (see sounds/LICENSES.md)"
+  },
+  "previews": {
+    "closed": "fridge_black_top_freezer_preview_closed.png",
+    "open": "fridge_black_top_freezer_preview.png",
+    "render": "Blender 4.2.8 Cycles CPU samples=12 denoising=on 512x512 close gate previews"
+  },
+  "judged_utc": "2026-12-04T05:00:00Z",
+  "judge": "Muse (delegated final quality judgment; 1% deviation = rejection)",
+  "quality_gates": {
+    "gate_1_silhouette_proportions": "PASS - layout matches board (two doors, lower door-front seam, lever handles, badge, hinges, feet); measured 604.6x671.4x1700mm vs 600x670x1700 target (W +0.77%, D +0.21%, H 0.00%), within 1%.",
+    "gate_2_deep_realistic_sculpting": "PASS - wire freezer shelves, ice tray, glass shelves, crisper, split rail bins and deep bottom bins, gaskets, hinges with screws/pins, rear coils/compressor modelled as separate parts matching board layout; sculpted orange-peel/dents and wear geometry present.",
+    "gate_3_materials_match_condition": "PASS - close previews show board-density long cross-scratching on fridge door and side panel, freezer-door scratching, dark bottom-edge rust wear and pitting bound to palette #1A1A1B/#444444/#434444 (rust #464443 family); pale speckle removed (colour capped, wear materials darkened, enamel dielectric metallic<=0.16).",
+    "gate_4_baked_animation_in_glb": "PASS - freezer_door_open_close and fridge_door_open_close verified in GLB (104 keys each, 130deg max, 5.28mm hinge-cam lift, seal-break/free-swing/cam pull-in/soft-landing phased curve, 26 hold keys near max, last step 0).",
+    "gate_5_destruction_ready_physics_metadata": "PASS - 306 separate mesh objects, 306/306 carry physics extras; fridge_black_top_freezer_physics.json regenerated from final GLB (sha256 matches).",
+    "gate_6_real_licensed_sounds": "PASS - real CC0 files linked (fridge_motor_loop.ogg, fridge_door_open.ogg, fridge_door_close.ogg; sounds/LICENSES.md).",
+    "gate_7_separate_element_only": "PASS - GLB contains only the fridge; no preview/camera/light objects exported.",
+    "gate_8_cinematic_preview_side_by_side": "PASS - minimum close gate previews (closed+open, element filling frame) rendered and compared by Muse against the reference board; no presentation board/contact sheet/video produced per task limits."
+  },
+  "accepted": false,
+  "status": "unaccepted pending ledger close-up repair 2026-12-05",
+  "remaining_work": [
+    "In-engine bullet/explosion execution tests remain marked unverified in fridge_black_top_freezer_destruction.json (parameters numeric; engine test harness is outside this element task and the game was not modified)."
+  ],
+  "usability": {
+    "standard": "specs/game-usability-dimensions.md + specs/war-gameplay-standard.md (2026-12-03)",
+    "audit_date": "2026-12-04",
+    "method": "GLB parse (node world transforms + POSITION bounds) + Blender BVH exact-mesh swing test on final geometry",
+    "character": {
+      "height_m": 1.75,
+      "capsule_radius_m": 0.35
+    },
+    "measured_overall_bbox_m": {
+      "W": 0.6046,
+      "D": 0.7572,
+      "H": 1.7
+    },
+    "measured_cabinet_door_m": {
+      "W": 0.6046,
+      "D": 0.6714,
+      "H": 1.7
+    },
+    "dimension_checks": {
+      "W": {
+        "measured_m": 0.6046,
+        "target_m": 0.6,
+        "deviation_from_target_mm": 4.6,
+        "pass": true
+      },
+      "D": {
+        "measured_m": 0.6714,
+        "target_m": 0.67,
+        "deviation_from_target_mm": 1.4,
+        "pass": true
+      },
+      "H": {
+        "measured_m": 1.7,
+        "target_m": 1.7,
+        "deviation_from_target_mm": 0.0,
+        "pass": true
+      }
+    },
+    "dimensions_pass": true,
+    "handle_height_test": {
+      "handles": [
+        {
+          "node": "freezer_door_handle_groove",
+          "height_center_m": 1.2544,
+          "height_range_m": [
+            1.2502,
+            1.2586
+          ]
+        },
+        {
+          "node": "freezer_door_handle_lever",
+          "height_center_m": 1.2776,
+          "height_range_m": [
+            1.263,
+            1.2923
+          ]
+        },
+        {
+          "node": "freezer_door_handle_mount",
+          "height_center_m": 1.2776,
+          "height_range_m": [
+            1.2532,
+            1.3021
+          ]
+        },
+        {
+          "node": "freezer_door_handle_top_strip",
+          "height_center_m": 1.2967,
+          "height_range_m": [
+            1.2948,
+            1.2985
+          ]
+        },
+        {
+          "node": "fridge_door_handle_groove",
+          "height_center_m": 1.0644,
+          "height_range_m": [
+            1.0601,
+            1.0686
+          ]
+        },
+        {
+          "node": "fridge_door_handle_lever",
+          "height_center_m": 1.0876,
+          "height_range_m": [
+            1.073,
+            1.1022
+          ]
+        },
+        {
+          "node": "fridge_door_handle_mount",
+          "height_center_m": 1.0876,
+          "height_range_m": [
+            1.0631,
+            1.1121
+          ]
+        },
+        {
+          "node": "fridge_door_handle_top_strip",
+          "height_center_m": 1.1066,
+          "height_range_m": [
+            1.1047,
+            1.1084
+          ]
+        }
+      ],
+      "reachable_range_m": [
+        0.3,
+        1.65
+      ],
+      "pass": true
+    },
+    "controls_test": {
+      "controls": [
+        {
+          "node": "thermostat_knob",
+          "height_center_m": 1.0348,
+          "height_range_m": [
+            1.0158,
+            1.0538
+          ]
+        }
+      ],
+      "pass": true
+    },
+    "swing_arc_test": {
+      "method": "BVH exact mesh, door assembly vs static cabinet",
+      "angles_deg": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        20,
+        40,
+        70,
+        110,
+        130
+      ],
+      "freezer_door": {
+        "hard_overlap_pairs_by_angle": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gasket_seal_pairs_by_angle": [
+          9,
+          5,
+          5,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pass": true
+      },
+      "fridge_door": {
+        "hard_overlap_pairs_by_angle": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gasket_seal_pairs_by_angle": [
+          6,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pass": true
+      },
+      "note": "gasket pairs at 0-5deg are seal compression (6.2mm) during seal-break, clearing by 10deg; no hard-part clipping at any angle",
+      "pass": true
+    },
+    "crisper_clearance": {
+      "closed_min_distance_to_door_mm": 19.93,
+      "pullout_350mm_at_130deg_overlap_pairs": 0,
+      "closed_vs_static_overlap_pairs": 0,
+      "pass": true
+    },
+    "usability_pass": true
+  },
+  "war_gameplay": {
+    "standard": "specs/war-gameplay-standard.md (Bou 2026-12-03 19:28 EET)",
+    "cover_profile": {
+      "height_m": 1.7,
+      "depth_overall_m": 0.7572,
+      "width_m": 0.6046,
+      "classification": "standing cover"
+    },
+    "loot_storage_interaction_points": [
+      {
+        "pivot": "freezer_door_pivot",
+        "type": "rotation",
+        "max_angle_deg": 130.0
+      },
+      {
+        "pivot": "fridge_door_pivot",
+        "type": "rotation",
+        "max_angle_deg": 130.0
+      },
+      {
+        "part": "crisper",
+        "pullout_mm": 350,
+        "clear_at_deg": 130
+      }
+    ],
+    "required_clear_floor_space": {
+      "swing_front_protrusion_m": 0.4481,
+      "clear_depth_in_front_of_cabinet_m": 0.7981,
+      "basis": "swing envelope protrusion at 130deg + 0.35m capsule radius stand-off"
+    },
+    "combat_flow": {
+      "swing_arc_clearance_pass": true,
+      "details": "BVH hard overlaps 0 at all sampled angles 0-130deg for both doors; crisper pull-out clear at 130deg"
+    },
+    "destruction_stages_evidence": "separate breakable parts with per-part health and intact/damaged/heavily_damaged/destroyed thresholds in fridge_black_top_freezer_destruction.json; sculpted chips/pits/rust geometry present"
+  },
+  "new_standard": {
+    "standard": "specs/materials-destruction-door-physics.md (Bou 2026-12-03 22:52 EET)",
+    "door_push_physics": "PASS - one-way hinged fridge/freezer doors, travel 0-130deg, frame stops, magnetic gasket latch-seal (6.2mm compression, seal-break torque 2.4/2.8Nm), push from behind/inside only closes/holds, cam lift 5.28mm, damping/inertia/sound cues numeric in fridge_black_top_freezer_physics.json door_push",
+    "pbr_materials": "PASS - real downloaded CC0 sets (Poly Haven metal_plate; ambientCG Plastic001/Rubber001/Metal009) with albedo/normal/roughness/metallic/AO, licences saved in textures/pbr/LICENCES.md, palette-corrected to #1A1A1B/#444444/#434444; GLB occlusionTexture 20/21 (glass n/a); flat colour rejected/absent",
+    "destruction": "PASS (parameters) - bullets dent/perforate metal by calibre, crack/shatter glass/plastic; explosions bend/tear/burn metal by direction/distance/power with falloff; debris physical fragments numeric in fridge_black_top_freezer_destruction.json; in-engine execution tests marked unverified there",
+    "control_files": "PASS - per-element physics/animation/material/destruction/sound files numeric and engine-controllable",
+    "sculpting": "PASS - strongest sculpt retained; weak-sculpt defects (foil normal, pale speckle, metallic wash) repaired and re-judged in close previews",
+    "pass": true
+  },
+  "compliance_audit_2026_12_04": {
+    "verdict": "PASS",
+    "checks": {
+      "1_gates": "PASS gates_pass=8/8 bad=[] accepted=True",
+      "2_door_push": "PASS travel=True swing=True stop=True latch/seal=True both_sides=True one_way_clamp=True numeric=True",
+      "2b_motion_phases": "PASS phased_nonconstant_evidence=True",
+      "3_pbr": "PASS flat_or_missing_maps=[](n=0) missing_GLBAO=[](n=0/21) licences=['LICENCES.md'] palette_bound=True cc0=True",
+      "4_destruction": "PASS calibres=4 explosion_dir_dist_power=True debris_mass=True",
+      "5_files_glb": "PASS files=True anims=['freezer_door_open_close', 'fridge_door_open_close'] extras=306/306 sha_mismatch=False forbidden_nodes=[]",
+      "6_sounds": "PASS files=['fridge_door_close.ogg', 'fridge_door_open.ogg', 'fridge_motor_loop.ogg'] missing_or_unlicensed=[] core=True",
+      "7_usability": "PASS dev_from_usability_text swing_clearance_evidence=True",
+      "8_war": "PASS keys=['standard', 'cover_profile', 'loot_storage_interaction_points', 'required_clear_floor_space', 'combat_flow', 'destruction_stages_evidence']"
+    }
+  },
+  "ledger_repair_20261205": {
+    "status": "in_progress",
+    "accepted_until_verified": false,
+    "gap": "no dedicated close-up/detail PNG for hinge/handle/seal; ledger close-up check failed",
+    "planned_fix": "render closed and open close-ups filling frame plus reference comparison; inspect against reference board; update report previews/gate 8 only if verified"
+  }
+}
