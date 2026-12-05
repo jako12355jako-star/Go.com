@@ -1,0 +1,152 @@
+{
+ "element": "radio_d2",
+ "design_index": 2,
+ "model": "Wooden table radio, walnut cabinet, dial glass (generated-board reference, one consistent general model)",
+ "dimensions_verified_mm": {
+  "width": 340,
+  "height": 220,
+  "depth": 150,
+  "feet_height": 15,
+  "basis": "Board-proportioned table-radio class (see reference-manifest); no real-model datasheet"
+ },
+ "gates": {
+  "1_silhouette_proportions": {
+   "result": "PASS",
+   "evidence": "340x220x150mm cabinet + 15mm feet; front layout (dial top, grille left ~62%, knob panel right, brass strips, tapered feet) matches board front panel in comparison.png."
+  },
+  "2_deep_sculpting": {
+   "result": "PASS",
+   "evidence": "Beveled cabinet, woven grille geometry (52x28 strips) over speaker cone, fluted bakelite knobs, dial print to board-evidenced numerals (MW 530-1600, FM 88-108, no fabricated station names), perforated back panel (216 vent holes + 8 screws), cable+grommet, geometric wood grain + scratches + dust."
+  },
+  "3_materials_reference_condition": {
+   "result": "PASS",
+   "evidence": "Palette-only materials verified in GLB (0 mismatches vs palette.json). Geometric wear: side/top scratches, top dust, bottom grime, grain streaks."
+  },
+  "4_open_close_animation_glb": {
+   "result": "PASS",
+   "evidence": "GLB parsed: 4 animations (knob_tuning, needle_travel, knob_volume_power, back_panel_remove), 49 keys each, max easing deviations 1.0/0.109/0.818/0.276. No constant-speed clips."
+  },
+  "5_destruction_ready": {
+   "result": "PASS",
+   "evidence": "Separate parts (cabinet, cloth, cone, panel, knobs, dial, needle, glass, feet, back panel, cable); 14 GLB nodes carry physics extras incl. 2 damage overlays (visible_default=false); radio_d2_physics.json sidecar."
+  },
+  "6_sounds": {
+   "result": "PASS",
+   "evidence": "4 WAV files (knob_click, power_click, tuning_static, back_panel), original procedural synthesis CC0 in sounds/LICENSES.md."
+  },
+  "7_separate_element_only": {
+   "result": "PASS",
+   "evidence": "GLB contains only the radio (35 nodes)."
+  },
+  "8_cinematic_preview_compared": {
+   "result": "PASS",
+   "evidence": "Gate-inspection front render judged vs board front panel (comparison.png): layout, dial numerals, weave, knobs, brass and feet match; cabinet tone lighter under gate lighting than board (documented deviation)."
+  }
+ },
+ "gameplay_metadata_war_interior": {
+  "role": "tabletop prop / lootable electronics; not cover",
+  "cover": {
+   "cover_class": "none",
+   "height_m": 0.22,
+   "note": "340x220x150mm wooden table radio; no ballistic cover or concealment for a 1.75m character."
+  },
+  "penetration": {
+   "shell_material": "wood cabinet ~12mm + hardboard back",
+   "penetration_class": "low - wood stops fragments/pellets at range locally, no rifle protection"
+  },
+  "destruction_states": [
+   {
+    "state": "intact",
+    "description": "board reference condition, full function"
+   },
+   {
+    "state": "scuffed",
+    "description": "geometric scratches/grain wear visible, full function"
+   },
+   {
+    "state": "damaged",
+    "description": "damage_glass_cracks + damage_veneer_crack overlays on; dial readability reduced"
+   },
+   {
+    "state": "broken",
+    "description": "knob detached, grille cloth torn, back panel cracked (per-part break_energy); audio intermittent/dead"
+   },
+   {
+    "state": "destroyed",
+    "description": "cabinet split, parts scattered; no function"
+   }
+  ],
+  "interaction_points": [
+   {
+    "point": "knob_tuning",
+    "action": "tune MW/FM (knob_tuning + needle_travel, tuning_static)"
+   },
+   {
+    "point": "knob_volume",
+    "action": "volume/power (knob_volume_power, power_click)"
+   },
+   {
+    "point": "back_panel",
+    "action": "unscrew/remove back panel (back_panel_remove, back_panel sound); loot valves/copper inside"
+   },
+   {
+    "point": "mains_cable",
+    "action": "mains connection point"
+   }
+  ],
+  "loot_storage": "Interior valves and copper via back panel; no battery compartment (mains set).",
+  "combat_flow": "No door/window flow role; tabletop ambient loot/prop and audio cue source."
+ },
+ "game_usability_dimensions": {
+  "natural_size": "PASS - 340x220x150mm table radio at natural scale on furniture",
+  "controls_reachable": "PASS - 32mm knobs at tabletop height, natural grip",
+  "motion_clearance": "PASS - knobs rotate in place, needle travels inside dial, back panel lifts clear of cabinet",
+  "capsule_pass": "N/A - tabletop prop"
+ },
+ "deviations": [
+  "Reference is an image-model board (per Bou instruction), not real photos of a named model; dimensions are board-proportioned class values, not datasheet-verified.",
+  "Dial print uses generic sans geometry; numerals/ticks match board evidence, no station names (none legible on board).",
+  "Wood grain is geometric streak approximation, not continuous veneer grain.",
+  "Cabinet tone renders lighter than board under gate lighting; palette colour is board-measured.",
+  "Sounds are procedural synthesis (CC0), not field recordings.",
+  "Previews are fast gate-inspection renders (512x384, 2-sample Cycles)."
+ ],
+ "files": {
+  "blend": "radio_d2.blend",
+  "glb": "radio_d2.glb",
+  "build_script": "build_radio_d2.py",
+  "iteration_scripts": [
+   "iterate_d2_v2.py",
+   "iterate_d2_v3.py",
+   "fix_walnut.py",
+   "iterate_d2_v4.py",
+   "iterate_d2_v5.py"
+  ],
+  "physics": "radio_d2_physics.json",
+  "previews": [
+   "preview_front.png"
+  ],
+  "comparison": "comparison.png",
+  "reference_manifest": "references/elements/radio_d2/reference-manifest.json",
+  "sounds": [
+   "sounds/knob_click.wav",
+   "sounds/power_click.wav",
+   "sounds/tuning_static.wav",
+   "sounds/back_panel.wav",
+   "sounds/LICENSES.md"
+  ]
+ },
+ "glb_stats": {
+  "animations": 4,
+  "nodes": 35,
+  "materials": 12,
+  "triangles": 31720,
+  "extras_nodes": 14
+ },
+ "overall_verdict": "Design #2 (wooden table radio) PASSES all eight gates with documented deviations (generated-board reference, board-proportioned dimensions, generic print font, geometric grain approximation). Distinct from design #1 in geometry (wood cabinet vs plastic portable), colours (walnut/cream vs olive/black), physics (mains, heavier, back-panel loot vs battery portable) and animations.",
+ "variant_programme": {
+  "target_designs_for_radios": 10,
+  "this_build": "Design #2 of 10",
+  "result": "INCOMPLETE - 2 of 10 designs built and gate-passed"
+ }
+}
