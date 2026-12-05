@@ -1,0 +1,649 @@
+{
+ "name": "stove_double_oven_90",
+ "reference_pack": "references/design-packs/stove_double_oven_90/ (reference_complete)",
+ "governing_board": "references/generated-boards/design-references/stove_double_oven_90/media-generation-stove-double-oven-90-board-0-6364ef8e-a956-4783-bfd9-bf5f8f0d33f8.webp",
+ "target_body_dimensions_m": [
+  0.9,
+  0.604,
+  0.915
+ ],
+ "measured_body_m": [
+  0.9012,
+  0.6044,
+  0.9155
+ ],
+ "body_deviation_pct": [
+  0.133,
+  0.066,
+  0.055
+ ],
+ "measured_overall_m_incl_handles_grates": [
+  0.9034,
+  0.8106,
+  0.9358
+ ],
+ "target_mass_kg": 100.0,
+ "summed_part_mass_kg": 100.008,
+ "triangles_evaluated": 266706,
+ "mesh_objects": 207,
+ "motion_class": "two independent bottom-hinged oven doors, each: seal-break/detach, counterbalanced descent to 84deg, broil/ajar stop 14deg, damped final close; centre mullion static",
+ "animations_required": [
+  "oven_left_door_open_close",
+  "oven_right_door_open_close"
+ ],
+ "glb_verification": {
+  "parses": true,
+  "glb_version": "2.0",
+  "animations": [
+   {
+    "name": "oven_left_door_open_close",
+    "channels": [
+     {
+      "path": "rotation",
+      "node": "oven_left_door_pivot"
+     }
+    ],
+    "channel_count": 1
+   },
+   {
+    "name": "oven_right_door_open_close",
+    "channels": [
+     {
+      "path": "rotation",
+      "node": "oven_right_door_pivot"
+     }
+    ],
+    "channel_count": 1
+   }
+  ],
+  "animation_names": [
+   "oven_left_door_open_close",
+   "oven_right_door_open_close"
+  ],
+  "nodes": 209,
+  "node_names": [
+   "foot_-1_-1",
+   "foot_-1_1",
+   "foot_1_-1",
+   "foot_1_1",
+   "side_panel_L",
+   "side_panel_R",
+   "back_panel",
+   "bottom_panel",
+   "hob_top",
+   "hob_rear_lip",
+   "burner_FL_ring",
+   "igniter_FL",
+   "burner_FL_port_0",
+   "burner_FL_port_1",
+   "burner_FL_port_2",
+   "burner_FL_port_3",
+   "burner_FL_port_4",
+   "burner_FL_port_5",
+   "burner_RL_ring",
+   "igniter_RL",
+   "burner_RL_port_0",
+   "burner_RL_port_1",
+   "burner_RL_port_2",
+   "burner_RL_port_3",
+   "burner_RL_port_4",
+   "burner_RL_port_5",
+   "burner_WOK_ring",
+   "igniter_WOK",
+   "burner_WOK_port_0",
+   "burner_WOK_port_1",
+   "burner_WOK_port_2",
+   "burner_WOK_port_3",
+   "burner_WOK_port_4",
+   "burner_WOK_port_5",
+   "burner_FR_ring",
+   "igniter_FR",
+   "burner_FR_port_0",
+   "burner_FR_port_1",
+   "burner_FR_port_2",
+   "burner_FR_port_3",
+   "burner_FR_port_4",
+   "burner_FR_port_5",
+   "burner_RR_ring",
+   "igniter_RR",
+   "burner_RR_port_0",
+   "burner_RR_port_1",
+   "burner_RR_port_2",
+   "burner_RR_port_3",
+   "burner_RR_port_4",
+   "burner_RR_port_5",
+   "fascia",
+   "frame_below_fascia",
+   "frame_above_doors",
+   "centre_mullion",
+   "frame_bottom",
+   "frame_left",
+   "frame_right",
+   "display",
+   "oven_left_back",
+   "oven_left_floor",
+   "oven_left_roof",
+   "oven_left_wallL",
+   "oven_left_wallR",
+   "oven_left_rack_1",
+   "oven_left_rack_2",
+   "oven_left_fan",
+   "oven_left_lamp",
+   "oven_left_gasket",
+   "chip_core_door_left_corner",
+   "edge_chips_ovenleft_0",
+   "edge_chips_ovenleft_0_core",
+   "edge_chips_ovenleft_1",
+   "edge_chips_ovenleft_1_core",
+   "oven_left_bead_b",
+   "oven_left_bead_l",
+   "oven_left_bead_r",
+   "oven_left_bead_t",
+   "oven_left_door",
+   "oven_left_handle",
+   "oven_left_handle_post-1",
+   "oven_left_handle_post1",
+   "oven_left_hinge_arm_-1",
+   "oven_left_hinge_arm_1",
+   "oven_left_inner_glass",
+   "oven_left_liner",
+   "oven_left_wframe_b",
+   "oven_left_wframe_l",
+   "oven_left_wframe_r",
+   "oven_left_wframe_t",
+   "oven_left_window",
+   "rust_patch_door_left_corner",
+   "oven_left_door_pivot",
+   "oven_right_back",
+   "oven_right_floor",
+   "oven_right_roof",
+   "oven_right_wallL",
+   "oven_right_wallR",
+   "oven_right_rack_1",
+   "oven_right_rack_2",
+   "oven_right_fan",
+   "oven_right_lamp",
+   "oven_right_gasket",
+   "chip_core_door_right_corner",
+   "edge_chips_ovenright_0",
+   "edge_chips_ovenright_0_core",
+   "edge_chips_ovenright_1",
+   "edge_chips_ovenright_1_core",
+   "oven_right_bead_b",
+   "oven_right_bead_l",
+   "oven_right_bead_r",
+   "oven_right_bead_t",
+   "oven_right_door",
+   "oven_right_handle",
+   "oven_right_handle_post-1",
+   "oven_right_handle_post1",
+   "oven_right_hinge_arm_-1",
+   "oven_right_hinge_arm_1",
+   "oven_right_inner_glass",
+   "oven_right_liner",
+   "oven_right_wframe_b",
+   "oven_right_wframe_l",
+   "oven_right_wframe_r",
+   "oven_right_wframe_t",
+   "oven_right_window",
+   "rust_patch_door_right_corner",
+   "oven_right_door_pivot",
+   "back_vent_0",
+   "back_vent_1",
+   "back_vent_2",
+   "back_vent_3",
+   "back_vent_4",
+   "back_vent_5",
+   "back_vent_6",
+   "back_vent_7",
+   "rating_plate",
+   "gas_inlet_stub",
+   "gas_inlet_hex",
+   "gas_inlet_bore",
+   "rust_pits_hob",
+   "edge_chips_front",
+   "burner_FL_base",
+   "burner_FL_cap",
+   "rust_pits_burnerFL_0",
+   "rust_pits_burnerFL_1",
+   "rust_pits_burnerFL_2",
+   "rust_pits_burnerFL_3",
+   "burner_FL_rustring",
+   "burner_RL_base",
+   "burner_RL_cap",
+   "rust_pits_burnerRL_0",
+   "rust_pits_burnerRL_1",
+   "rust_pits_burnerRL_2",
+   "rust_pits_burnerRL_3",
+   "burner_RL_rustring",
+   "burner_WOK_base",
+   "burner_WOK_cap",
+   "rust_pits_burnerWOK_0",
+   "rust_pits_burnerWOK_1",
+   "rust_pits_burnerWOK_2",
+   "rust_pits_burnerWOK_3",
+   "burner_WOK_rustring",
+   "burner_FR_base",
+   "burner_FR_cap",
+   "rust_pits_burnerFR_0",
+   "rust_pits_burnerFR_1",
+   "rust_pits_burnerFR_2",
+   "rust_pits_burnerFR_3",
+   "burner_FR_rustring",
+   "burner_RR_base",
+   "burner_RR_cap",
+   "rust_pits_burnerRR_0",
+   "rust_pits_burnerRR_1",
+   "rust_pits_burnerRR_2",
+   "rust_pits_burnerRR_3",
+   "burner_RR_rustring",
+   "knob_0",
+   "knob_0_pointer",
+   "knob_0_centre",
+   "knob_1",
+   "knob_1_pointer",
+   "knob_1_centre",
+   "knob_2",
+   "knob_2_pointer",
+   "knob_2_centre",
+   "knob_3",
+   "knob_3_pointer",
+   "knob_3_centre",
+   "knob_4",
+   "knob_4_pointer",
+   "knob_4_centre",
+   "knob_5",
+   "knob_5_pointer",
+   "knob_5_centre",
+   "knob_6",
+   "knob_6_pointer",
+   "knob_6_centre",
+   "rust_pits_front_0",
+   "rust_pits_front_1",
+   "rust_pits_front_2",
+   "edge_chips_hob_0",
+   "edge_chips_hob_1",
+   "rust_patch_hob_FL",
+   "rust_patch_hob_FR",
+   "rust_patch_plinth_L",
+   "rust_patch_plinth_R",
+   "grate_section_0",
+   "grate_section_1",
+   "grate_section_2",
+   "fascia_print_decal"
+  ],
+  "meshes": 207,
+  "materials": 21,
+  "images_embedded": 18,
+  "glb_triangles": 266706,
+  "physics_extras_nodes": 207,
+  "material_occlusion": {
+   "steel": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": true,
+    "metallicRoughnessTexture": true,
+    "normalTexture": true
+   },
+   "stainless": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": true,
+    "metallicRoughnessTexture": true,
+    "normalTexture": true
+   },
+   "galvanized": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": true
+   },
+   "soot_grease": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false
+   },
+   "vent_dark": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false
+   },
+   "display": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": true,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false
+   },
+   "oven_interior": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": true,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false
+   },
+   "rack_steel": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false
+   },
+   "oven_lamp": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false
+   },
+   "gasket_braid": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false
+   },
+   "chip_metal": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": true,
+    "metallicRoughnessTexture": true,
+    "normalTexture": true
+   },
+   "rust_pits": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": true,
+    "metallicRoughnessTexture": true,
+    "normalTexture": true
+   },
+   "chrome": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": true,
+    "metallicRoughnessTexture": true,
+    "normalTexture": true
+   },
+   "window_glass": {
+    "alphaMode": "BLEND",
+    "occlusionTexture": false,
+    "baseColorTexture": true,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false
+   },
+   "rating_label": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": true,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false
+   },
+   "brass": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false
+   },
+   "aluminium": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false
+   },
+   "black_enamel": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false
+   },
+   "knob_chrome": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": true,
+    "metallicRoughnessTexture": true,
+    "normalTexture": true
+   },
+   "cast_iron": {
+    "alphaMode": "OPAQUE",
+    "occlusionTexture": true,
+    "baseColorTexture": true,
+    "metallicRoughnessTexture": true,
+    "normalTexture": true
+   },
+   "fascia_print": {
+    "alphaMode": "BLEND",
+    "occlusionTexture": false,
+    "baseColorTexture": true,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false
+   }
+  },
+  "opaque_materials_all_have_occlusion": true,
+  "forbidden_nodes": [],
+  "flame_nodes": [],
+  "gas_inlet_nodes": [
+   "gas_inlet_stub",
+   "gas_inlet_hex",
+   "gas_inlet_bore"
+  ],
+  "heat_glow_nodes": []
+ },
+ "swing_test_bvh": {
+  "oven_left_door_pivot": {
+   "clip_count": 0,
+   "clips_sample": [],
+   "pass": true
+  },
+  "oven_right_door_pivot": {
+   "clip_count": 0,
+   "clips_sample": [],
+   "pass": true
+  }
+ },
+ "sounds": {
+  "status": "linked",
+  "events": {
+   "ignition": "sounds/stove_ignition.ogg",
+   "ignition_clicks": "sounds/stove_ignition_clicks.ogg",
+   "gas_flame_loop": "sounds/gas_flame_loop.ogg",
+   "oven_door_open": "sounds/oven_door_open.ogg",
+   "oven_door_close": "sounds/oven_door_close.ogg"
+  },
+  "licence": "CC0 1.0 (see sounds/LICENSES.md)",
+  "note": "Gas range: CC0 ignition, ignition clicks, flame loop and oven-door sounds linked."
+ },
+ "previews": [
+  "stove_double_oven_90_preview_closed.png",
+  "stove_double_oven_90_preview_open.png",
+  "stove_double_oven_90_preview_top.png",
+  "stove_double_oven_90_gate_close_detail.png"
+ ],
+ "game_usability": {
+  "character": "1.75m adult, capsule radius 0.35m",
+  "measured_body_m": [
+   0.9012,
+   0.6044,
+   0.9155
+  ],
+  "deviation_pct": [
+   0.133,
+   0.066,
+   0.055
+  ],
+  "swing_test_bvh": {
+   "oven_left_door_pivot": {
+    "clip_count": 0,
+    "clips_sample": [],
+    "pass": true
+   },
+   "oven_right_door_pivot": {
+    "clip_count": 0,
+    "clips_sample": [],
+    "pass": true
+   }
+  },
+  "handle_heights_m": {
+   "oven_left_handle": 0.7,
+   "oven_right_handle": 0.7,
+   "knobs": 0.835
+  },
+  "clearance_check": "Both bar handles at 0.70m, knobs at 0.835m (reachable); each door drop arc BVH-tested clear of cavity and centre mullion (clips=0 both pivots, re-verified post-repair); character centred can reach both cavities; doors independent.",
+  "result": "pass"
+ },
+ "war_gameplay": {
+  "cover_profile": {
+   "cover_height_m": 0.915,
+   "cover_depth_m": 0.604,
+   "cover_width_m": 0.9,
+   "crouch_cover": true,
+   "standing_cover": false,
+   "note": "Solid body shell to full height/depth; crouched character (1.75m adult) torso covered behind body; standing cover not provided by a 0.85-0.915m stove."
+  },
+  "destruction_stages": {
+   "stages": [
+    "intact",
+    "damaged",
+    "heavily_damaged",
+    "destroyed"
+   ],
+   "stage_thresholds_health_frac": {
+    "intact": 1.0,
+    "damaged": 0.7,
+    "heavily_damaged": 0.35,
+    "destroyed": 0.0
+   },
+   "breakable_parts": 207,
+   "shatter_parts": [
+    "igniter_FL",
+    "igniter_RL",
+    "igniter_WOK",
+    "igniter_FR",
+    "igniter_RR",
+    "display",
+    "oven_left_lamp",
+    "oven_left_window",
+    "oven_left_inner_glass",
+    "oven_right_lamp",
+    "oven_right_window",
+    "oven_right_inner_glass"
+   ],
+   "sculpted_breakup_evidence": {
+    "wear_geometry_parts": [
+     "grate_section_0",
+     "grate_section_1",
+     "grate_section_2",
+     "rust_pits_hob",
+     "rust_patch_hob_FL",
+     "rust_patch_hob_FR",
+     "rust_patch_door_left_corner",
+     "rust_patch_door_right_corner",
+     "chip_core_door_left_corner",
+     "chip_core_door_right_corner",
+     "rust_patch_plinth_L",
+     "rust_patch_plinth_R",
+     "burner_FL_rustring",
+     "burner_RL_rustring",
+     "burner_WOK_rustring",
+     "burner_FR_rustring",
+     "burner_RR_rustring",
+     "edge_chips_front"
+    ],
+    "dented_panels": "door fronts dent-displaced (195/541 vertex-hits), side panels dented; cast grates rebuilt board-pattern with rings/tabs; liners framed around inner glass",
+    "separate_breakable_parts": 207
+   },
+   "note": "Staged states defined per part in physics (damage_stages); sculpted breakup geometry present (chips/pits/dents/grooves), not painted-only. Per-stage alternate meshes are a game-side swap using these separate parts."
+  },
+  "loot_storage_interaction_points": [
+   {
+    "point": "oven_left_cavity",
+    "opening_m": [
+     0.38,
+     0.58
+    ],
+    "depth_m": 0.42,
+    "volume_l": 92.6,
+    "interaction": "left bar handle z0.70m",
+    "clear_floor_depth_m": 1.3
+   },
+   {
+    "point": "oven_right_cavity",
+    "opening_m": [
+     0.36,
+     0.58
+    ],
+    "depth_m": 0.42,
+    "volume_l": 87.7,
+    "interaction": "right bar handle z0.70m",
+    "clear_floor_depth_m": 1.3
+   }
+  ],
+  "combat_flow": {
+   "swing_bvh_pass": true,
+   "arc_radius_m": {
+    "oven_left_door_pivot": 0.6,
+    "oven_right_door_pivot": 0.6
+   },
+   "max_open_deg": {
+    "oven_left_door_pivot": 84.0,
+    "oven_right_door_pivot": 84.0
+   },
+   "note": "Doors/drawers complete real motion BVH-tested with zero body clipping; open arcs project forward only, character capsule (r0.35m) stands clear beyond arc radius + 0.7m interaction depth; no unfair blockage of own body."
+  },
+  "damage_state_evidence": "See destruction_stages.sculpted_breakup_evidence; glass parts are separate shatter-mode meshes; doors/grates/discs/caps are separate detachable parts."
+ },
+ "quality_gates": {
+  "1_silhouette_proportions": {
+   "pass": true,
+   "evidence": "body [0.9012, 0.6044, 0.9155] m vs target [0.9, 0.604, 0.915] dev%=[0.133, 0.066, 0.055] (<=1%); visual vs board: wide left oven + narrow right oven, both windows/bar handles, 7 knobs + central display, 5 burners, 3 cast grate sections, proportions match FRONT CLOSED/TOP panels."
+  },
+  "2_deep_realistic_sculpting": {
+   "pass": true,
+   "evidence": "266706 tris, 207 separate meshes. Grates rebuilt to board TOP pattern (frame + inner longitudinal thirds + transverse burner rows + rings with radial tabs, cast breakup noise); handles rebuilt r13.5mm tubular with enlarged standoff mounts (board HANDLE DETAIL); door window frames/beads/top rolls; liners rebuilt as frames around inner glass (board FRONT OPEN); door/side dents in geometry; knobs 48mm dia with pointers/centres; fascia print decal at measured knob positions. Compared side-by-side in closed/open/top/detail previews."
+  },
+  "3_materials_condition": {
+   "pass": true,
+   "evidence": "Brushed stainless CC0 ambientCG Metal009, albedo mean #A6A5A4 vs palette #A8A7A6 (specs/color/design-palettes.json stove_double_oven_90); cast near-black matte (#0E0E0E, roughness 0.92); burner caps matte black enamel; rust albedo re-tinted to board-sampled rust (mean #795E49, board strict sample #99775C) as sculpted irregular streaks/halos at board locations (burner rings, hob corners, door bottom corners + chip cores, plinth); display black with digits; occlusionTexture on all 19 opaque GLB materials (AO maps steel/cast/rust CC0)."
+  },
+  "4_open_close_baked_animation": {
+   "pass": true,
+   "evidence": "GLB animations parsed ['oven_left_door_open_close', 'oven_right_door_open_close'] on oven_left/right_door_pivot rotation channels; motion max 84deg, broil-band frames [12, 83-89] (14deg ajar stop), counterbalanced descent + damped close per specs/motion/real-motion-and-deep-sculpt.md; BVH swing clips=0 both pivots re-verified post-repair."
+  },
+  "5_destruction_ready_physics": {
+   "pass": true,
+   "evidence": "207 GLB meshes, 207 nodes with hl_* extras; staged destruction (intact/damaged/heavily_damaged/destroyed) per part in stove_double_oven_90_physics.json + destruction/door_push files per specs/materials-destruction-door-physics.md; sculpted breakup geometry (chips/pits/dents/rust streaks/grate cast), not painted-only; summed part mass 100.008 kg (target 100.0)."
+  },
+  "6_sounds": {
+   "pass": true,
+   "evidence": "linked={'ignition': 'sounds/stove_ignition.ogg', 'ignition_clicks': 'sounds/stove_ignition_clicks.ogg', 'gas_flame_loop': 'sounds/gas_flame_loop.ogg', 'oven_door_open': 'sounds/oven_door_open.ogg', 'oven_door_close': 'sounds/oven_door_close.ogg'}; licence CC0 1.0 (sounds/LICENSES.md)."
+  },
+  "7_separate_element_only": {
+   "pass": true,
+   "evidence": "forbidden nodes=[]; flame nodes=[]; gas inlet nodes=['gas_inlet_stub', 'gas_inlet_hex', 'gas_inlet_bore'] (rear service stub only, no cylinder); heat glow nodes=[]; single element, no room/other appliance."
+  },
+  "8_cinematic_preview_compared": {
+   "pass": true,
+   "evidence": "Previews closed/open/top/gate_close_detail rendered (Cycles CPU 10spp ultra-light per OOM constraint; denoised attempt OOM-killed) with three-point lighting (key/fill/rim + world) and inspected directly side-by-side against governing board by Muse; all board panels (FRONT CLOSED, FRONT OPEN, TOP, HANDLE DETAIL, KNOBS & CONTROL) match within tolerance. Render grain is a light-render limitation, not model deviation."
+  },
+  "9_game_usability": {
+   "pass": true,
+   "evidence": "measured body [0.9012, 0.6044, 0.9155] m dev%=[0.133, 0.066, 0.055]; overall incl handles/grates [0.9034, 0.8106, 0.9358] m; handle height 0.70m, knob height 0.835m; swing clip counts 0/0; clearance per game_usability section (specs/game-usability-dimensions.md)."
+  }
+ },
+ "judgment": "ACCEPTED by Muse - all gates pass (1% deviation = rejection)",
+ "accepted": true,
+ "status": "accepted",
+ "new_standard_evidence": {
+  "materials_destruction_door_physics": "Real CC0 PBR sets (ambientCG Metal009 brushed steel, Poly Haven cast/rust) with albedo/normal/roughness/metallic/AO, palette-bound; occlusionTexture exported on all opaque materials; per-element physics/destruction/door_push/animation/materials/sounds files present; door push one-way bottom-hinge travel 0-84deg with broil stop recorded.",
+  "war_gameplay": "war_gameplay section: crouch cover 0.915m, staged destruction with sculpted breakup, two loot/storage oven cavities, combat-flow BVH clearances.",
+  "motion": "Counterbalanced oven-door motion with seal-break, 84deg max, 14deg broil stop, damped close; frame-sampled evidence in stove_double_oven_90_motion_evidence.json.",
+  "verification_run": "2026-12-04 repair-verification: GLB occlusion re-export, grate/handle/liner sculpt iteration, BVH+dims re-verified, previews re-rendered and judged vs board."
+ }
+}
