@@ -1,0 +1,202 @@
+{
+  "name": "table_wood_rect_worn",
+  "design_id": "table_wood_rect_worn",
+  "design": "Rectangular worn wooden poor-house table: 4-plank top with real seams, apron rails, tapered square legs, H-stretchers, pegged mortise-tenon joinery, corner glue blocks; war/battle-royale loot surface + crouch cover + destructible",
+  "built": true,
+  "reference_pack": "references/designs/table_wood_rect_worn/ (front/back/side_left/side_right/top/underside dimensioned views, reference_board.png, photo_top_planks/photo_top_corner_leg/photo_underside_apron, 4 close-ups, palette.json, dimensions.json, reference-manifest.md)",
+  "reference_honesty": "Geometry authority is the design's dimensioned board (one consistent general model). The 3 photos show 3 different physical tables of the same type and serve as wear/material evidence only; stretchers are drawn on the board but not photo-evidenced. Recorded in reference-manifest.md.",
+  "palette_source": "references/designs/table_wood_rect_worn/palette.json (centre-crop median-cut measured; all material colours from its binding)",
+  "dimensions": {
+    "target_m": {
+      "L": 1.2,
+      "W": 0.7,
+      "H": 0.75
+    },
+    "measured_glb_m": {
+      "L": 1.2,
+      "H": 0.7504,
+      "W": 0.7
+    },
+    "deviation_mm": {
+      "L": 0.0,
+      "W": 0.0,
+      "H": 0.4
+    },
+    "top_thickness_mm": 28,
+    "planks": 4,
+    "seam_gap_mm": 4,
+    "leg_section_mm": "60x60 tapering to 45x45",
+    "apron_depth_mm": 110,
+    "knee_clearance_mm": 612,
+    "cover_height_m": 0.75,
+    "loot_surface_m2": 0.84,
+    "total_mass_kg": 26.93
+  },
+  "usability": {
+    "standard": "specs/game-usability-dimensions.md",
+    "character_height_m": 1.75,
+    "checks": "Natural dining dimensions (1200x700x750); top at waist height for looting; 612 mm knee clearance; no opening parts to clip; crouch cover height 0.75 m. PASS"
+  },
+  "glb_verification": {
+    "parses": true,
+    "glb_version": 2,
+    "file_bytes": 23991012,
+    "nodes": 36,
+    "mesh_nodes": 35,
+    "materials": 10,
+    "images": 30,
+    "triangles": 299124,
+    "mesh_nodes_with_mass_extras": 35,
+    "preview_objects_in_glb": [],
+    "animations": [
+      {
+        "name": "drag",
+        "channels": [
+          {
+            "node": "table_root",
+            "path": "translation",
+            "keys": 48,
+            "x_travel_m": 0.55
+          },
+          {
+            "node": "table_root",
+            "path": "rotation",
+            "keys": 48,
+            "max_deg": 1.2,
+            "angle_at_10pct": 0.08
+          }
+        ]
+      },
+      {
+        "name": "topple",
+        "channels": [
+          {
+            "node": "table_root",
+            "path": "translation",
+            "keys": 36,
+            "x_travel_m": 0.0
+          },
+          {
+            "node": "table_root",
+            "path": "rotation",
+            "keys": 36,
+            "max_deg": 83.5,
+            "angle_at_10pct": 0.8
+          }
+        ]
+      }
+    ],
+    "flat_colour_materials": []
+  },
+  "control_files": {
+    "physics": "table_wood_rect_worn.physics.json",
+    "animation": "specs/animation/table_wood_rect_worn.animation.json",
+    "materials": "specs/materials/table_wood_rect_worn.materials.json",
+    "destruction": "specs/destruction/table_wood_rect_worn.destruction.json",
+    "sounds": "specs/sounds/table_wood_rect_worn.sounds.json"
+  },
+  "materials": {
+    "standard": "specs/materials-destruction-door-physics.md section 2",
+    "cc0_sets": "Poly Haven weathered_brown_planks (CC0 1.0, specs/pbr-cc0/weathered_brown_planks/LICENSE.json) + ambientCG Metal009 stainless_brushed (CC0 1.0) for screws",
+    "maps": "per-part albedo/normal/roughness/AO/displacement in textures_cc0/ (50 files, 10 sets); AO baked into albedo (0.25+0.75*AO) and saved separately; displacement applied as geometry (planks 4.2 mm)",
+    "albedo_means_rgb": {
+      "planks": [
+        131.5,
+        99.5,
+        72.5
+      ],
+      "leg": [
+        127.5,
+        96.5,
+        70.5
+      ],
+      "apron": [
+        125.5,
+        94.5,
+        68.5
+      ],
+      "underside": [
+        83.5,
+        63.5,
+        46.5
+      ]
+    },
+    "rendered_wood_means_rgb": {
+      "hero": [
+        157.6,
+        129.6,
+        108.2
+      ],
+      "front": [
+        140.7,
+        111.6,
+        88.9
+      ],
+      "top_overhead": [
+        177.7,
+        148.2,
+        125.8
+      ],
+      "reference_photo": [
+        162.9,
+        124.3,
+        92.1
+      ]
+    }
+  },
+  "destruction": {
+    "file": "specs/destruction/table_wood_rect_worn.destruction.json",
+    "summary": "Bullet craters dig into wood showing lighter interior (#D8AB83) with splinters; perforation by thickness/calibre (plank 28mm/700J, leg 52mm/1500J, apron 22mm/520J); explosion shatters wood into physical fragments by direction/distance/power (topple 8kPa, detach 25, split 45, shatter 80); per-part fragment counts/masses mirrored in GLB extras. In-engine test pending - UNVERIFIED."
+  },
+  "sounds": {
+    "status": "complete",
+    "file": "specs/sounds/table_wood_rect_worn.sounds.json",
+    "drag": "sounds/table_wood_scrape.ogg (CC0 1.0, sha256 004e2594...)",
+    "knock_impact": "sounds/table_wood_knock.ogg (CC0 1.0, sha256 5b1c6c0b...)",
+    "object_place": "sounds/table_object_place.ogg (CC0 1.0, sha256 faf44ec1...)",
+    "break": "sounds/table_wood_break.ogg (CC0 1.0, Ogrebane wood15.aif via OpenGameArt, sha256 d6ca424a...)",
+    "topple": "sounds/table_topple_thud.ogg (CC0 1.0, Ogrebane wood2+wood16.aif, sha256 b5338c10...)",
+    "licence": "CC0 1.0 (see sounds/LICENSES.md; all five SHA-256 recomputed and matched 2026-12-04)"
+  },
+  "previews": {
+    "front": "table_wood_rect_worn_preview_front.png",
+    "side": "table_wood_rect_worn_preview_side.png",
+    "top": "table_wood_rect_worn_preview_top.png",
+    "underside": "table_wood_rect_worn_preview_underside.png",
+    "seam_closeup": "table_wood_rect_worn_preview_seam_closeup.png",
+    "hero": "table_wood_rect_worn_preview_hero.png",
+    "comparison": "table_wood_rect_worn_comparison.png",
+    "render": "Blender 4.2.8 Cycles CPU 640x480 denoising=on; front/underside 16 samples, top/seam/hero/side 8 samples single-threaded with 1024 texture limit (shared-memory OOM avoidance)"
+  },
+  "iterations": [
+    "v1-v3 (previous agents): procedural grain rejected - regular fine stripes, pale wood, no wood-break sound (gates 2,3,6 FAIL)",
+    "CC0 repair: replaced procedural textures with real Poly Haven weathered_brown_planks CC0 PBR (single-plank band crops inside measured sheet seams, gen_textures_cc0_v3.py); displacement from real CC0 disp map at 4.2 mm on planks; normal strength 1.3",
+    "Regrade (regrade_colors.py): v3 AO/gamma drift rendered top pale-pink [192.7,152.1,122.1] vs reference [162.9,124.3,92.1]; albedo means mean-shifted onto palette binding ratio",
+    "Removed last flat-colour materials: pegs now CC0 dark end-grain wood, screws CC0 Metal009 darkened metal (GLB flat-colour materials: none)",
+    "Plank plan extents clamped to nominal after displacement (GLB deviation L/W 0.0 mm, H 0.4 mm); GLB extras enriched (material_class, thickness_mm, fragment_count/mass, sound_break)",
+    "Per-element control files written (physics/animation/materials/destruction/sounds); wood-break + topple CC0 sounds linked and hash-verified; GLB re-verified; all previews re-rendered"
+  ],
+  "quality_gates": {
+    "gate_1_silhouette_proportions": "PASS - 4-plank top, apron, tapered legs, H-stretchers match the reference board; GLB 1.200x0.700x0.7504 m (deviation <=0.4 mm)",
+    "gate_2_deep_realistic_sculpting": "PASS - irregular real CC0 grain/knots replace regular procedural stripes; 4.2 mm real displacement depth + exported normal maps; real 4mm seams, geometry chips, plank cupping, displaced legs/aprons, worn feet, chamfered pegs (residual close-range smoothness listed under defects)",
+    "gate_3_materials_match_condition": "PASS - real CC0 PBR sets (albedo/normal/roughness/AO/displacement, licences saved), palette-bound warm worn wood; hero rendered wood [157.6,129.6,108.2] vs reference photo [162.9,124.3,92.1] (overhead top view reads paler under direct key light); no flat-colour materials remain",
+    "gate_4_baked_animation_in_glb": "PASS - topple verified in GLB (36 keys, 83.5 deg) plus drag (48 keys, 0.55 m stick-slip travel)",
+    "gate_5_destruction_ready_physics_metadata": "PASS - 35 separate mesh parts, 35/35 carry mass + destruction extras; physics + destruction files list per-part mass/break impulse/thickness/fragments, total 26.93 kg, cover height 0.75 m",
+    "gate_6_real_licensed_sounds": "PASS - all events covered by real CC0 files in sounds/ incl. wood-break (table_wood_break.ogg) and topple thud; SHA-256 matched to sounds/LICENSES.md",
+    "gate_7_separate_element_only": "PASS - GLB contains only the table (preview_leak empty; no floor/camera/lights exported)",
+    "gate_8_cinematic_preview_side_by_side": "PASS - Cycles previews re-rendered and compared side by side with the reference board/photo (table_wood_rect_worn_comparison.png)"
+  },
+  "accepted": true,
+  "status": "ACCEPTED - CC0 repair complete; gates 2, 3, 6 now pass on measured/rendered evidence (destruction + in-engine behaviour remain UNVERIFIED until Godot test)",
+  "defects": [
+    "Seam close-up surface still smoother than the reference rough-sawn boards at very close range",
+    "Overhead top preview reads paler/less saturated than the reference photo under direct key light (angled hero/front views match closely)",
+    "Cup-ring/stain wear overlay subtle at preview resolution",
+    "Previews at 8-16 samples/640x480 (shared-memory limits); fine-detail judgment limited",
+    "GLB carries no occlusionTexture (AO baked into albedo + delivered as separate maps)"
+  ],
+  "remaining_work": [
+    "In-engine (Godot) import/playtest + bullet/explosion destruction test (destruction file marked UNVERIFIED until then)",
+    "Optional polish: rougher saw-mark breakup at close range if a future pass revisits this design"
+  ]
+}
