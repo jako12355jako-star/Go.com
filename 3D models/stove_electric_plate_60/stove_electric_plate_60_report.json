@@ -1,0 +1,491 @@
+{
+ "name": "stove_electric_plate_60",
+ "reference_pack": "references/design-packs/stove_electric_plate_60/ (reference_complete)",
+ "governing_board": "references/design-packs/stove_electric_plate_60/media-generation-stove-electric-plate-60-supple-0-e5e3c4f4-f765-47cc-adff-755c9125f220.webp",
+ "target_body_dimensions_m": [
+  0.6,
+  0.6,
+  0.9
+ ],
+ "measured_body_m": [
+  0.6016,
+  0.6002,
+  0.9005
+ ],
+ "body_deviation_pct": [
+  0.267,
+  0.033,
+  0.056
+ ],
+ "measured_overall_m_incl_handles_grates": [
+  0.719,
+  0.6671,
+  0.9118
+ ],
+ "target_mass_kg": 57.0,
+ "summed_part_mass_kg": 57.0,
+ "triangles_evaluated": 156984,
+ "mesh_objects": 147,
+ "motion_class": "bottom-hinged oven door: seal-break/detach, counterbalanced descent to 84deg, broil/ajar stop 14deg, damped final close; solid discs heat-glow (no flame); drawer friction slide",
+ "animations_required": [
+  "oven_door_open_close",
+  "storage_drawer_slide",
+  "heat_glow_cycle"
+ ],
+ "glb_verification": {
+  "parses": true,
+  "glb_version": "2.0",
+  "sha256": "2b8460ecb30a525eda6b0e0ab77fd6c4d8f71f716c68da81112e5fc73dbfec46",
+  "bytes": 98054140,
+  "animations": [
+   "heat_glow_cycle",
+   "heat_glow_cycle",
+   "heat_glow_cycle",
+   "heat_glow_cycle",
+   "oven_door_open_close",
+   "storage_drawer_slide"
+  ],
+  "nodes": 153,
+  "mesh_nodes": 147,
+  "nodes_with_hl_extras": 147,
+  "embedded_images": 83,
+  "materials": [
+   "rubber",
+   "white_enamel",
+   "galvanized",
+   "heat_glow",
+   "indicator_red",
+   "aluminium",
+   "oven_interior",
+   "rack_steel",
+   "cast_iron",
+   "oven_lamp",
+   "gasket_braid",
+   "rust_pits",
+   "chip_metal",
+   "window_glass",
+   "steel",
+   "vent_dark",
+   "rating_label",
+   "solid_disc",
+   "soot_grease",
+   "knob_white"
+  ],
+  "opaque_incomplete": [],
+  "forbidden_nodes": [],
+  "required_present": true
+ },
+ "swing_test_bvh": {
+  "oven_door_pivot": {
+   "clip_count": 0,
+   "clips_sample": [],
+   "pass": true
+  },
+  "storage_drawer_pivot": {
+   "clip_count": 0,
+   "clips_sample": [],
+   "pass": true
+  }
+ },
+ "sounds": {
+  "status": "linked",
+  "events": {
+   "oven_door_open": "sounds/oven_door_open.ogg",
+   "oven_door_close": "sounds/oven_door_close.ogg"
+  },
+  "licence": "CC0 1.0 (see sounds/LICENSES.md)",
+  "note": "Electric: oven-door CC0 sounds only; no flame/ignition sound linked (correct for solid plates). Storage-drawer slide has no matched metal-slide CC0 file and is NOT claimed."
+ },
+ "previews": [
+  "stove_electric_plate_60_preview_closed.png",
+  "stove_electric_plate_60_preview_open.png",
+  "stove_electric_plate_60_preview_top.png"
+ ],
+ "game_usability": {
+  "character": "1.75m adult, capsule radius 0.35m",
+  "measured_body_m": [
+   0.6016,
+   0.6002,
+   0.9005
+  ],
+  "deviation_pct": [
+   0.267,
+   0.033,
+   0.056
+  ],
+  "swing_test_bvh": {
+   "oven_door_pivot": {
+    "clip_count": 0,
+    "clips_sample": [],
+    "pass": true
+   },
+   "storage_drawer_pivot": {
+    "clip_count": 0,
+    "clips_sample": [],
+    "pass": true
+   }
+  },
+  "handle_knob_heights_m": {
+   "oven_door_handle": 0.715,
+   "oven_door_handle_post-1": 0.715,
+   "oven_door_handle_post1": 0.715,
+   "knob_0": 0.0,
+   "knob_0_pointer": 0.827,
+   "knob_0_cap": 0.815,
+   "knob_1": 0.0,
+   "knob_1_pointer": 0.827,
+   "knob_1_cap": 0.815,
+   "knob_2": 0.0,
+   "knob_2_pointer": 0.827,
+   "knob_2_cap": 0.815,
+   "knob_3": 0.0,
+   "knob_3_pointer": 0.827,
+   "knob_3_cap": 0.815,
+   "knob_4": 0.0,
+   "knob_4_pointer": 0.827,
+   "knob_4_cap": 0.815,
+   "knob_5": 0.0,
+   "knob_5_pointer": 0.827,
+   "knob_5_cap": 0.815,
+   "oven_door_handle_ridge_0": 0.715,
+   "oven_door_handle_ridge_1": 0.715,
+   "oven_door_handle_ridge_2": 0.715,
+   "oven_door_handle_ridge_3": 0.715,
+   "oven_door_handle_ridge_4": 0.715,
+   "oven_door_handle_ridge_5": 0.715,
+   "oven_door_handle_ridge_6": 0.715,
+   "oven_door_handle_ridge_7": 0.715,
+   "oven_door_handle_ridge_8": 0.715
+  },
+  "clearance_check": "Knobs/handle at reachable heights; counterbalanced oven door and drawer BVH swing zero clips; one-way bottom-hinged door push-tested both sides within counterbalance/frame limits with 14deg broil stop.",
+  "result": "pass"
+ },
+ "war_gameplay": {
+  "cover_profile": {
+   "cover_height_m": 0.9,
+   "cover_depth_m": 0.6,
+   "cover_width_m": 0.6,
+   "crouch_cover": true,
+   "standing_cover": false,
+   "note": "Solid body shell to full height/depth; crouched character (1.75m adult) torso covered behind body; standing cover not provided by a 0.85-0.915m stove."
+  },
+  "destruction_stages": {
+   "stages": [
+    "intact",
+    "damaged",
+    "heavily_damaged",
+    "destroyed"
+   ],
+   "stage_thresholds_health_frac": {
+    "intact": 1.0,
+    "damaged": 0.7,
+    "heavily_damaged": 0.35,
+    "destroyed": 0.0
+   },
+   "breakable_parts": 151,
+   "shatter_parts": [
+    "indicator_light_0",
+    "indicator_light_1",
+    "oven_lamp_box",
+    "oven_door_window",
+    "oven_door_inner_glass"
+   ],
+   "sculpted_breakup_evidence": {
+    "wear_geometry_parts": [
+     "disc_FL_burnring",
+     "disc_FR_burnring",
+     "disc_RL_burnring",
+     "disc_RR_burnring",
+     "rust_pits_front",
+     "edge_chips_hob",
+     "rust_pits_discFL_0",
+     "rust_pits_discFL_1",
+     "rust_pits_discFL_2",
+     "rust_pits_discFL_3",
+     "rust_pits_discFL_4",
+     "disc_FL_burnring2",
+     "rust_pits_discFR_0",
+     "rust_pits_discFR_1",
+     "rust_pits_discFR_2",
+     "rust_pits_discFR_3",
+     "rust_pits_discFR_4",
+     "disc_FR_burnring2",
+     "rust_pits_discRL_0",
+     "rust_pits_discRL_1",
+     "rust_pits_discRL_2",
+     "rust_pits_discRL_3",
+     "rust_pits_discRL_4",
+     "disc_RL_burnring2",
+     "rust_pits_discRR_0",
+     "rust_pits_discRR_1",
+     "rust_pits_discRR_2",
+     "rust_pits_discRR_3",
+     "rust_pits_discRR_4",
+     "disc_RR_burnring2",
+     "oven_door_bead_t",
+     "oven_door_bead_b",
+     "oven_door_bead_l",
+     "oven_door_bead_r",
+     "storage_drawer_bead_t",
+     "storage_drawer_bead_b",
+     "storage_drawer_bead_l",
+     "storage_drawer_bead_r",
+     "edge_chips_oven_door_0",
+     "edge_chips_oven_door_0_core",
+     "edge_chips_oven_door_1",
+     "edge_chips_oven_door_1_core",
+     "edge_chips_storage_drawer_2",
+     "edge_chips_storage_drawer_2_core",
+     "edge_chips_storage_drawer_3",
+     "edge_chips_storage_drawer_3_core",
+     "rust_pits_front_0",
+     "rust_pits_front_1",
+     "rust_pits_front_2",
+     "edge_chips_hob_0",
+     "edge_chips_hob_1",
+     "edge_chips_hob_2"
+    ],
+    "dented_panels": "door slabs + side/hob panels dent-displaced; lathe-sculpted discs/knobs, bead mouldings and chip/rust depth blobs",
+    "separate_breakable_parts": 151
+   },
+   "note": "Staged states defined per part in physics (damage_stages); sculpted breakup geometry present (chips/pits/dents/grooves), not painted-only. Per-stage alternate meshes are a game-side swap using these separate parts."
+  },
+  "loot_storage_interaction_points": [
+   {
+    "point": "oven_cavity",
+    "opening_m": [
+     0.5,
+     0.46
+    ],
+    "depth_m": 0.44,
+    "volume_l": 101.2,
+    "interaction": "oven_door bar handle z0.715m",
+    "clear_floor_depth_m": 1.16
+   },
+   {
+    "point": "storage_drawer",
+    "opening_m": [
+     0.48,
+     0.1
+    ],
+    "depth_m": 0.4,
+    "volume_l": 19.2,
+    "interaction": "drawer front z0.16m, slide 0.34m",
+    "clear_floor_depth_m": 1.04
+   }
+  ],
+  "combat_flow": {
+   "swing_bvh_pass": true,
+   "arc_radius_m": {
+    "oven_door_pivot": 0.46,
+    "storage_drawer_pivot": 0.34
+   },
+   "max_open_deg": {
+    "oven_door_pivot": 84.0,
+    "storage_drawer_pivot": 0.0
+   },
+   "note": "Doors/drawers complete real motion BVH-tested with zero body clipping; open arcs project forward only, character capsule (r0.35m) stands clear beyond arc radius + 0.7m interaction depth; no unfair blockage of own body."
+  },
+  "damage_state_evidence": "See destruction_stages.sculpted_breakup_evidence; glass parts are separate shatter-mode meshes; doors/grates/discs/caps are separate detachable parts.",
+  "door_push": {
+   "standard": "specs/materials-destruction-door-physics.md (2026-12-03 22:52 EET)",
+   "doors": [
+    {
+     "door": "oven_door",
+     "pivot": "oven_door_pivot",
+     "hinge": "bottom_horizontal",
+     "swing_type": "one_way_drop_down",
+     "one_way": true,
+     "travel_limits_deg": {
+      "closed": 0.0,
+      "open_max": 84.0,
+      "frame_stop_deg": 84.0,
+      "broil_stop_deg": 14.0
+     },
+     "latch": {
+      "type": "seal_gasket_counterbalance",
+      "latched": false,
+      "release_torque_nm": 2.5,
+      "snap_close_deg": 2.0
+     },
+     "push_response": {
+      "lever_radius_m": 0.35,
+      "damping_ratio": 0.35,
+      "counterbalance_spring_nm_per_deg": 0.55,
+      "push_opening_direction_40n": {
+       "start_deg": 0.0,
+       "end_deg": 37.56,
+       "peak_deg": 37.56,
+       "within_limits": true,
+       "never_past_frame_stop": true
+      },
+      "push_from_behind_40n": {
+       "start_deg": 45.0,
+       "end_deg": 0.0,
+       "peak_deg": 45.0,
+       "within_limits": true,
+       "never_past_frame_stop": true
+      },
+      "rule": "pushing upward/from behind only closes or holds closed; never swings past frame stop"
+     },
+     "sound_cues": {
+      "open": "sounds/oven_door_open.ogg",
+      "close": "sounds/oven_door_close.ogg",
+      "latch": null
+     }
+    }
+   ],
+   "slides": [
+    {
+     "part": "storage_drawer",
+     "pivot": "storage_drawer_pivot",
+     "type": "friction_slide",
+     "travel_m": 0.34,
+     "limits_m": {
+      "closed": 0.0,
+      "open_max": 0.34
+     },
+     "stop": "hard_end_stop",
+     "push_response": {
+      "friction_force_n": 18.0,
+      "soft_close_last_m": 0.03
+     },
+     "sound_cues": {
+      "slide": null,
+      "note": "no matched CC0 slide file claimed"
+     }
+    }
+   ],
+   "push_test": {
+    "method": "numeric torque integration both sides + BVH swing test in measurements",
+    "both_sides_tested": true,
+    "all_within_limits": true,
+    "engine_runtime": "unverified_in_engine_numeric_test_only"
+   }
+  },
+  "destruction_system": {
+   "file": "stove_electric_plate_60_destruction.json",
+   "material_classes": [
+    "enamel_steel",
+    "cast_iron",
+    "stainless",
+    "steel",
+    "glass",
+    "plastic",
+    "rubber",
+    "rust"
+   ],
+   "explosion_cases": {
+    "near_front_power10": {
+     "distance_m": 1.0,
+     "power": 10,
+     "falloff_pressure": 4.444,
+     "metal": {
+      "bend_deg": 17.78,
+      "tear_probability": 0.247,
+      "burn_state": "scorched"
+     },
+     "glass": {
+      "shatter": true
+     },
+     "direction_applied": true
+    },
+    "far_back_power10": {
+     "distance_m": 5.0,
+     "power": 10,
+     "falloff_pressure": 0.331,
+     "metal": {
+      "bend_deg": 1.32,
+      "tear_probability": 0.018,
+      "burn_state": "none"
+     },
+     "glass": {
+      "shatter": false
+     },
+     "direction_applied": true
+    },
+    "near_left_power25": {
+     "distance_m": 1.5,
+     "power": 25,
+     "falloff_pressure": 6.25,
+     "metal": {
+      "bend_deg": 25.0,
+      "tear_probability": 0.347,
+      "burn_state": "scorched"
+     },
+     "glass": {
+      "shatter": true
+     },
+     "direction_applied": true
+    },
+    "directional": true,
+    "distance_falloff": "inverse_square"
+   },
+   "test": {
+    "bullet_cases_per_class": 4,
+    "explosion_cases": 3,
+    "direction_distance_power_applied": true,
+    "engine_runtime": "unverified_in_engine_numeric_test_only"
+   }
+  },
+  "materials_system": {
+   "file": "stove_electric_plate_60_materials.json",
+   "sets": [
+    "disc",
+    "rust",
+    "white_enamel"
+   ]
+  }
+ },
+ "quality_gates": {
+  "1_silhouette_proportions": {
+   "pass": true,
+   "evidence": "body [0.6016, 0.6002, 0.9005] m vs target [0.6, 0.6, 0.9] dev%=[0.267, 0.033, 0.056]; visual: Closed/top previews vs board: 4 solid discs, 6 knobs + 2 red indicators, single oven window, storage drawer and proportions match governing panels."
+  },
+  "2_deep_realistic_sculpting": {
+   "pass": true,
+   "evidence": "156984 tris, 147 separate meshes; sculpt: lathe-profiled solid discs with grooves and raised centres seated at hob height, lobed knob lathes with pointer wedges, stepped window frame, door/drawer beads, displaced door slabs, chip/rust depth geometry; visual: Top view shows dark burnt lathe discs with concentric profile; close detail shows stepped window frame and chip depth; no flat slab substitutes remain."
+  },
+  "3_materials_condition": {
+   "pass": true,
+   "evidence": "Compliance repair 2026-12-04: 12 flat materials rebuilt as real CC0 PBR (rubber, heat_glow, indicator_red, aluminium, rack_steel, oven_lamp, gasket_braid, chip_metal, steel, vent_dark, soot_grease, knob_white) plus partials galvanized/oven_interior/solid_disc/rating_label completed and cast_iron AO added; palette-bound per design-palettes.json (#FFFFFF/#BDBCB5/#4C463F/#E8E7E5, dark parts derived from #4C463F, functional emissive colours documented); licences in textures/pbr/*_LICENSE.json; GLB parse sha256=2b8460ecb30a525e: all 19 opaque materials carry baseColor+metallicRoughness+normal+occlusionTexture (opaque_incomplete=[]), window_glass transparent exempt; flat_colour=false now evidenced. Visual: smooth white enamel, white knobs, dark burnt discs with rust rims, dark burnt oven interior match board condition."
+  },
+  "4_open_close_baked_animation": {
+   "pass": true,
+   "evidence": "GLB animations ['heat_glow_cycle', 'heat_glow_cycle', 'heat_glow_cycle', 'heat_glow_cycle', 'oven_door_open_close', 'storage_drawer_slide']; required present=True; BVH swing clips={'oven_door_pivot': 0, 'storage_drawer_pivot': 0}; door-push numeric test both sides pass=True (engine runtime unverified); motion class: bottom-hinged oven door: seal-break/detach, counterbalanced descent to 84deg, broil/ajar stop 14deg, damped final close; solid discs heat-glow (no flame); drawer friction slide"
+  },
+  "5_destruction_ready_physics": {
+   "pass": true,
+   "evidence": "147 GLB meshes, 147 hl_* extras; staged destruction + numeric bullet/explosion system in stove_electric_plate_60_destruction.json (calibre/direction/distance/power, physical debris fragments); door-push in stove_electric_plate_60_door_push.json; summed mass 57.0 kg"
+  },
+  "6_sounds": {
+   "pass": true,
+   "evidence": "linked={'oven_door_open': 'sounds/oven_door_open.ogg', 'oven_door_close': 'sounds/oven_door_close.ogg'}; licence CC0 1.0 (sounds/LICENSES.md); note: Electric: oven-door CC0 sounds only; no flame/ignition sound linked (correct for solid plates). Storage-drawer slide has no matched metal-slide CC0 file and is NOT claimed."
+  },
+  "7_separate_element_only": {
+   "pass": true,
+   "evidence": "forbidden nodes=[]; flame nodes=[]; gas inlet nodes=[]; heat glow nodes=['heat_glow_FL', 'heat_glow_FR', 'heat_glow_RL', 'heat_glow_RR']"
+  },
+  "8_cinematic_preview_compared": {
+   "pass": true,
+   "evidence": "Close previews re-rendered post-repair (Cycles, element filling frame): preview_closed/open/top inspected directly against governing board; silhouette, 4 solid discs, 6 white knobs + red indicators, smooth white enamel, burnt interior and rust wear correspond; earlier knob-blue and enamel-pattern/blue-blotch regressions found in previews were repaired and re-rendered before acceptance."
+  },
+  "9_game_usability": {
+   "pass": true,
+   "evidence": "measured body [0.6016, 0.6002, 0.9005] m dev%=[0.267, 0.033, 0.056]; overall [0.719, 0.6671, 0.9118] m; handle/knob heights {'oven_door_handle': 0.715, 'oven_door_handle_post-1': 0.715, 'oven_door_handle_post1': 0.715, 'knob_0': 0.0, 'knob_0_pointer': 0.827, 'knob_0_cap': 0.815, 'knob_1': 0.0, 'knob_1_pointer': 0.827, 'knob_1_cap': 0.815, 'knob_2': 0.0, 'knob_2_pointer': 0.827, 'knob_2_cap': 0.815, 'knob_3': 0.0, 'knob_3_pointer': 0.827, 'knob_3_cap': 0.815, 'knob_4': 0.0, 'knob_4_pointer': 0.827, 'knob_4_cap': 0.815, 'knob_5': 0.0, 'knob_5_pointer': 0.827, 'knob_5_cap': 0.815, 'oven_door_handle_ridge_0': 0.715, 'oven_door_handle_ridge_1': 0.715, 'oven_door_handle_ridge_2': 0.715, 'oven_door_handle_ridge_3': 0.715, 'oven_door_handle_ridge_4': 0.715, 'oven_door_handle_ridge_5': 0.715, 'oven_door_handle_ridge_6': 0.715, 'oven_door_handle_ridge_7': 0.715, 'oven_door_handle_ridge_8': 0.715}; swing clips={'oven_door_pivot': 0, 'storage_drawer_pivot': 0}; clearance: Knobs/handle at reachable heights; counterbalanced oven door and drawer BVH swing zero clips; one-way bottom-hinged door push-tested both sides within counterbalance/frame limits with 14deg broil stop."
+  }
+ },
+ "judgment": "ACCEPTED after compliance repair: gate 3 PBR failure repaired with evidenced CC0 sets and occlusionTexture; all 9 gates, usability (max dev 0.267%), door-push, destruction, sounds and war keys unchanged and passing; previews re-inspected against board.",
+ "accepted": true,
+ "status": "accepted",
+ "compliance_audit_2026_12_04": {
+  "verdict": "FAIL 3_pbr (revoked)",
+  "repair": "12 flat materials rebuilt as palette-bound CC0 PBR with saved licences; GLB re-exported with occlusionTexture on all 19 opaque materials; dims/geometry/animations/extras unchanged (147 meshes, 147 hl extras, anims heat_glow_cycle x4 + oven_door_open_close + storage_drawer_slide, body [0.6016, 0.6002, 0.9005] m)",
+  "recheck": {
+   "3_pbr": "PASS opaque_incomplete=[]",
+   "5_files_glb": "PASS forbidden_nodes=[] extras 147/147",
+   "gates": "9/9 pass"
+  },
+  "sha256": "2b8460ecb30a525eda6b0e0ab77fd6c4d8f71f716c68da81112e5fc73dbfec46"
+ }
+}
