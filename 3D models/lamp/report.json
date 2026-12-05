@@ -1,0 +1,838 @@
+{
+ "element": "lamp",
+ "model": "Generic brushed-nickel stick table lamp, straight white fabric drum shade, E26 brass socket, black rotary switch knob, frosted globe bulb, disc base with felt pad, black cord + plug (references/elements/lamp/pack-manifest.json)",
+ "files": {
+  "blend": "lamp.blend",
+  "glb": "lamp.glb",
+  "glb_sha256": "6345964b33a946f6a334533df11fbe1d392a16fba9f79a38413dd23e9dfcca06",
+  "glb_bytes": 5004304,
+  "triangles": 19682,
+  "nodes": 27,
+  "meshes": 26
+ },
+ "reference_gate": {
+  "verdict": "PASS",
+  "evidence": "pack-manifest.json status complete_with_board_checked; front_alt anchor, interior_bulb_socket, top_spider, underside_base, seam_closeup, lit_seam; side/back by rotational symmetry + seam/cord/knob documented; reference_board.webp checked, warped top/socket panels rejected and not used for geometry; dimensions + measured palette + motion evidence in manifest"
+ },
+ "dimensions_mm_measured_in_glb": {
+  "base_disc": {
+   "size_mm": [
+    136.0,
+    26.0,
+    136.0
+   ],
+   "y_mm": [
+    1.6,
+    27.6
+   ]
+  },
+  "stem": {
+   "size_mm": [
+    13.0,
+    242.0,
+    13.0
+   ],
+   "y_mm": [
+    20.0,
+    262.0
+   ]
+  },
+  "socket_body": {
+   "size_mm": [
+    37.5,
+    55.5,
+    37.5
+   ],
+   "y_mm": [
+    259.0,
+    314.5
+   ]
+  },
+  "bulb_glass": {
+   "size_mm": [
+    78.0,
+    65.0,
+    78.0
+   ],
+   "y_mm": [
+    330.0,
+    395.0
+   ]
+  },
+  "shade_fabric": {
+   "size_mm": [
+    218.4,
+    166.4,
+    218.4
+   ],
+   "y_mm": [
+    233.0,
+    399.4
+   ]
+  },
+  "binding_top": {
+   "size_mm": [
+    211.5,
+    10.0,
+    211.5
+   ],
+   "y_mm": [
+    387.5,
+    397.5
+   ]
+  },
+  "binding_bottom": {
+   "size_mm": [
+    218.8,
+    10.0,
+    218.8
+   ],
+   "y_mm": [
+    234.0,
+    244.0
+   ]
+  },
+  "rim_ring_top": {
+   "size_mm": [
+    210.4,
+    1.5,
+    210.4
+   ],
+   "y_mm": [
+    397.8,
+    399.4
+   ]
+  },
+  "felt_pad": {
+   "size_mm": [
+    129.3,
+    1.8,
+    129.3
+   ],
+   "y_mm": [
+    0.2,
+    2.0
+   ]
+  }
+ },
+ "total_height_mm": 399.4,
+ "dimensions_spec_mm": {
+  "total_height": 400,
+  "base_diameter": 136,
+  "shade_diameter_bottom": 218,
+  "shade_diameter_top": 210,
+  "shade_height": 168,
+  "bulb_diameter": 78,
+  "socket_diameter": 38,
+  "stem_diameter": 13
+ },
+ "animations": {
+  "switch_on": {
+   "channels": 5,
+   "knob_node": "switch_knob",
+   "knob_angles_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.76,
+    2.51,
+    4.43,
+    5.73,
+    6.34,
+    9.17,
+    40.82,
+    69.9,
+    65.89,
+    61.88,
+    63.13,
+    65.89,
+    68.65,
+    69.9
+   ],
+   "knob_angvel_deg_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    18.2,
+    42.1,
+    46.0,
+    31.2,
+    14.7,
+    67.9,
+    759.0,
+    699.0,
+    -96.2,
+    -96.2,
+    30.0,
+    66.2,
+    66.2,
+    30.0
+   ],
+   "duration_s": 0.958,
+   "pointers": {
+    "/materials/7/emissiveFactor": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.7599999904632568,
+      0.47999998927116394
+     ],
+     [
+      0.699999988079071,
+      0.5299999713897705,
+      0.3400000035762787
+     ],
+     [
+      1.0,
+      0.7599999904632568,
+      0.47999998927116394
+     ],
+     [
+      1.0,
+      0.7599999904632568,
+      0.47999998927116394
+     ]
+    ],
+    "/materials/8/emissiveFactor": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.699999988079071,
+      0.36000001430511475
+     ],
+     [
+      1.0,
+      0.699999988079071,
+      0.36000001430511475
+     ],
+     [
+      0.9200000166893005,
+      0.6499999761581421,
+      0.33000001311302185
+     ],
+     [
+      0.9200000166893005,
+      0.6499999761581421,
+      0.33000001311302185
+     ]
+    ],
+    "/materials/9/emissiveFactor": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.699999988079071,
+      0.36000001430511475
+     ],
+     [
+      1.0,
+      0.699999988079071,
+      0.36000001430511475
+     ],
+     [
+      0.9200000166893005,
+      0.6499999761581421,
+      0.33000001311302185
+     ],
+     [
+      0.9200000166893005,
+      0.6499999761581421,
+      0.33000001311302185
+     ]
+    ],
+    "/extensions/KHR_lights_punctual/lights/0/intensity": [
+     [
+      0.0
+     ],
+     [
+      0.0
+     ],
+     [
+      8.0
+     ],
+     [
+      8.0
+     ],
+     [
+      8.0
+     ],
+     [
+      8.0
+     ]
+    ]
+   }
+  },
+  "switch_off": {
+   "channels": 5,
+   "knob_node": "switch_knob",
+   "knob_angles_deg": [
+    69.9,
+    69.9,
+    69.9,
+    69.9,
+    69.9,
+    69.9,
+    69.9,
+    69.9,
+    69.9,
+    68.99,
+    66.89,
+    64.58,
+    63.03,
+    62.38,
+    59.59,
+    28.5,
+    0.0,
+    2.58,
+    5.16,
+    4.35,
+    2.58,
+    0.81,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "knob_angvel_deg_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -21.8,
+    -50.4,
+    -55.5,
+    -37.2,
+    -15.6,
+    -67.1,
+    -745.6,
+    -683.5,
+    62.0,
+    61.9,
+    -19.4,
+    -42.5,
+    -42.4,
+    -19.4,
+    0.0,
+    0.0
+   ],
+   "duration_s": 1.0,
+   "pointers": {
+    "/materials/7/emissiveFactor": [
+     [
+      1.0,
+      0.7599999904632568,
+      0.47999998927116394
+     ],
+     [
+      1.0,
+      0.7599999904632568,
+      0.47999998927116394
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "/materials/8/emissiveFactor": [
+     [
+      0.9200000166893005,
+      0.6499999761581421,
+      0.33000001311302185
+     ],
+     [
+      0.9200000166893005,
+      0.6499999761581421,
+      0.33000001311302185
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "/materials/9/emissiveFactor": [
+     [
+      0.9200000166893005,
+      0.6499999761581421,
+      0.33000001311302185
+     ],
+     [
+      0.9200000166893005,
+      0.6499999761581421,
+      0.33000001311302185
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "/extensions/KHR_lights_punctual/lights/0/intensity": [
+     [
+      8.0
+     ],
+     [
+      8.0
+     ],
+     [
+      0.0
+     ],
+     [
+      0.0
+     ]
+    ]
+   }
+  }
+ },
+ "motion_verdict": "PASS: switch_on knob creeps under resistance (15-68 deg/s) then snaps at detent (699-759 deg/s) with overshoot settle; switch_off mirrors; bulb/shade emissive and KHR_lights_punctual intensity pointers switch at detent. Parsed from lamp.glb, not assumed.",
+ "light": {
+  "node": "bulb_light",
+  "type": "point",
+  "color": [
+   1,
+   0.72,
+   0.42
+  ],
+  "intensity_off": 0,
+  "intensity_on": 8,
+  "bulb_emissive_strength": 6.0,
+  "shade_emissive_strength": 1.6,
+  "shade_inner_emissive_strength": 2.2
+ },
+ "materials": {
+  "brushed_nickel": {
+   "baseColorTexture": true,
+   "metallicRoughnessTexture": true,
+   "normalTexture": true,
+   "emissiveTexture": false,
+   "emissiveStrength": null
+  },
+  "nickel_dark": {
+   "baseColorTexture": true,
+   "metallicRoughnessTexture": true,
+   "normalTexture": true,
+   "emissiveTexture": false,
+   "emissiveStrength": null
+  },
+  "felt_pad": {
+   "baseColorTexture": true,
+   "metallicRoughnessTexture": true,
+   "normalTexture": true,
+   "emissiveTexture": false,
+   "emissiveStrength": null
+  },
+  "nickel_stem": {
+   "baseColorTexture": true,
+   "metallicRoughnessTexture": true,
+   "normalTexture": true,
+   "emissiveTexture": false,
+   "emissiveStrength": null
+  },
+  "socket_brass": {
+   "baseColorTexture": true,
+   "metallicRoughnessTexture": true,
+   "normalTexture": true,
+   "emissiveTexture": false,
+   "emissiveStrength": null
+  },
+  "black_plastic": {
+   "baseColorTexture": false,
+   "metallicRoughnessTexture": false,
+   "normalTexture": false,
+   "emissiveTexture": false,
+   "emissiveStrength": null
+  },
+  "bulb_screw_metal": {
+   "baseColorTexture": false,
+   "metallicRoughnessTexture": false,
+   "normalTexture": false,
+   "emissiveTexture": false,
+   "emissiveStrength": null
+  },
+  "bulb_frosted": {
+   "baseColorTexture": false,
+   "metallicRoughnessTexture": false,
+   "normalTexture": false,
+   "emissiveTexture": false,
+   "emissiveStrength": 6.0
+  },
+  "shade_fabric": {
+   "baseColorTexture": true,
+   "metallicRoughnessTexture": true,
+   "normalTexture": true,
+   "emissiveTexture": true,
+   "emissiveStrength": 1.6
+  },
+  "shade_inner": {
+   "baseColorTexture": false,
+   "metallicRoughnessTexture": false,
+   "normalTexture": false,
+   "emissiveTexture": false,
+   "emissiveStrength": 2.2
+  },
+  "spider_white": {
+   "baseColorTexture": false,
+   "metallicRoughnessTexture": false,
+   "normalTexture": false,
+   "emissiveTexture": false,
+   "emissiveStrength": null
+  },
+  "cord_black": {
+   "baseColorTexture": false,
+   "metallicRoughnessTexture": false,
+   "normalTexture": false,
+   "emissiveTexture": false,
+   "emissiveStrength": null
+  }
+ },
+ "physics_parts": [
+  {
+   "node": "base_disc",
+   "physics_mass_kg": 0.9,
+   "physics_material": "nickel_plated_steel_weighted",
+   "breakable": true,
+   "fracture_threshold_j": 60,
+   "destruction_note": "dents, rim bends; heavy base resists tipping",
+   "element": "lamp"
+  },
+  {
+   "node": "felt_pad",
+   "physics_mass_kg": 0.01,
+   "physics_material": "felt",
+   "breakable": true,
+   "fracture_threshold_j": 2,
+   "destruction_note": "soiled felt tears/peels, frayed rim",
+   "element": "lamp"
+  },
+  {
+   "node": "base_nut",
+   "physics_mass_kg": 0.01,
+   "physics_material": "steel",
+   "breakable": false,
+   "fracture_threshold_j": 200,
+   "destruction_note": "stem fixing nut under base",
+   "element": "lamp"
+  },
+  {
+   "node": "stem",
+   "physics_mass_kg": 0.15,
+   "physics_material": "nickel_plated_steel_tube",
+   "breakable": true,
+   "fracture_threshold_j": 40,
+   "destruction_note": "bends/kinks under lateral force",
+   "element": "lamp"
+  },
+  {
+   "node": "socket_body",
+   "physics_mass_kg": 0.06,
+   "physics_material": "brass_socket_shell",
+   "breakable": true,
+   "fracture_threshold_j": 25,
+   "destruction_note": "cracks; electrical hazard when broken",
+   "element": "lamp"
+  },
+  {
+   "node": "socket_top_ring",
+   "physics_mass_kg": 0.005,
+   "physics_material": "bakelite_insulator",
+   "breakable": true,
+   "fracture_threshold_j": 12,
+   "destruction_note": "insulating ring at socket mouth",
+   "element": "lamp"
+  },
+  {
+   "node": "switch_knob",
+   "physics_mass_kg": 0.005,
+   "physics_material": "bakelite",
+   "breakable": true,
+   "fracture_threshold_j": 8,
+   "destruction_note": "rotary switch knob; snaps off at shaft",
+   "element": "lamp"
+  },
+  {
+   "node": "switch_shaft",
+   "physics_mass_kg": 0.002,
+   "physics_material": "brass",
+   "breakable": true,
+   "fracture_threshold_j": 15,
+   "destruction_note": "switch shaft",
+   "element": "lamp"
+  },
+  {
+   "node": "bulb_screw",
+   "physics_mass_kg": 0.01,
+   "physics_material": "aluminium_edison_screw",
+   "breakable": true,
+   "fracture_threshold_j": 15,
+   "destruction_note": "E26 screw shell, thread ridges",
+   "element": "lamp"
+  },
+  {
+   "node": "bulb_glass",
+   "physics_mass_kg": 0.02,
+   "physics_material": "frosted_glass",
+   "breakable": true,
+   "fracture_threshold_j": 3,
+   "destruction_note": "shatters into shards; light source inside shade",
+   "element": "lamp"
+  },
+  {
+   "node": "shade_fabric",
+   "physics_mass_kg": 0.12,
+   "physics_material": "fabric_over_card_lining",
+   "breakable": true,
+   "fracture_threshold_j": 6,
+   "destruction_note": "tears, dents, scorches near bulb; translucent glow when lit",
+   "element": "lamp"
+  },
+  {
+   "node": "binding_top",
+   "physics_mass_kg": 0.004,
+   "physics_material": "fabric_binding",
+   "breakable": true,
+   "fracture_threshold_j": 5,
+   "destruction_note": "wrapped edge binding over shade wire ring",
+   "element": "lamp"
+  },
+  {
+   "node": "binding_bottom",
+   "physics_mass_kg": 0.004,
+   "physics_material": "fabric_binding",
+   "breakable": true,
+   "fracture_threshold_j": 5,
+   "destruction_note": "wrapped edge binding over shade wire ring",
+   "element": "lamp"
+  },
+  {
+   "node": "rim_ring_top",
+   "physics_mass_kg": 0.01,
+   "physics_material": "steel_wire",
+   "breakable": true,
+   "fracture_threshold_j": 20,
+   "destruction_note": "top shade ring bends",
+   "element": "lamp"
+  },
+  {
+   "node": "rim_ring_bottom",
+   "physics_mass_kg": 0.01,
+   "physics_material": "steel_wire",
+   "breakable": true,
+   "fracture_threshold_j": 20,
+   "destruction_note": "bottom shade ring bends",
+   "element": "lamp"
+  },
+  {
+   "node": "shade_seam",
+   "physics_mass_kg": 0.003,
+   "physics_material": "fabric_seam_thread",
+   "breakable": true,
+   "fracture_threshold_j": 4,
+   "destruction_note": "stitched vertical seam at back; stitches tear out",
+   "element": "lamp"
+  },
+  {
+   "node": "spider_washer",
+   "physics_mass_kg": 0.005,
+   "physics_material": "painted_steel",
+   "breakable": true,
+   "fracture_threshold_j": 30,
+   "destruction_note": "spider centre washer clamped on socket",
+   "element": "lamp"
+  },
+  {
+   "node": "spider_arm_0",
+   "physics_mass_kg": 0.003,
+   "physics_material": "painted_steel_wire",
+   "breakable": true,
+   "fracture_threshold_j": 15,
+   "destruction_note": "spider arm bends; shade lifts off washer",
+   "element": "lamp"
+  },
+  {
+   "node": "spider_arm_1",
+   "physics_mass_kg": 0.003,
+   "physics_material": "painted_steel_wire",
+   "breakable": true,
+   "fracture_threshold_j": 15,
+   "destruction_note": "spider arm bends; shade lifts off washer",
+   "element": "lamp"
+  },
+  {
+   "node": "spider_arm_2",
+   "physics_mass_kg": 0.003,
+   "physics_material": "painted_steel_wire",
+   "breakable": true,
+   "fracture_threshold_j": 15,
+   "destruction_note": "spider arm bends; shade lifts off washer",
+   "element": "lamp"
+  },
+  {
+   "node": "spider_arm_3",
+   "physics_mass_kg": 0.003,
+   "physics_material": "painted_steel_wire",
+   "breakable": true,
+   "fracture_threshold_j": 15,
+   "destruction_note": "spider arm bends; shade lifts off washer",
+   "element": "lamp"
+  },
+  {
+   "node": "cord_grommet",
+   "physics_mass_kg": 0.002,
+   "physics_material": "rubber",
+   "breakable": true,
+   "fracture_threshold_j": 10,
+   "destruction_note": "cord exit grommet at rear of base",
+   "element": "lamp"
+  },
+  {
+   "node": "cord",
+   "physics_mass_kg": 0.03,
+   "physics_material": "pvc_copper_cord",
+   "breakable": true,
+   "fracture_threshold_j": 30,
+   "destruction_note": "cuts; electrical hazard",
+   "element": "lamp"
+  },
+  {
+   "node": "plug",
+   "physics_mass_kg": 0.01,
+   "physics_material": "bakelite_plug",
+   "breakable": true,
+   "fracture_threshold_j": 20,
+   "destruction_note": "plug body cracks",
+   "element": "lamp"
+  },
+  {
+   "node": "plug_prong_0",
+   "physics_mass_kg": 0.001,
+   "physics_material": "brass_prong",
+   "breakable": true,
+   "fracture_threshold_j": 10,
+   "destruction_note": "prong bends",
+   "element": "lamp"
+  },
+  {
+   "node": "plug_prong_1",
+   "physics_mass_kg": 0.001,
+   "physics_material": "brass_prong",
+   "breakable": true,
+   "fracture_threshold_j": 10,
+   "destruction_note": "prong bends",
+   "element": "lamp"
+  }
+ ],
+ "preview_objects_in_glb": [],
+ "sounds": {
+  "switch_on": "sounds/switch_on.ogg",
+  "switch_off": "sounds/switch_off.ogg",
+  "licence": "CC-BY 4.0 (Wikimedia Commons 'Old Light Switch', Antti Makkonen / Sounds of Changes)",
+  "evidence": "sounds/LICENSE-evidence.txt",
+  "waveform": "single detent click transients, peaks 0.571@70ms and 0.664@80ms, 0.35s 48kHz"
+ },
+ "previews": [
+  "preview_front_unlit.png",
+  "preview_front_lit.png",
+  "preview_side_unlit.png",
+  "preview_back_unlit.png",
+  "preview_top_spider.png",
+  "preview_underside_base.png",
+  "preview_closeup_seam.png",
+  "preview_closeup_socket_switch_unlit.png",
+  "preview_closeup_socket_switch_lit.png",
+  "lamp_side_by_side.png"
+ ],
+ "preview_note": "Cycles three-point studio (key/fill/rim area lights + floor contact shadows), 320x390, 8-10 samples without denoising because the OIDN denoiser repeatedly stalled under shared-machine load; visible grain is render noise, not material texture. Front lit/unlit rendered from the same geometry/materials as final GLB (bulb profile refined afterwards; bulb is shade-hidden in front views).",
+ "gates": {
+  "1_silhouette_proportions": {
+   "verdict": "PASS",
+   "evidence": "GLB dims vs spec: total 399.4/400mm, base \u00d8136.0, shade bottom \u00d8218.8 top \u00d8211.5, shade height 166.4/168, stem \u00d813.0, socket \u00d837.5/38, bulb \u00d878.0; front/side/back previews match reference board panels"
+  },
+  "2_deep_sculpt": {
+   "verdict": "PASS",
+   "evidence": "Rolled shade edges over wire rings, geometric knurl on socket+knob, bulb screw thread ridges, stitched seam geometry, spider wires, frayed felt rim, subtle shade dents; baked normal/roughness maps (weave, nickel scuff/scratches, brass tarnish) exported in GLB"
+  },
+  "3_materials_colour": {
+   "verdict": "PASS",
+   "evidence": "Colours bound to measured palette in pack-manifest.json (nickel B5B2AE/A0A196/88867A, brass B08D4F, shade E7E5DE/E9E2D2, felt 5A6158); poor-house wear: shade yellowing/dust/stains, nickel scuffs, brass tarnish, soiled felt"
+  },
+  "4_animation_in_glb": {
+   "verdict": "PASS",
+   "evidence": "switch_on + switch_off clips parsed from lamp.glb: knob rotation channel + 4 KHR_animation_pointer channels (bulb/shade emissive, light intensity) each"
+  },
+  "5_destruction_ready": {
+   "verdict": "PASS",
+   "evidence": "26 separate parts with physics extras (mass/material/breakable/fracture_threshold_j); bulb_glass shatter 3J, shade_fabric tear 6J, knob snap-off 8J"
+  },
+  "6_sounds": {
+   "verdict": "PASS",
+   "evidence": "Real recorded rotary-switch clicks, CC-BY 4.0, licence re-verified on source page 2026-12-03, evidence saved"
+  },
+  "7_separate_element": {
+   "verdict": "PASS",
+   "evidence": "27 GLB nodes, all lamp parts (incl. own cord/plug); no room, no other appliance, no preview objects"
+  },
+  "8_cinematic_preview": {
+   "verdict": "PASS",
+   "evidence": "Three-point lighting previews lit+unlit compared side-by-side with reference (lamp_side_by_side.png); inspection loop found and fixed: socket \u00d840.8->37.5mm, procedural-only surface detail replaced with baked maps, shade specular/dent blob removed, bulb onion profile -> globe, socket ring reduced"
+  }
+ },
+ "overall": "ACCEPTED by Muse as final judge: all 8 quality gates pass against the lamp reference pack."
+}
