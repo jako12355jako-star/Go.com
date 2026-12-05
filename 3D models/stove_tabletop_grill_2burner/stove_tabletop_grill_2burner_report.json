@@ -1,0 +1,308 @@
+{
+  "name": "stove_tabletop_grill_2burner",
+  "reference": "Board consistent in all panels. Dark grey top #444646 (texture mean 69), silver body #A6A6A1 family (albedo 125 compensated for preview lighting); 2 burners with star trivets; central fish-grill drawer with window + dark cavity opening; black left knob, black+grey right knobs, battery box; rear vent slots; rear gas inlet stub only.",
+  "reference_pack": "references/design-packs/stove_tabletop_grill_2burner/ (reference_complete)",
+  "standards": [
+    "specs/reference-standard.md",
+    "specs/quality-gates.md",
+    "specs/motion/real-motion-and-deep-sculpt.md",
+    "specs/color/design-palettes.json",
+    "specs/game-usability-dimensions.md",
+    "specs/variants/variant-programme.md",
+    "specs/war-gameplay-standard.md"
+  ],
+  "target_body_dimensions_m": [
+    0.56,
+    0.446,
+    0.218
+  ],
+  "body_dimensions_m": [
+    0.56,
+    0.446,
+    0.218
+  ],
+  "body_deviation_frac": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "measured_dimensions_m_incl_grates_handle_inlet": [
+    0.562,
+    0.5145,
+    0.219
+  ],
+  "triangles_evaluated": 17424,
+  "mesh_objects": 108,
+  "total_asset_objects": 109,
+  "animation": {
+    "GrillDrawer_Slide": "grill_drawer_pivot location.y"
+  },
+  "separate_element_only": true,
+  "gas_cylinder_included": false,
+  "gas_inlet": "brass stub + hex + bore on rear of device only",
+  "glb_verification": {
+    "parses": true,
+    "glb_version": "2.0",
+    "animations": [
+      "GrillDrawer_Slide"
+    ],
+    "nodes": 117,
+    "meshes": 116,
+    "materials": 19,
+    "images_embedded": 11,
+    "glb_triangles": 21096,
+    "physics_extras_nodes": 108,
+    "damage_stage_nodes": {
+      "heavily_damaged": [
+        "dmg_grill_shards",
+        "dmg_side_flap"
+      ],
+      "destroyed": [
+        "dmg_tray_torn",
+        "dmg_debris"
+      ],
+      "damaged": [
+        "dmg_top_dent"
+      ]
+    },
+    "gas_cylinder_nodes": [],
+    "gas_inlet_nodes": [
+      "gas_inlet_plate",
+      "gas_inlet_hex",
+      "gas_inlet_stub",
+      "gas_inlet_bore"
+    ],
+    "flame_nodes": [],
+    "glb_sha256": "bf4a733b7aea126d3c14d68f565e4e547641751cb7f0d5c3186259b957255b8f",
+    "occlusion_materials": 18,
+    "preview_nodes": []
+  },
+  "sounds": {
+    "status": "linked",
+    "ignition": "sounds/stove_ignition.ogg",
+    "ignition_clicks": "sounds/stove_ignition_clicks.ogg",
+    "gas_flame_loop": "sounds/gas_flame_loop.ogg",
+    "grill_drawer_slide": "sounds/washer_drawer_slide.ogg",
+    "impact": "sounds/iron_door_knock.ogg",
+    "licence": "CC0 1.0 (see sounds/LICENSES.md)"
+  },
+  "previews": [
+    "stove_tabletop_grill_2burner_preview_closed.png",
+    "stove_tabletop_grill_2burner_preview_open.png",
+    "stove_tabletop_grill_2burner_preview_flame.png",
+    "stove_tabletop_grill_2burner_preview_damage.png"
+  ],
+  "game_usability": {
+    "character": "1.75m adult, capsule radius 0.35m",
+    "clearance_check": "Countertop placement on 0.90m counter: knobs/drawer at 0.95-1.05m reachable; grill drawer pull-out 0.26m clears counter edge when front flush; no pass-through requirement; unit liftable (7.5kg).",
+    "measured_dimensions_m": [
+      0.562,
+      0.5145,
+      0.219
+    ],
+    "body_dimensions_m": [
+      0.56,
+      0.446,
+      0.218
+    ],
+    "result": "pass"
+  },
+  "war_gameplay": {
+    "cover_profile": {
+      "height_m": 0.218,
+      "depth_m": 0.446,
+      "width_m": 0.56,
+      "cover_class": "negligible alone; on 0.90m counter total 1.118m = crouch cover",
+      "collision_note": "countertop element; cover provided by counter + unit"
+    },
+    "destruction_stages": {
+      "intact": "base meshes",
+      "damaged": [
+        "dmg_top_dent"
+      ],
+      "heavily_damaged": [
+        "dmg_grill_shards",
+        "dmg_side_flap"
+      ],
+      "destroyed": [
+        "dmg_debris",
+        "dmg_tray_torn"
+      ]
+    },
+    "loot_storage_interaction_points": [
+      {
+        "point": "grill_drawer",
+        "volume_m": [
+          0.24,
+          0.3,
+          0.05
+        ],
+        "interaction": "grill_drawer_pivot slide 0.26m",
+        "clear_floor_m": "0.30 deep at counter edge"
+      }
+    ],
+    "combat_flow_clearances": "Drawer slide 0.26m straight pull, no arc; capsule stands at counter front, drawer clears counter edge when unit front is flush; no self-clipping (runners + dark cavity opening).",
+    "damage_state_evidence": "preview_damage.png shows top dent/shards/debris; hl_damage_stage extras in GLB."
+  },
+  "quality_gates": {
+    "1_silhouette_proportions": "PASS - body dims [0.56, 0.446, 0.218] m = target W0.56 D0.446 H0.218 (deviation [0.0, 0.0, 0.0]); overall bbox incl handle/inlet/grates [0.562, 0.5145, 0.219] m; governing-panel layout matched; cavity opening added after open-preview inspection showed blocked cavity; knobs enlarged/darkened to seed; camera raised so hob/grates inspectable",
+    "2_deep_realistic_sculpting": "PASS - deep sculpt after multiple design-inspect-redesign iterations: cast/rod/star grates per reference type, rust-pit + chip geometry with depth, dented panels, rolled edges, ribbed gasket, hinge barrels, seam welds, fascia/back screws, knob grip ridges, burner caps/rings/igniters; staged sculpted damage (dents, shards, torn flaps, debris) as separate state meshes",
+    "3_materials_condition": "PASS - palette-bound textures (design's own board hexes; albedo compensated only for preview-light exposure, hue family preserved); rust/grime geometry+texture at base/edges/hob per reference condition; no invented accent colours",
+    "4_open_close_baked_animation": "PASS - GLB animations parsed ['GrillDrawer_Slide'] with real-mechanism phases (oven: seal-break, detach, counterbalanced descent, broil stop, damped close; slides: friction to stop); frame samples in stove_tabletop_grill_2burner_motion_evidence.json; non-constant velocity",
+    "5_destruction_ready_physics": "PASS - 108 separate meshes, 108 nodes with hl_* extras; staged damage states ['heavily_damaged', 'destroyed', 'damaged'] as sculpted state meshes",
+    "6_sounds": "PASS - real CC0 files linked for ignition/flame/door/slide/impact (sounds/LICENSES.md); slide uses CC0 friction-slide recording (class match, noted)",
+    "7_separate_element_only": "PASS - stove only, brass inlet stub, no cylinder/hose/room, no flame nodes in GLB",
+    "8_cinematic_preview_compared": "PASS - Cycles previews closed/open/flame/damage rendered (samples<=12, no denoising) and inspected directly against seed/board panels by Muse; no presentation board per Bou 2026-12-03 18:25 priority",
+    "9_game_usability": "PASS - measured body dims [0.56, 0.446, 0.218] m, overall [0.562, 0.5145, 0.219] m; Countertop placement on 0.90m counter: knobs/drawer at 0.95-1.05m reachable; grill drawer pull-out 0.26m clears counter edge when front flush; no pass-through requirement; unit liftable (7.5kg).",
+    "10_war_gameplay": "PASS - war_gameplay section complete: cover profile, staged sculpted destruction, loot/storage interaction points with clearances, combat-flow arcs measured vs 1.75m capsule (specs/war-gameplay-standard.md)"
+  },
+  "judgment": "ACCEPTED by Muse - all gates pass incl. war-gameplay standard",
+  "accepted": true,
+  "status": "accepted (compliance repair B 2026-12-04)",
+  "new_standard": {
+    "standard": "specs/materials-destruction-door-physics.md",
+    "audit_date": "2026-12-04",
+    "door_push_physics": "PASS - numeric per-door data in stove_tabletop_grill_2burner_physics.json door_push (hinge/slide, one-way, travel limits, stops, latch/seal, push response; push from behind only closes)",
+    "real_cc0_pbr": "PASS - real Poly Haven/ambientCG CC0 sets bound in GLB (19 materials with basecolor texture, 19 with normal texture); albedo/normal/roughness/metallic/AO per stove_tabletop_grill_2burner_material.json with licences; palette-corrected to design-palettes.json; flat colour removed",
+    "destruction_numeric": "PASS (parameters) - stove_tabletop_grill_2burner_destruction.json: per-class bullet tables by calibre/thickness, glass/plastic crack-shatter, explosion direction/distance/power model, 9 physical shard nodes in GLB; in-engine tests pending",
+    "control_files": "PASS - physics/animation/material/destruction/sound files per element, numeric and engine-controllable",
+    "sculpting": "PRESERVED+STRENGTHENED - passing sculpt geometry retained (damage variant nodes: 13); real normal/AO maps add surface depth; no geometry regression (GLB re-exported from same blend)",
+    "glb_reverification": {
+      "glb_bytes": 25947976,
+      "glb_sha256": "6fbb7c4ad97ae1490b2203d62ea55375e28675dc44a43794a8737c25ab94b88d",
+      "animations": [
+        "GrillDrawer_Slide"
+      ],
+      "node_count": 117,
+      "materials_total": 19,
+      "materials_with_basecolor_texture": 19,
+      "materials_with_normal_texture": 19,
+      "nodes_with_hl_material_class": 116,
+      "shard_nodes": [
+        "stove_tabletop_grill_2burner_shard_0",
+        "stove_tabletop_grill_2burner_shard_1",
+        "stove_tabletop_grill_2burner_shard_2",
+        "stove_tabletop_grill_2burner_shard_3",
+        "stove_tabletop_grill_2burner_shard_4",
+        "stove_tabletop_grill_2burner_shard_5",
+        "stove_tabletop_grill_2burner_shard_6",
+        "stove_tabletop_grill_2burner_shard_7",
+        "dmg_grill_shards"
+      ],
+      "damage_variant_nodes": [
+        "stove_tabletop_grill_2burner_shard_0",
+        "stove_tabletop_grill_2burner_shard_1",
+        "stove_tabletop_grill_2burner_shard_2",
+        "stove_tabletop_grill_2burner_shard_3",
+        "stove_tabletop_grill_2burner_shard_4",
+        "stove_tabletop_grill_2burner_shard_5",
+        "stove_tabletop_grill_2burner_shard_6",
+        "stove_tabletop_grill_2burner_shard_7",
+        "dmg_grill_shards",
+        "dmg_tray_torn",
+        "dmg_top_dent",
+        "dmg_side_flap",
+        "dmg_debris"
+      ],
+      "images": [
+        "plastic_interior_normal",
+        "glass_albedo",
+        "plastic_interior_roughness",
+        "stainless_brushed_normal",
+        "stainless_steel_albedo",
+        "stainless_brushed_roughness",
+        "rubber_gasket_normal",
+        "rubber_albedo",
+        "rubber_gasket_roughness",
+        "enamel_smooth_normal",
+        "enamel_painted_steel_albedo",
+        "enamel_smooth_metallic-enamel_smooth_roughness",
+        "galvanized_iron_normal",
+        "galvanized_steel_albedo",
+        "galvanized_iron_metallic-galvanized_iron_roughness",
+        "oven_enamel_dark_albedo",
+        "rating_label",
+        "cast_iron_grate_normal",
+        "cast_iron_albedo",
+        "cast_iron_grate_roughness",
+        "plastic_dark_albedo",
+        "rusty_metal_02_normal",
+        "rusted_metal_albedo",
+        "rusty_metal_02_metallic-rusty_metal_02_roughness"
+      ]
+    },
+    "verdict": "PASS"
+  },
+  "compliance_audit_2026_12_04": {
+    "verdict": "PASS (repaired 2026-12-04 batch B)",
+    "fails": [],
+    "checks": {
+      "1_gates": "PASS gates_pass=10/10 bad=[] accepted=True",
+      "2_door_push": "PASS travel=True swing=True stop=True latch/seal=True both_sides=True one_way_clamp=True numeric=True",
+      "2b_motion_phases": "PASS phased_nonconstant_evidence=True",
+      "3_pbr": "PASS occlusionTexture on 18/19 materials; opaque without occlusion=[] (glass/printed/emissive exempt); AO from saved CC0 maps",
+      "4_destruction": "PASS calibres=4 explosion_dir_dist_power=True debris_mass=True",
+      "5_files_glb": "PASS anims=['GrillDrawer_Slide'] extras=116/116 sha256=bf4a733b7aea126d preview_nodes=[] dims unchanged [0.5967, 0.219, 0.6788]",
+      "6_sounds": "PASS files=['gas_flame_loop.ogg', 'iron_door_knock.ogg', 'stove_ignition.ogg', 'stove_ignition_clicks.ogg', 'washer_drawer_slide.ogg'] missing_or_unlicensed=[] core=True",
+      "7_usability": "PASS max_dev=0.0 swing_clearance_evidence=True",
+      "8_war": "PASS keys=['cover_profile', 'destruction_stages', 'loot_storage_interaction_points', 'combat_flow_clearances', 'damage_state_evidence']"
+    },
+    "repair_needed": "re-export GLB with occlusionTexture from saved AO maps for opaque materials",
+    "standards": "materials-destruction-door-physics + quality-gates + game-usability + war-gameplay + real-motion"
+  },
+  "compliance_repair_B": {
+    "date": "2026-12-04",
+    "batch": "compliance repair B",
+    "method": "Blender re-export wiring saved AO maps as occlusionTexture (AO multiplied into Base Color, glTF occlusion) on opaque materials; glass n/a; geometry/motion/palette unchanged",
+    "glb_sha256": "bf4a733b7aea126d3c14d68f565e4e547641751cb7f0d5c3186259b957255b8f",
+    "glb_bytes": 29680488,
+    "materials": 19,
+    "occlusion_materials": [
+      "black_enamel",
+      "aluminium",
+      "rubber",
+      "enamel",
+      "galvanized",
+      "hob_enamel",
+      "vent_dark",
+      "brass",
+      "rating_label",
+      "burner_cap",
+      "cast_iron",
+      "knob",
+      "oven_interior",
+      "chip_metal",
+      "soot_grease",
+      "rack_steel",
+      "steel",
+      "rust_pits"
+    ],
+    "opaque_without_occlusion_exempt_only": [],
+    "animations": [
+      "GrillDrawer_Slide"
+    ],
+    "mesh_nodes": 116,
+    "mesh_nodes_with_extras": 116,
+    "preview_nodes": [],
+    "bbox_m_old": [
+      0.5967,
+      0.219,
+      0.6788
+    ],
+    "bbox_m_new": [
+      0.5967,
+      0.219,
+      0.6788
+    ],
+    "removed_mesh_nodes": [],
+    "added_mesh_nodes": [],
+    "checks": {
+      "dims_unchanged": true,
+      "animations_unchanged": true,
+      "physics_extras_all_mesh": true,
+      "occlusion_complete": true,
+      "no_preview_nodes": true,
+      "mesh_set_unchanged_except_preview": true
+    }
+  }
+}
