@@ -1,0 +1,152 @@
+{
+  "build": {
+    "blend": "bathtub.blend",
+    "glb": "bathtub.glb",
+    "preview_note": "hero/side rendered from v8 geometry (identical shell silhouette; v9 changed water animation only, v10 welded end-cap vertices); top/drain rendered from v10, underside from v9",
+    "previews": [
+      "previews/preview_hero.png",
+      "previews/preview_side.png",
+      "previews/preview_top.png",
+      "previews/preview_drain_closeup.png",
+      "previews/preview_underside.png"
+    ],
+    "script": "build_bathtub_v10.py (lofted shell, arc-length UVs, welded planar end caps)",
+    "textures": [
+      "textures/enamel_color.png",
+      "textures/enamel_bump.png",
+      "textures/enamel_rough.png"
+    ]
+  },
+  "element": "bathtub",
+  "glb_verification": {
+    "animation_evidence": "plug lift+tilt keyframes (seated 1-24, lift 34, hold, reseat 160-166) and water scale xyz with Torricelli drain (fast then slow, frames 40-120) and refill (176-216), 9s at 24fps",
+    "animations": [
+      {
+        "channels": 2,
+        "name": "bath_plugAction"
+      },
+      {
+        "channels": 1,
+        "name": "bath_waterAction"
+      }
+    ],
+    "nodes": [
+      "bathtub_shell",
+      "shell_foot_lug_0..3",
+      "bathtub_foot_0..3",
+      "waste_flange",
+      "waste_hole",
+      "waste_outlet",
+      "bath_plug",
+      "plug_chain",
+      "overflow_cover",
+      "overflow_dark",
+      "overflow_cross_v",
+      "overflow_cross_h",
+      "bath_water"
+    ],
+    "parsed": true,
+    "physics_extras_nodes": 15,
+    "reverified_after_sound_fix": "2026-12-03: GLB parses (glTF 2.0), sha256 2a0f89c6b409b7bd262d5c7652d238e3d6d04f618714040bc9d4ddaa7933201b unchanged, animations bath_plugAction (2 channels) + bath_waterAction (1 channel), 19 bathtub-only nodes, 15 physics-extras nodes, 19 meshes, 8 materials"
+  },
+  "known_minor_deviations": [
+    "end walls are planar (flat-shaded welded caps) where the real casting has a slight crown; silhouette unaffected",
+    "residual water at near-zero level keeps square footprint corners (visible only in drain close-up at frame 130)"
+  ],
+  "model": "cast-iron enamel bath, Soviet GOST pattern 1700x700",
+  "quality_gates": {
+    "1_silhouette_proportions": {
+      "evidence": "1700x700x570mm, near-vertical outer walls, squared 60mm rim deck, foot spacing 1215x465; side preview matches elevation in reference 02",
+      "result": "pass"
+    },
+    "2_deep_sculpt": {
+      "evidence": "cast roughness displacement on underside/outer-low, two outer-wall dents, rim chip pits as geometry, rounded rim/wall transitions, chunky cast feet with window+bolt+screw pad per reference 08, shell foot lugs per reference 07",
+      "result": "pass"
+    },
+    "3_materials": {
+      "evidence": "palette-bound aged enamel #EDEAE4/#E6E2DA, stain browns #9A6B3F/#6E4A2A concentrated at drain end, rust ring at waste, cast-iron underside #5C554E; arc-length UVs removed vertical streaking",
+      "result": "pass"
+    },
+    "4_animation_in_glb": {
+      "evidence": "GLB parsed: bath_plugAction (2 channels) + bath_waterAction (1 channel); non-constant Torricelli easing",
+      "result": "pass"
+    },
+    "5_destruction_ready": {
+      "evidence": "19 separate nodes; 15 carry extras (mass_kg, breakable, health, material_class): shell 96kg/220hp, feet 3.5kg/120hp, waste, plug, chain, overflow",
+      "result": "pass"
+    },
+    "6_sounds": {
+      "evidence": "3 real licensed OGG Vorbis 48kHz files in sounds/ with licences registered in sounds/LICENSES.md and source evidence in sounds/evidence/ (verified on Wikimedia Commons source pages 2026-12-03; all public-domain dedications via pdsounds.org, CC0-equivalent): water_fill.ogg (Stephan, 'faucet water into sink', trim 0.00-5.10s tap-on/flow/tap-off, 5.10s, sha256 b126fa70b4684882e59c929fee59cf3a65dfbc3d451bb7e0df1fc514c3f8c95d; replaced the previous undocumented file ceac0593... which had no source metadata and matched no licensed recording), water_drain.ogg (Stephan, 'kitchen sink draining water', existing file identified by embedded metadata/duration/SHA-256 9f2459b9... and resampled 44.1->48kHz, 52.64s, sha256 96d239c25d562a3c22059b387998cdf4dda8dcd7cf3a395618e4bfc5ae34ed19), water_splash.ogg (Grzegorz Adam Hankiewicz, 'Bathtub water splashes', existing file identified by embedded metadata/duration/size and resampled 44.1->48kHz, 48.12s, sha256 7cfb91c468422ba2b6a37aa45636cb7f617ab87c9b2e0388be1c44c6390e7848).",
+      "result": "pass"
+    },
+    "7_separate_element": {
+      "evidence": "bathtub only; no room, no tap/shower, no other appliance in blend/glb (preview floor/camera/lights excluded from export)",
+      "result": "pass"
+    },
+    "8_cinematic_preview_compared": {
+      "evidence": "5 previews rendered (Cycles, 3-point lighting) and compared against references 01/02/07/08 across iterations v3-v10; rejects fixed: bowl profile, peg feet, rectangular stain patches, UV streaking, end-cap folding, cap seam slit, rectangular water slab",
+      "result": "pass"
+    }
+  },
+  "reference": {
+    "dimensions_mm": {
+      "foot_spacing": [
+        1215,
+        465
+      ],
+      "internal_depth": 400,
+      "length": 1700,
+      "rim_height": 570,
+      "waste_diameter": 52,
+      "waste_from_end": 275,
+      "width": 700
+    },
+    "dir": "references/elements/bathtub/",
+    "palette": "references/elements/bathtub/palette.json (measured; materials bound to bound_material_colors)",
+    "status": "complete (kept from previous agent, verified against specs/reference-standard.md)",
+    "views": "01 top into basin, 02+03 dimension line views (elevations/ends/plan), 04 worn top drain+overflow, 05 interior staining, 06 exterior, 07 underside feet+waste, 08 cast feet close-up"
+  },
+  "verdict": "ACCEPTED — all gates 1-8 pass. Gate 6 closed 2026-12-03 with documented public-domain (CC0-equivalent) sounds (see sounds/LICENSES.md and sounds/evidence/). Known minor deviations remain as recorded: planar end walls where the real casting has a slight crown (silhouette unaffected), and residual water at near-zero level keeps square footprint corners (visible only in drain close-up).",
+  "sounds": {
+    "dir": "sounds/",
+    "licences": "sounds/LICENSES.md",
+    "evidence_dir": "sounds/evidence/",
+    "format": "OGG Vorbis, 48000 Hz (all files verified with ffprobe 2026-12-03)",
+    "events": {
+      "water_fill": {
+        "file": "sounds/water_fill.ogg",
+        "duration_s": 5.1,
+        "channels": 2,
+        "licence": "Public domain (CC0-equivalent), pdsounds.org record 88",
+        "author": "Stephan",
+        "source": "https://commons.wikimedia.org/wiki/File:Faucet_water_into_sink.ogg",
+        "sha256": "b126fa70b4684882e59c929fee59cf3a65dfbc3d451bb7e0df1fc514c3f8c95d",
+        "evidence": "sounds/evidence/water_fill.txt",
+        "linked_animation": "bath_waterAction (refill)"
+      },
+      "water_drain": {
+        "file": "sounds/water_drain.ogg",
+        "duration_s": 52.64,
+        "channels": 2,
+        "licence": "Public domain (CC0-equivalent), pdsounds.org record 396",
+        "author": "Stephan",
+        "source": "https://commons.wikimedia.org/wiki/File:Kitchen_sink_draining_water.ogg",
+        "sha256": "96d239c25d562a3c22059b387998cdf4dda8dcd7cf3a395618e4bfc5ae34ed19",
+        "evidence": "sounds/evidence/water_drain.txt",
+        "linked_animation": "bath_plugAction + bath_waterAction (drain)"
+      },
+      "water_splash": {
+        "file": "sounds/water_splash.ogg",
+        "duration_s": 48.12,
+        "channels": 1,
+        "licence": "Public domain (CC0-equivalent), pdsounds.org record 775",
+        "author": "Grzegorz Adam Hankiewicz",
+        "source": "https://commons.wikimedia.org/wiki/File:Bathtub_water_splashes.ogg",
+        "sha256": "7cfb91c468422ba2b6a37aa45636cb7f617ab87c9b2e0388be1c44c6390e7848",
+        "evidence": "sounds/evidence/water_splash.txt",
+        "linked_animation": "bath_waterAction (water movement)"
+      }
+    },
+    "physics_metadata_note": "Sound events linked here in the element report; GLB physics extras (15 nodes) unchanged. GLB not modified by the sound fix."
+  }
+}
