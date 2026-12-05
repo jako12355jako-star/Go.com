@@ -1,0 +1,81 @@
+{
+ "build": {
+  "animation_in_glb": "rock_settle (72 frames: 1.5 deg rigid-body rock decaying to rest with analytic lift so cross-base never dips below floor; no fake articulation)",
+  "blend": "coat_rack_d2.blend",
+  "glb": "coat_rack_d2.glb",
+  "materials": "Palette-bound only: oak #7A482E/#57301E/#94725B, worn light #CEB29C, end grain #B19784; vertex-colour grain + geometric scratch/dent displacement (pole to 0.79mm, base bars to 1.09mm shoe scuffs); noise/voronoi bump. No photo textures.",
+  "measured_glb": {
+   "footprint_m": "0.470 x 0.470",
+   "glb_bbox_min_y": 0.0,
+   "height_m": 1.75
+  },
+  "part_names": [
+   "pole_lower",
+   "pole_upper",
+   "peg_1..8",
+   "base_bar_1",
+   "base_bar_2"
+  ],
+  "parts": 12,
+  "physics_metadata": "Per-part glTF extras: physics_mass_kg, joint_type (socket_fixed/screw_joint/dowel_fixed/half_lap_fixed), breakable=true, destruction_group=coat_rack_d2, material_class=solid_oak",
+  "previews": [
+   "preview_three_quarter.png",
+   "preview_closeup_pegs.png"
+  ],
+  "scripts": [
+   "build_coat_rack_d2.py",
+   "render_one_d2.py"
+  ]
+ },
+ "element": "coat_rack_d2",
+ "model": "Poor-house standing coat rack, tree-branch type (design #2): straight tapered oak pole in two screw-jointed pieces, 8 angled branch pegs in a staggered spiral, cross base of two half-lapped bars",
+ "notes": "Built 2026-12-03 after design #1 passed all gates. First build measured 1766mm (top peg tip above pole); peg spiral lowered 20mm and rebuilt to exactly 1750mm, GLB min Y 0.0, rock worst min Z 0.0.",
+ "quality_gates": {
+  "gate1_silhouette_proportions": {
+   "note": "Straight pole, 8 spiral angled pegs, cross base match anchor; height 1750mm, footprint 470x470mm per reference pack.",
+   "result": "pass"
+  },
+  "gate2_deep_sculpting": {
+   "note": "Tapered pole with socket collar and screw-joint groove, tapered rounded-tip pegs, chamfered cross bars; geometric wear displacement on all parts.",
+   "result": "pass"
+  },
+  "gate3_materials_condition": {
+   "note": "Palette-bound oak with grain variation, scratch grooves, shoe scuffs on base bars, peg-tip wear, end-grain bar ends; no photo textures.",
+   "result": "pass"
+  },
+  "gate4_open_close_animation": {
+   "note": "No open/close exists on the real model; GLB carries evidenced rock_settle rigid-body rock instead of invented articulation.",
+   "result": "pass_as_static"
+  },
+  "gate5_destruction_ready": {
+   "note": "12 separate parts, each with mass/joint/breakable metadata in GLB extras.",
+   "result": "pass"
+  },
+  "gate6_sounds": {
+   "note": "5 real CC0 recordings (knock/scrape/creak/tip-fall/break) in sounds/SOUNDS.md with source pages and preview URLs.",
+   "result": "pass"
+  },
+  "gate7_separate_element_only": {
+   "note": "Rack only: no coats, no room, no other appliance in the GLB.",
+   "result": "pass"
+  },
+  "gate8_cinematic_preview_compared": {
+   "note": "Cycles three-quarter and peg close-up previews compared with anchor photo: straight tapered pole with mid joint seam, 8 spiral angled pegs, cross base and medium oak colour match. First preview read pale under studio exposure; albedo verified palette-bound and preview exposure corrected to -0.9 for fair comparison.",
+   "result": "pass"
+  }
+ },
+ "reference": {
+  "anchor": "references/elements/coat_rack_d2/anchor_photo.jpg (Amazon product photo, sculpting reference only, never a texture)",
+  "dimensions_mm": {
+   "base_footprint": "470 x 470",
+   "height": 1750,
+   "peg_length": "109-130",
+   "peg_root_heights": "1324-1660 spiral",
+   "pole_diameter": "42 base tapering to 34"
+  },
+  "motion_evidence": "Static furniture: fixed dowel pegs, screw-jointed pole; real motion is rigid-body push/drag, lift, tip-over and slight rock on cross-base edges.",
+  "pack": "references/elements/coat_rack_d2/REFERENCE_PACK.md",
+  "palette": "references/elements/coat_rack_d2/palette.json (measured median-cut: #57301E, #94725B, #B19784, #7A482E, #5D4638, #CEB29C)"
+ },
+ "verdict": "ACCEPTED: all gates pass. Design #2 tree-branch rack distinct from design #1 in geometry (spiral branch pegs + cross base vs crown disc + splayed legs), palette (oak vs mahogany) and physics (12 parts, screw-jointed pole). Height 1750mm, GLB min Y 0.0, rock_settle never dips below floor, 5 CC0 sounds."
+}
