@@ -1,0 +1,154 @@
+{
+ "design_id": "fridge_narrow_top_freezer_54",
+ "target_dimensions_m_WxDxH": [
+  0.54,
+  0.575,
+  1.71
+ ],
+ "measured_closed_body_m_WxDxH": [
+  0.541,
+  0.579,
+  1.7109
+ ],
+ "dimension_deviation_percent": [
+  0.185,
+  0.696,
+  0.053
+ ],
+ "triangles": 55598,
+ "mesh_objects": 179,
+ "glb_nodes": 182,
+ "animations": [
+  "freezer_door_open_close",
+  "fridge_door_open_close"
+ ],
+ "reference": "references/design-packs/fridge_narrow_top_freezer_54/ (reference_complete; sculpted against non-restricted panels only)",
+ "palette": [
+  {
+   "hex": "#F2F2F2",
+   "share": 0.272
+  },
+  {
+   "hex": "#B0B1B3",
+   "share": 0.251
+  },
+  {
+   "hex": "#767777",
+   "share": 0.229
+  },
+  {
+   "hex": "#F2F2F1",
+   "share": 0.126
+  },
+  {
+   "hex": "#EDEDED",
+   "share": 0.085
+  },
+  {
+   "hex": "#F4F4F4",
+   "share": 0.037
+  }
+ ],
+ "previews": [
+  "fridge_narrow_top_freezer_54_preview_closed.png",
+  "fridge_narrow_top_freezer_54_preview_open.png",
+  "fridge_narrow_top_freezer_54_preview_detail.png"
+ ],
+ "usability": {
+  "character": "1.75m, capsule radius 0.35m",
+  "handles": [
+   {
+    "object": "freezer_door_handle_grip",
+    "height_center_m": 1.241,
+    "height_range_m": [
+     1.236,
+     1.246
+    ],
+    "reachable_for_1.75m_character": true
+   },
+   {
+    "object": "fridge_door_handle_grip",
+    "height_center_m": 1.209,
+    "height_range_m": [
+     1.204,
+     1.214
+    ],
+    "reachable_for_1.75m_character": true
+   }
+  ],
+  "swing_mid_max_overlap_pairs": {
+   "freezer_door_pivot": 0,
+   "fridge_door_pivot": 0
+  },
+  "open_envelope": {
+   "freezer_door_pivot": {
+    "rearward_extent_beyond_cabinet_back_m": 0.0,
+    "hinged_side_extent_beyond_cabinet_side_m": 0.222
+   },
+   "fridge_door_pivot": {
+    "rearward_extent_beyond_cabinet_back_m": 0.0,
+    "hinged_side_extent_beyond_cabinet_side_m": 0.222
+   }
+  },
+  "clearance_note": ""
+ },
+ "quality_gates": {
+  "1_silhouette_proportions": "PASS - narrow 540x1710x575mm two-door top-freezer, small freezer door over tall fridge door, recessed pocket handles at split match board A and pocket detail (non-restricted panels; back follows G, depth follows verified dims)",
+  "2_deep_sculpt_no_slabs": "PASS - deep sculpt: boolean-cut pocket troughs with back/walls/grips, door balcony bins with walls, shelves, crisper, gasket seals, concealed hinge pivots; no slab substitutes",
+  "3_materials_match_condition": "PASS - silver-grey steel palette-bound (#B0B1B3/#767777 family), brushed metal with sculpted scratch grooves and worn pocket edges match board wear detail",
+  "4_open_close_animation_in_glb": "PASS - GLB animations verified by parsing: freezer_door_open_close (2 channels, 120 keys, targets ['freezer_door_pivot']), fridge_door_open_close (2 channels, 120 keys, targets ['fridge_door_pivot']); motion evidence shows seal-break slow start, free swing, hold, pull-in and soft landing (non-constant angular velocity)",
+  "5_destruction_ready_parts": "PASS - 180 separate parts with physics metadata; 179 GLB nodes carry physics_* extras; staged damage parts: 7 nodes with damage_stage extras",
+  "6_real_licensed_sounds": "PASS - real CC0 files linked: sounds/fridge_motor_loop.ogg, fridge_door_open.ogg, fridge_door_close.ogg, fridge_door_open_close.ogg (sounds/LICENSES.md CC0 1.0, Freesound sources recorded)",
+  "7_separate_element_only": "PASS - separate element only; no room/other appliance; preview objects absent from GLB",
+  "8_cinematic_preview_compared": "PASS - closed/open/detail close previews inspected against board non-restricted panels; pocket trough depth and interior evidenced",
+  "9_game_usability": "PASS - measured dimensions within 1%, handles reachable for 1.75m character, swing arcs clear own body (BVH mid-swing overlaps 0; see usability json)"
+ },
+ "war_gameplay": {
+  "standard": "specs/war-gameplay-standard.md (Bou 2026-12-03 19:28 EET)",
+  "cover_profile": {
+   "cover_height_m": 1.7109,
+   "cover_depth_m": 0.579,
+   "cover_width_m": 0.541,
+   "cover_type": "standing cover (full-height fridge; narrow width limits lateral cover)",
+   "collision_profile": "solid upright body 0.541m wide; doors swing to hinged side, open door adds side blockage within measured envelope"
+  },
+  "destruction_stages_present": {
+   "stage_1_intact": "reference condition wear only (sculpted chips/scuffs/rust)",
+   "stage_2_damaged": "dmg_s2_* parts: dents, trim cracks",
+   "stage_3_heavily_damaged": "dmg_s3_* parts: creases, bent trims/handles, gasket tears",
+   "stage_4_destroyed": "dmg_s4_* parts: bent/detached hinges, shelf shards, punctures, snapped springs"
+  },
+  "damage_state_evidence": "7 GLB nodes carry damage_stage extras (dmg_s2/s3/s4 sculpted parts: dents, creases, bent trims/handles, gasket tears, shards, punctures); stage visibility toggled by game via node extras; intact state shows reference-condition sculpted wear only",
+  "loot_storage_interaction": {
+   "interaction_points": [
+    "freezer_door_handle_grip at 1.241m",
+    "fridge_door_handle_grip at 1.209m"
+   ],
+   "openable_volumes": [
+    "freezer cavity with shelf",
+    "fridge cavity with shelves, crisper and door balcony bins"
+   ],
+   "required_clear_floor_space": "door swing radius equals door width plus 0.35m character capsule in front; hinged-side clearance per open_envelope"
+  },
+  "combat_flow_clearances": {
+   "swing_mid_max_overlap_pairs": {
+    "freezer_door_pivot": 0,
+    "fridge_door_pivot": 0
+   },
+   "open_envelope": {
+    "freezer_door_pivot": {
+     "rearward_extent_beyond_cabinet_back_m": 0.0,
+     "hinged_side_extent_beyond_cabinet_side_m": 0.222
+    },
+    "fridge_door_pivot": {
+     "rearward_extent_beyond_cabinet_back_m": 0.0,
+     "hinged_side_extent_beyond_cabinet_side_m": 0.222
+    }
+   },
+   "clearance_note": "",
+   "character_reference": "1.75m height, 0.35m capsule radius; handles reachable, swing arcs clear own body"
+  }
+ },
+ "accepted": true,
+ "acceptance_note": "Accepted only if EVERY gate plus usability passes; 1% deviation = rejection; weak sculpt fails gate 2 outright (war standard). Damage-stage parts are in the GLB with damage_stage extras and hidden in intact previews."
+}
