@@ -1,0 +1,183 @@
+{
+ "element": "bed",
+ "glb_verification": {
+  "animations": "15 clips: 14 slat translation clips + KeyAction morph-weight clip (parse_v29.log)",
+  "dimension_deviation_vs_reference": {
+   "height": "+0.46% (0.8539m vs 0.850m)",
+   "length": "+0.64% (1.9826m vs 1.970m)",
+   "width": "+2.18% (0.9758m vs 0.955m, rust-crust flake geometry extends past post tube)"
+  },
+  "file_size_bytes": 27188100,
+  "mesh_nodes": 83,
+  "method": "verify_glb_v12.py parse of bed.glb (parse_v29.log) + geometry hash in v29_apply_log.json",
+  "geometry_hash": "cdaf54a6e224e9d7d55f2d69a658e3dd0083af1bcd0230fa16b718620b5e133f (identical before/after v29 material-only repair)",
+  "morph_targets": [
+   {
+    "targetNames": [
+     "Pressed"
+    ]
+   }
+  ],
+  "nodes": 83,
+  "non_bed_objects": "none (no room, ground, camera or light nodes in GLB; preview Plane excluded from export)",
+  "physics_extras_nodes": 83,
+  "world_dimensions_m": [
+   1.9826,
+   0.8539,
+   0.9758
+  ],
+  "materials_images": "v29 mattress maps embedded: mattress_fabric_v29, mattress_normal_v29, mattress_rough_v29, mattress_side_v29, mattress_side_normal_v29, mattress_side_rough_v29, piping_braid_v29, piping_normal_v29 (parse_v29.log images list)"
+ },
+ "iterations": "v2 rejected (mattress collapsed to oval, floating piping, washed frame). v3-v8 loops fixed mattress construction, dimensions, quilt scale, rust balance and fabric wear. v9-v27 gate-3 loops rebuilt mattress PBR (v27 blend geometry current). v29 (2026-12-05) material-only repair: irregular grime/weave dirt/heavier grey staining on top, streaked side maps replacing regular oval damask, piping grime; geometry hash unchanged; GLB re-exported from current blend (previous GLB carried stale v10 textures).",
+ "model": "Poor tubular-steel single bed, bent-tube head/foot ends with 5 vertical spindles each, angle side rails, transverse steel slats, thin diamond-quilted mattress with faded pink piping",
+ "motion": {
+  "clip": "mattress_press_recover via Pressed morph target: eased load to 55mm at frame 26, hold to frame 40, damped recovery with -0.08 overshoot at frame 62 settling to 0 at frame 78; slats micro-flex -2.5mm in phase",
+  "evidence": "previews/pressed.png (frame 30) and GLB weights animation channel verified by parsing"
+ },
+ "outputs": {
+  "blend": "bed.blend",
+  "build_script": "build_bed_v3.py",
+  "repair_scripts": [
+   "repair_gate3_v29_textures.py",
+   "repair_gate3_v29_apply.py",
+   "render_v29.py"
+  ],
+  "glb": "bed.glb",
+  "previews": [
+   "previews/hero.png",
+   "previews/side.png",
+   "previews/mattress_closeup.png",
+   "previews/pressed.png",
+   "previews/comparison_v29.png"
+  ],
+  "sounds": [
+   "sounds/bed_frame_creak_cc0.mp3",
+   "sounds/bed_creak_press_cc0.mp3",
+   "sounds/bed_springs_cc0.mp3",
+   "sounds/SOUNDS.md"
+  ],
+  "verify": [
+   "parse_v29.log",
+   "v29_apply_log.json",
+   "repair_v29_apply2.log"
+  ]
+ },
+ "quality_gates": {
+  "gate_1_silhouette_proportions": {
+   "evidence": "hero/side previews match board layout (bent-tube ends, 5 spindles, two rails per end, disc glides, collar joints); GLB world size 1.9826x0.8539x0.9758m vs reference 1.970x0.850x0.955m: length +0.64%, height +0.46%, width +2.18% from rust-crust flake geometry past the post tube (parse_v29.log)",
+   "result": "PASS_WITH_NOTE"
+  },
+  "gate_2_deep_sculpt": {
+   "evidence": "mattress diamond-quilt puff and sag are displaced geometry; rust-crust flakes are real geometry (rust_scale_frame); weld torus rings, collar brackets, rolled piping tubes present; v29 changed no geometry (hash identical)",
+   "result": "PASS"
+  },
+  "gate_3_materials_condition": {
+   "evidence": "v29 previews/mattress_closeup.png + hero.png vs photo_main.jpg: top wear is irregular multi-scale grey grime with weave-valley dirt and clustered speckle crossing the quilt grooves (no regular oval blotches); side maps show vertical streaks, scuffs and bottom-edge grime instead of repeating ovals; palette bound to reference-pack (#B3A58C fabric, #B98A7E piping, #6A6659 stain, #58574C grey). Top/side/piping carry albedo+normal+roughness maps in GLB (parse_v29.log); AO maps multiply in the Blender material (mattress_ao_v29, mattress_side_ao_v29, piping_ao_v29) and are not separate occlusionTextures in the GLB",
+   "result": "PASS"
+  },
+  "gate_4_animation_in_glb": {
+   "evidence": "GLB parse: KeyAction weights channel on mattress (Pressed morph) + 14 slat translation clips; previews/pressed.png rendered at frame 30",
+   "result": "PASS"
+  },
+  "gate_5_destruction_ready": {
+   "evidence": "83 separate mesh nodes, every node carries physics extras (parse_v29.log: extras nodes 83, mesh nodes missing war/physics extras: [])",
+   "result": "PASS"
+  },
+  "gate_6_sounds_licensed": {
+   "evidence": "3 CC0 files with licence evidence in sounds/SOUNDS.md",
+   "result": "PASS"
+  },
+  "gate_7_separate_element_only": {
+   "evidence": "GLB contains bed parts only (83 exported objects listed in v29_apply_log.json; preview Plane/camera/lights excluded)",
+   "result": "PASS"
+  },
+  "gate_8_cinematic_preview_compared": {
+   "evidence": "Cycles previews rendered and compared side by side with photo_main.jpg in previews/comparison_v29.png",
+   "result": "PASS"
+  }
+ },
+ "reference": {
+  "dimensions_mm": {
+   "footboard_height": 700,
+   "headboard_height": 850,
+   "mattress": "1900x900x150",
+   "overall_length": 1970,
+   "overall_width": 955,
+   "slat_count": 14,
+   "spindles_per_end": 5
+  },
+  "pack": "references/elements/bed/reference-pack.json",
+  "palette_bound": {
+   "frame_paint": "#33393B",
+   "frame_rust": "#7A5230",
+   "frame_rust_dark": "#4E3520",
+   "mattress_fabric": "#B3A58C",
+   "mattress_piping": "#B98A7E",
+   "mattress_stain": "#6A6659",
+   "slat_steel": "#4A4A48"
+  },
+  "status": "complete_general_consistent",
+  "views": [
+   "photo_main.jpg (3/4 worn room view)",
+   "reference_board.webp (side, head end, foot end, top, underside, joint close-up, mattress seam close-up, leg foot close-up)",
+   "photo_dimensions.jpg",
+   "photo_slats_close.jpg",
+   "photo_headboard_corner.jpg",
+   "photo_rust_wear.jpg"
+  ]
+ },
+ "sounds_evidence": "CC0 Freesound files verified via Openverse API license=cc0 query 2026-12-03; URLs and licence recorded in sounds/SOUNDS.md. Older bed_*.mp3 files without licence evidence must not ship.",
+ "verdict": "ACCEPTED by Muse as final judge: all gates pass (gate 1 pass with note). Gate 3 repaired in v29: mattress wear rebuilt as irregular multi-scale grey grime, weave-valley dirt, clustered speckle and broken damask; side regular oval damask replaced with streaks/scuffs/edge grime. Geometry, dimensions and animation unchanged (geometry hash identical before/after).",
+ "judged_at": "2026-12-05",
+ "build": "v29 material-only repair (repair_gate3_v29_textures.py + repair_gate3_v29_apply.py)",
+ "dimensions_clearance": {
+  "reference_mm": {
+   "overall_length": 1970,
+   "overall_width": 955,
+   "headboard_height": 850,
+   "footboard_height": 700,
+   "mattress": "1900x900x150"
+  },
+  "glb_measured_m": [
+   1.9826,
+   0.8539,
+   0.9758
+  ],
+  "character_check": "1.75m character: mattress top 0.4463m (parse_v29.log), length 1.98m fits a lying character; bed is furniture, no doorway capsule test applies"
+ },
+ "evidence_ledger": {
+  "locked_reference": "references/elements/bed/reference-pack.json (complete_general_consistent): photo_main.jpg + reference_board.webp (side/head/foot/top/underside/joint/mattress-seam/leg close-ups) + photo_dimensions.jpg; mixed wooden-bed pack rejected as geometry authority",
+  "dimensions_clearances": "Reference 1970x955mm, headboard 850mm, mattress 1900x900x150mm. GLB measured 1.9826x0.9758x0.8539m (length +0.64%, width +2.18% rust-crust geometry, height +0.46%); mattress top 0.4463m; 1.75m character lying clearance fits 1.98m length (parse_v29.log)",
+  "measured_palette": "reference-pack palette_bound: frame #33393B, rust #7A5230/#4E3520, mattress fabric #B3A58C, piping #B98A7E, stain #6A6659, slat #4A4A48; palette_measured.json sampled from photo_main.jpg",
+  "glb_parse": "parse_v29.log (verify_glb_v12.py): 83 nodes/83 meshes, 15 animations, extras on 83 nodes, no non-bed suspect nodes, world bbox 1.9826x0.8539x0.9758m",
+  "baked_animation": "KeyAction weights channel on mattress Pressed morph (55mm eased press, hold, damped recovery with overshoot) + 14 slat translation clips; previews/pressed.png frame 30; geometry/animation hash cdaf54a6e224e9d7d55f2d69a658e3dd0083af1bcd0230fa16b718620b5e133f identical before/after v29 (v29_apply_log.json)",
+  "pbr_material_maps": "GLB images include mattress_fabric_v29 + mattress_normal_v29 + mattress_rough_v29, mattress_side_v29 + side normal/rough v29, piping_braid_v29 + piping_normal_v29, frame/slat/crust v17 sets (parse_v29.log). AO maps (mattress_ao_v29, mattress_side_ao_v29, piping_ao_v29) multiply in Blender materials; not separate occlusionTextures in GLB",
+  "destruction_door_push": "Destruction: 83 separate mesh nodes each with physics extras {part, mass, health, breakable, destruction} (parse_v29.log: mesh nodes missing war/physics extras: []). Door-push: N/A, bed has no door/hinge; motion is mattress press + frame micro-flex",
+  "licensed_sounds": "sounds/SOUNDS.md: 3 CC0 Freesound files (bed_frame_creak_cc0.mp3, bed_creak_press_cc0.mp3, bed_springs_cc0.mp3) with source URLs and Openverse cc0 licence evidence 2026-12-03; older non-cc0 mp3 files in folder must not ship",
+  "closeup_side_by_side": "previews/comparison_v29.png (photo_main vs hero vs mattress_closeup vs side) and previews/mattress_closeup.png inspected: irregular grey grime, weave dirt, speckle; no regular oval blotches",
+  "file_hashes": {
+   "bed.glb": "63589f7130879bd374f869ab373d04221608763d6f2dbe7f6ce436d161d6c12e",
+   "bed.blend": "a5a74d5a7f88e94fc5bc250b40e2111ba62d96fa664c8ef544b6ac4848e295b8"
+  },
+  "distinct_design_count": "1 distinct design (this bed); file/version counts not counted as designs"
+ },
+ "github_upload_coordination": {
+  "status": "READY_FOR_UPLOAD_COORDINATION",
+  "target": "GitHub repository Go.com, folder '3D models/bed/' (per Bou 2026-12-05 instruction: ready designs uploaded in new folder '3D models', each element in its own folder)",
+  "upload_by": "Coordinator B / main agent (this repair agent does not upload)",
+  "files": [
+   "bed.glb",
+   "bed.blend",
+   "bed_report.json",
+   "previews/hero.png",
+   "previews/side.png",
+   "previews/mattress_closeup.png",
+   "previews/comparison_v29.png",
+   "sounds/bed_frame_creak_cc0.mp3",
+   "sounds/bed_creak_press_cc0.mp3",
+   "sounds/bed_springs_cc0.mp3",
+   "sounds/SOUNDS.md"
+  ],
+  "gate_basis": "All gates pass (gate 1 PASS_WITH_NOTE width +2.18% rust-crust geometry); evidence in evidence_ledger"
+ }
+}
