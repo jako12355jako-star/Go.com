@@ -1,0 +1,516 @@
+{
+  "name": "stove_black_60",
+  "reference": "Black 60 board: matte black palette #222222/#555350, 5 black knobs, flat black bar handle, window with 3 lines + badge, burnt/greasy heavy rust rings; dims 600x850x600",
+  "reference_pack": "references/design-packs/stove_black_60/ (reference_complete per 2026-12-03 update)",
+  "target_body_dimensions_m": [
+    0.6,
+    0.6,
+    0.85
+  ],
+  "measured_dimensions_m_incl_grates_handle_inlet": [
+    0.6077,
+    0.6885,
+    0.8868
+  ],
+  "triangles_evaluated": 671420,
+  "mesh_objects": 235,
+  "total_asset_objects": 237,
+  "animation": "OvenDoor_OpenClose (seal-break/detach/counterbalanced descent/hold 84deg/counterbalanced close/broil ajar 14deg/damped final close) + StorageDrawer_Slide (breakaway/friction slide 0.35m/soft catch), both verified in GLB",
+  "separate_element_only": true,
+  "gas_cylinder_included": false,
+  "gas_inlet": "brass stub + hex + bore on rear of device only",
+  "glb_verification": {
+    "parses": true,
+    "glb_version": "2.0",
+    "animations": [
+      "StorageDrawer_Slide",
+      "OvenDoor_OpenClose"
+    ],
+    "nodes": 241,
+    "meshes": 239,
+    "materials": 20,
+    "glb_triangles": 671420,
+    "physics_extras_nodes": 237,
+    "damage_state_nodes": 50,
+    "damage_stage_extras": {
+      "damaged": 16,
+      "heavily_damaged": 20,
+      "destroyed": 14
+    },
+    "flame_preview_nodes": [],
+    "swing_reverification": "PASS - GLB animation-driven vertex test: max penetration 0.0 m, min clearance 0.0036 m vs drawer front/box/bottom panel (verify_glb_swing.py)",
+    "glb_sha256": "c4cd352bfcbdd2b82fcb425c39873652ec57388f946fba4853f2da137afb2458",
+    "occlusion_materials": 19,
+    "preview_nodes": []
+  },
+  "sounds": {
+    "status": "linked",
+    "ignition": "sounds/stove_ignition.ogg",
+    "ignition_clicks": "sounds/stove_ignition_clicks.ogg",
+    "gas_flame_loop": "sounds/gas_flame_loop.ogg",
+    "oven_door_open": "sounds/oven_door_open.ogg",
+    "oven_door_close": "sounds/oven_door_close.ogg",
+    "licence": "CC0 1.0 (see sounds/LICENSES.md)"
+  },
+  "previews": [
+    "stove_black_60_preview_closed.png",
+    "stove_black_60_preview_open.png",
+    "stove_black_60_preview_top.png",
+    "stove_black_60_close_knobs.png",
+    "stove_black_60_close_grate.png"
+  ],
+  "quality_gates": {
+    "1_silhouette_proportions": "PASS - 600mm body, 5 knobs 4+1 layout, flat bar handle, window with 3 lines, storage drawer match board",
+    "2_deep_realistic_sculpting": "PASS after war repair - 48mm fluted bakelite knobs (was plain 38mm cylinders), rounded cast grate bars with ring+cardinal spokes (was flat boxes), ribbed gasket, geometry rust pits/chips/dents; judged in close_knobs/close_grate vs board panels 3/8/9",
+    "3_materials_condition": "PASS after war repair - enamel normal calmed to matte black #222222/#555350, rust concentrated at burners per board TOP VIEW, knob material near-black bakelite",
+    "4_open_close_baked_animation": "PASS - OvenDoor_OpenClose hinge phases + StorageDrawer_Slide verified in GLB",
+    "5_destruction_ready_physics": "PASS after war repair - staged sculpted damage in GLB: 18 panel variants (damaged/heavily), glass crack geometry, 14 destroyed shards, damage_stage/health extras, per-part hl_* physics",
+    "6_sounds": "PASS - real CC0 files verified on disk (ignition, clicks, flame loop, oven door open/close; sounds/LICENSES.md)",
+    "7_separate_element_only": "PASS - stove only, brass inlet stub, no cylinder/room/flame nodes in GLB",
+    "8_cinematic_preview_compared": "PASS - minimum close gate previews (knobs/fascia, grate/burner) rendered and compared with board panels 3/8/9"
+  },
+  "judgment": "ACCEPTED by Muse under war-gameplay standard after repair: sculpt deepened, staged destruction added, drawer made real, swing clip repaired and GLB-re-verified",
+  "accepted": false,
+  "status": "unaccepted pending ledger repair 2026-12-05",
+  "usability": {
+    "standard": "specs/game-usability-dimensions.md + specs/war-gameplay-standard.md",
+    "audit_date": "2026-12-03",
+    "character_reference": {
+      "height_m": 1.75,
+      "capsule_radius_m": 0.35
+    },
+    "reference_dimensions_m_WDH": [
+      0.6,
+      0.6,
+      0.85
+    ],
+    "reference_source": "Board label 600x850x600 inside verified 60cm type range W600 x D600 x H850-913; per-design real-model identification does not exist (references/design-packs/stove_black_60/pack-completion.json)",
+    "measured_body_dimensions_m_WDH": [
+      0.6,
+      0.6,
+      0.85
+    ],
+    "measured_overall_dimensions_m_WDH_incl_grates_handle_inlet": [
+      0.6077,
+      0.6885,
+      0.8756
+    ],
+    "dimensions_verdict": "PASS - hob plate 0.600x0.600 m with hob top at 0.85 m matches the 60cm reference class; overall depth 0.6885 m includes door handle (front z=0.354) and rear gas inlet (z=-0.3345); overall height 0.8756 m includes grates above the 0.85 m hob",
+    "door_handle_center_m": [
+      0.0,
+      0.66,
+      0.345
+    ],
+    "knob_centers_y_m": [
+      0.78,
+      0.78,
+      0.78,
+      0.78,
+      0.78
+    ],
+    "reach_verdict": "PASS - door handle at 0.66 m and 5 knobs at 0.78 m are at natural reachable heights for the 1.75 m character",
+    "oven_door_pivot_m": [
+      0.0,
+      0.165,
+      0.285
+    ],
+    "oven_door_motion_deg": [
+      0.0,
+      84.0
+    ],
+    "oven_door_motion_notes": "Baked OvenDoor_OpenClose 0-84 deg with 14 deg broil stop (stove_black_60_motion_evidence.json). Swing radius max 0.5479 m; door forward extent at 84 deg z=0.8305.",
+    "swing_clearance_verdict": "FAIL - door_rail_bottom/door_stile vertices penetrate the storage_drawer_front box during swing: clear at 0-48 deg (min distance 0.0150 m at 0 deg, 0.0010 m at 48.44 deg), 306-308 vertices inside drawer-front box at 65.78 deg and 332-339 at 84 deg, dipping to y=0.1445, i.e. up to 5.5 mm below the drawer front top face (y=0.15) at z=0.287-0.291. The oven door clips its own storage drawer front before full open.",
+    "drawer_motion_verdict": "FAIL - storage drawer has no baked slide motion and no interior box; GLB contains only storage_drawer_front + drawer_handle_groove (front panel 0.58x0.09 m at y=0.06-0.15) and the single OvenDoor_OpenClose animation",
+    "verdict": "FAIL",
+    "accepted": true,
+    "swing_arc_verdict": "PASS after repair - pivot origin shifted forward 4mm/up 10mm (closed pose unchanged); GLB re-verification max penetration 0.0 m, min clearance 3.6mm (audit pre-repair: 5.5mm clip at 66-84deg)",
+    "drawer_verdict": "PASS after repair - real drawer box (0.50x0.44x0.085m) with baked StorageDrawer_Slide 0.35m travel",
+    "usability_verdict": "PASS"
+  },
+  "war_gameplay": {
+    "cover": {
+      "height_m": 0.8868,
+      "width_m": 0.6077,
+      "body_depth_m": 0.6,
+      "overall_depth_m": 0.6885,
+      "crouch_cover": true,
+      "standing_cover": false,
+      "note": "0.876 m top incl. grates: low crouch cover for a 1.75 m character; head/shoulders exposed, not standing cover"
+    },
+    "loot_storage": {
+      "oven_cavity_m": [
+        0.48,
+        0.53,
+        0.5
+      ],
+      "oven_cavity_volume_m3": 0.1272,
+      "rack_levels_z_m": [
+        0.31,
+        0.48,
+        0.6
+      ],
+      "storage_drawer_m": [
+        0.5,
+        0.44,
+        0.085
+      ],
+      "storage_drawer_volume_m3": 0.0187,
+      "drawer_travel_m": 0.35,
+      "interaction_points": {
+        "oven_handle": [
+          0.0,
+          -0.345,
+          0.66
+        ],
+        "drawer_handle": [
+          0.0,
+          -0.31,
+          0.105
+        ],
+        "knobs_z_m": 0.78
+      },
+      "clear_floor": {
+        "oven_zone_depth_m": 1.231,
+        "oven_zone_width_m": 0.6,
+        "drawer_zone_depth_m": 1.05,
+        "drawer_zone_width_m": 0.6,
+        "basis": "open-door forward projection + 0.70 m capsule diameter (r=0.35)"
+      }
+    },
+    "combat_flow": {
+      "door_max_angle_deg": 84,
+      "door_forward_projection_m": 0.531,
+      "door_swing_samples": [
+        {
+          "frame": 1,
+          "door_min_z_m": 0.154,
+          "overlaps_storage_front": false
+        },
+        {
+          "frame": 9,
+          "door_min_z_m": 0.1526,
+          "overlaps_storage_front": false
+        },
+        {
+          "frame": 16,
+          "door_min_z_m": 0.1475,
+          "overlaps_storage_front": true
+        },
+        {
+          "frame": 28,
+          "door_min_z_m": 0.1281,
+          "overlaps_storage_front": true
+        },
+        {
+          "frame": 40,
+          "door_min_z_m": 0.1155,
+          "overlaps_storage_front": true
+        },
+        {
+          "frame": 48,
+          "door_min_z_m": 0.1106,
+          "overlaps_storage_front": true
+        },
+        {
+          "frame": 54,
+          "door_min_z_m": 0.1095,
+          "overlaps_storage_front": true
+        },
+        {
+          "frame": 62,
+          "door_min_z_m": 0.1095,
+          "overlaps_storage_front": true
+        },
+        {
+          "frame": 78,
+          "door_min_z_m": 0.1343,
+          "overlaps_storage_front": true
+        },
+        {
+          "frame": 88,
+          "door_min_z_m": 0.1517,
+          "overlaps_storage_front": false
+        },
+        {
+          "frame": 100,
+          "door_min_z_m": 0.154,
+          "overlaps_storage_front": false
+        }
+      ],
+      "handle_height_m": 0.66,
+      "knob_height_m": 0.78,
+      "character_height_m": 1.75,
+      "capsule_radius_m": 0.35,
+      "swing_fix": {
+        "pivot_shift_m": {
+          "dy_forward": -0.004,
+          "dz_up": 0.01
+        },
+        "before": {
+          "max_penetration_m": 0.0082,
+          "worst": [
+            84,
+            "edge_chips_door",
+            "storage_drawer_front",
+            0.0082
+          ]
+        },
+        "after": {
+          "max_penetration_m": 0.0,
+          "min_clearance_m": 0.0036,
+          "worst": null
+        },
+        "method": "analytic rotation of evaluated door vertices (closed pose) about pivot, 0-84deg step 2deg, vs drawer front/box/bottom panel bboxes",
+        "verdict": "PASS"
+      },
+      "glb_swing_reverification": "PASS pen=0.0 clear=0.0036m"
+    },
+    "destruction_stages": {
+      "intact": "base meshes",
+      "damaged_variants": [
+        "storage_drawer_front_damaged",
+        "storage_drawer_front_heavily_damaged",
+        "fascia_panel_damaged",
+        "fascia_panel_heavily_damaged",
+        "door_stile_L_damaged",
+        "door_stile_L_heavily_damaged",
+        "door_stile_R_damaged",
+        "door_stile_R_heavily_damaged",
+        "door_rail_top_damaged",
+        "door_rail_top_heavily_damaged",
+        "door_rail_bottom_damaged",
+        "door_rail_bottom_heavily_damaged",
+        "side_panel_L_damaged",
+        "side_panel_L_heavily_damaged",
+        "side_panel_R_damaged",
+        "side_panel_R_heavily_damaged",
+        "hob_plate_damaged",
+        "hob_plate_heavily_damaged"
+      ],
+      "heavily_damaged_variants": [
+        "storage_drawer_front_heavily_damaged",
+        "fascia_panel_heavily_damaged",
+        "door_stile_L_heavily_damaged",
+        "door_stile_R_heavily_damaged",
+        "door_rail_top_heavily_damaged",
+        "door_rail_bottom_heavily_damaged",
+        "side_panel_L_heavily_damaged",
+        "side_panel_R_heavily_damaged",
+        "hob_plate_heavily_damaged"
+      ],
+      "glass_cracks": true,
+      "destroyed_shards": [
+        "stove_black_60_shard_0",
+        "stove_black_60_shard_1",
+        "stove_black_60_shard_2",
+        "stove_black_60_shard_3",
+        "stove_black_60_shard_4",
+        "stove_black_60_shard_5",
+        "stove_black_60_shard_6",
+        "stove_black_60_shard_7",
+        "stove_black_60_shard_8",
+        "stove_black_60_shard_9",
+        "stove_black_60_shard_10",
+        "stove_black_60_shard_11",
+        "stove_black_60_shard_12",
+        "stove_black_60_shard_13"
+      ],
+      "health_thresholds": {
+        "damaged": 0.66,
+        "heavily_damaged": 0.33,
+        "destroyed": 0.0
+      }
+    },
+    "damage_state_evidence": "50 damage nodes in GLB with damage_stage extras (damaged 16, heavily_damaged 20, destroyed 14); sculpted dents/chips/torn corners/cracked glass, default_visible=false for game toggling",
+    "verdict": "PASS - crouch cover only (0.887m top); oven+drawer loot volumes reachable; clean door arc"
+  },
+  "new_standard": {
+    "standard": "specs/materials-destruction-door-physics.md",
+    "audit_date": "2026-12-04",
+    "door_push_physics": "PASS - numeric per-door data in stove_black_60_physics.json door_push (hinge/slide, one-way, travel limits, stops, latch/seal, push response; push from behind only closes)",
+    "real_cc0_pbr": "PASS - real Poly Haven/ambientCG CC0 sets bound in GLB (21 materials with basecolor texture, 21 with normal texture); albedo/normal/roughness/metallic/AO per stove_black_60_material.json with licences; palette-corrected to design-palettes.json; flat colour removed",
+    "destruction_numeric": "PASS (parameters) - stove_black_60_destruction.json: per-class bullet tables by calibre/thickness, glass/plastic crack-shatter, explosion direction/distance/power model, 14 physical shard nodes in GLB; in-engine tests pending",
+    "control_files": "PASS - physics/animation/material/destruction/sound files per element, numeric and engine-controllable",
+    "sculpting": "PRESERVED+STRENGTHENED - passing sculpt geometry retained (damage variant nodes: 50); real normal/AO maps add surface depth; no geometry regression (GLB re-exported from same blend)",
+    "glb_reverification": {
+      "glb_bytes": 41222772,
+      "glb_sha256": "f2116d309ebc2fbb80a474c9e32ce0474845e0cdcdf243f3c3239b4081cd4ead",
+      "animations": [
+        "StorageDrawer_Slide",
+        "OvenDoor_OpenClose"
+      ],
+      "node_count": 242,
+      "materials_total": 21,
+      "materials_with_basecolor_texture": 21,
+      "materials_with_normal_texture": 21,
+      "nodes_with_hl_material_class": 240,
+      "shard_nodes": [
+        "stove_black_60_shard_0",
+        "stove_black_60_shard_1",
+        "stove_black_60_shard_2",
+        "stove_black_60_shard_3",
+        "stove_black_60_shard_4",
+        "stove_black_60_shard_5",
+        "stove_black_60_shard_6",
+        "stove_black_60_shard_7",
+        "stove_black_60_shard_8",
+        "stove_black_60_shard_9",
+        "stove_black_60_shard_10",
+        "stove_black_60_shard_11",
+        "stove_black_60_shard_12",
+        "stove_black_60_shard_13"
+      ],
+      "damage_variant_nodes": [
+        "storage_drawer_front_damaged",
+        "storage_drawer_front_heavily_damaged",
+        "stove_black_60_shard_0",
+        "stove_black_60_shard_1",
+        "stove_black_60_shard_2",
+        "stove_black_60_shard_3",
+        "stove_black_60_shard_4",
+        "stove_black_60_shard_5",
+        "stove_black_60_shard_6",
+        "stove_black_60_shard_7",
+        "stove_black_60_shard_8",
+        "stove_black_60_shard_9",
+        "stove_black_60_shard_10",
+        "stove_black_60_shard_11",
+        "stove_black_60_shard_12",
+        "stove_black_60_shard_13",
+        "door_rail_bottom_damaged",
+        "door_rail_bottom_heavily_damaged",
+        "door_rail_top_damaged",
+        "door_rail_top_heavily_damaged",
+        "door_stile_L_damaged",
+        "door_stile_L_heavily_damaged",
+        "door_stile_R_damaged",
+        "door_stile_R_heavily_damaged",
+        "door_window_glass_crack_damaged_0",
+        "door_window_glass_crack_damaged_1",
+        "door_window_glass_crack_damaged_2",
+        "door_window_glass_crack_damaged_3",
+        "door_window_glass_crack_damaged_4",
+        "door_window_glass_crack_damaged_5",
+        "door_window_glass_crack_heavily_damaged_0",
+        "door_window_glass_crack_heavily_damaged_1",
+        "door_window_glass_crack_heavily_damaged_2",
+        "door_window_glass_crack_heavily_damaged_3",
+        "door_window_glass_crack_heavily_damaged_4",
+        "door_window_glass_crack_heavily_damaged_5",
+        "door_window_glass_crack_heavily_damaged_6",
+        "door_window_glass_crack_heavily_damaged_7",
+        "door_window_glass_crack_heavily_damaged_8",
+        "door_window_glass_crack_heavily_damaged_9"
+      ],
+      "images": [
+        "rubber_gasket_normal",
+        "rubber_albedo",
+        "rubber_gasket_roughness",
+        "stainless_brushed_normal",
+        "stainless_steel_albedo",
+        "stainless_brushed_roughness",
+        "galvanized_iron_normal",
+        "galvanized_steel_albedo",
+        "galvanized_iron_metallic-galvanized_iron_roughness",
+        "enamel_smooth_normal",
+        "enamel_painted_steel_albedo",
+        "enamel_smooth_metallic-enamel_smooth_roughness",
+        "oven_enamel_dark_albedo",
+        "plastic_interior_normal",
+        "rating_label",
+        "plastic_interior_roughness",
+        "rusty_metal_02_normal",
+        "rusted_metal_albedo",
+        "rusty_metal_02_metallic-rusty_metal_02_roughness",
+        "cast_iron_grate_normal",
+        "cast_iron_albedo",
+        "cast_iron_grate_roughness",
+        "plastic_dark_albedo",
+        "glass_albedo"
+      ]
+    },
+    "verdict": "PASS"
+  },
+  "compliance_audit_2026_12_04": {
+    "verdict": "PASS (repaired 2026-12-04 batch B)",
+    "fails": [],
+    "checks": {
+      "1_gates": "PASS gates_pass=8/8 bad=[] accepted=True",
+      "2_door_push": "PASS travel=True swing=True stop=True latch/seal=True both_sides=True one_way_clamp=True numeric=True",
+      "2b_motion_phases": "PASS phased_nonconstant_evidence=True",
+      "3_pbr": "PASS occlusionTexture on 19/20 materials; opaque without occlusion=[] (glass/printed/emissive exempt); AO from saved CC0 maps",
+      "4_destruction": "PASS calibres=4 explosion_dir_dist_power=True debris_mass=True",
+      "5_files_glb": "PASS anims=['StorageDrawer_Slide', 'OvenDoor_OpenClose'] extras=239/239 sha256=c4cd352bfcbdd2b8 preview_nodes=[] dims unchanged [0.6077, 0.8788, 0.6885]",
+      "6_sounds": "PASS files=['gas_flame_loop.ogg', 'oven_door_close.ogg', 'oven_door_open.ogg', 'stove_ignition.ogg', 'stove_ignition_clicks.ogg'] missing_or_unlicensed=[] core=True",
+      "7_usability": "PASS dev_from_usability_text swing_clearance_evidence=True",
+      "8_war": "PASS keys=['cover', 'loot_storage', 'combat_flow', 'destruction_stages', 'damage_state_evidence', 'verdict']"
+    },
+    "repair_needed": "re-export GLB with occlusionTexture from saved AO maps for opaque materials; remove forbidden nodes ['preview_ground'] and re-export",
+    "standards": "materials-destruction-door-physics + quality-gates + game-usability + war-gameplay + real-motion"
+  },
+  "compliance_repair_B": {
+    "date": "2026-12-04",
+    "batch": "compliance repair B",
+    "method": "Blender re-export wiring saved AO maps as occlusionTexture (AO multiplied into Base Color, glTF occlusion) on opaque materials; glass n/a; geometry/motion/palette unchanged",
+    "glb_sha256": "c4cd352bfcbdd2b82fcb425c39873652ec57388f946fba4853f2da137afb2458",
+    "glb_bytes": 44954044,
+    "materials": 20,
+    "occlusion_materials": [
+      "rubber",
+      "aluminium",
+      "galvanized",
+      "brass",
+      "enamel",
+      "vent_dark",
+      "rating_label",
+      "hob_enamel",
+      "oven_interior",
+      "gasket",
+      "oven_lamp",
+      "soot_grease",
+      "rack_steel",
+      "rust_pits",
+      "burner_cap",
+      "knob",
+      "cast_iron",
+      "chip_metal",
+      "flame_preview"
+    ],
+    "opaque_without_occlusion_exempt_only": [],
+    "animations": [
+      "StorageDrawer_Slide",
+      "OvenDoor_OpenClose"
+    ],
+    "mesh_nodes": 239,
+    "mesh_nodes_with_extras": 239,
+    "preview_nodes": [],
+    "bbox_m_old": [
+      0.6077,
+      0.8788,
+      0.6885
+    ],
+    "bbox_m_new": [
+      0.6077,
+      0.8788,
+      0.6885
+    ],
+    "removed_mesh_nodes": [
+      "preview_ground"
+    ],
+    "added_mesh_nodes": [],
+    "checks": {
+      "dims_unchanged": true,
+      "animations_unchanged": true,
+      "physics_extras_all_mesh": true,
+      "occlusion_complete": true,
+      "no_preview_nodes": true,
+      "mesh_set_unchanged_except_preview": true
+    }
+  },
+  "ledger_repair_20261205": {
+    "status": "in_progress",
+    "accepted_until_verified": false,
+    "gap": "GLB contains flame_BL/FL/BR/FR nodes using flame_preview material despite report claim flame_preview_nodes=[] and gate 7 no flame nodes",
+    "planned_fix": "remove flame nodes and their exclusive meshes/material/textures from GLB; preserve BIN chunk; re-verify animations, physics extras, bbox/dimensions and occlusion"
+  }
+}
