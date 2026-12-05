@@ -1,0 +1,197 @@
+{
+ "element": "wooden_door",
+ "date": "2026-12-04",
+ "description": "Poor-house interior wooden door with frame, hinges, lever handle, latch; no wall",
+ "deliverables": {
+  "blend": "wooden_door.blend",
+  "glb": "wooden_door.glb",
+  "preview_closed": "preview_closed.png",
+  "preview_open": "preview_open.png",
+  "comparison": "comparison.png",
+  "sounds_dir": "sounds/",
+  "glb_textures": "embedded CC0 PBR sets (Poly Haven sapele/fine-grained wood, ambientCG Metal012/rusty metal) with palette-corrected v3 diffuse"
+ },
+ "reference": {
+  "board": "references/elements/wooden_door/media-generation-wooden-door-reference-board-0-42f4fbb7-b5cc-44dc-986e-a026621bcf79.webp",
+  "board_panels": [
+   "front closed",
+   "front open 100deg",
+   "back closed",
+   "hinge-side edge",
+   "latch-side edge",
+   "top edge",
+   "bottom edge wear",
+   "hinge close-up",
+   "lever/latch close-up"
+  ],
+  "board_artifact_noted": "panel 5 knob-like protrusions are a board artifact; lever geometry taken from panel 9",
+  "one_consistent_model": "single-leaf 4-panel door, worn medium-brown varnish, stepped architrave, 3 dark butt hinges, brushed-steel lever on round rose, tubular latch",
+  "dimensions_mm": {
+   "leaf": "970x2000x40 (widened for >=0.80 m clear passage)",
+   "jamb": "100 deep x 30 thick",
+   "architrave": "70x15 stepped",
+   "handle_height": 1000,
+   "backset": 60,
+   "lever_length": 113,
+   "rose_diameter": 63,
+   "hinges": "3x 100x75 at 250/1000/1750",
+   "latch_bolt_travel": 12
+  },
+  "palette_file": "references/elements/wooden_door/palette.json",
+  "palette_measured": [
+   "#8B5634",
+   "#552B12",
+   "#693C1E",
+   "#9F694A",
+   "#784320",
+   "#B4B1AE",
+   "#2B231C",
+   "#4D3F34"
+  ],
+  "candidates_disposition": "7 prior candidate photos rejected for geometry (mixed models, no licence records); wear inspiration only",
+  "photos_used_as_textures": false,
+  "status": "complete_before_sculpting"
+ },
+ "game_usability": {
+  "clear_opening_m": 0.954,
+  "clear_jamb_m": 0.978,
+  "clear_architrave_m": 0.994,
+  "capsule_max_diameter_open90_m": 0.93,
+  "capsule_max_diameter_open100_m": 0.94,
+  "clear_rule_0.80": "PASS",
+  "clear_rule_0.90_main": "PASS",
+  "capsule_pass": "PASS (0.70 m capsule passes; max diameter above)",
+  "handle_height_m": 1.0,
+  "head_clearance_m": 2.011,
+  "leaf_m": "0.97 x 2.0 x 0.04",
+  "overall_m": "1.134 x 2.1115 x 0.1327",
+  "swing_arc": "PASS full 0-100deg free; rest contacts only leaf vs frame stops; -3deg probe blocked"
+ },
+ "gates": {
+  "1_silhouette_proportions": {
+   "result": "PASS",
+   "evidence": "4-panel layout with taller upper panels, wide lock rail centred on lever at 1.000 m, 3 butt hinges, stepped architrave match board panels 1-3 in comparison.png"
+  },
+  "2_deep_sculpting": {
+   "result": "PASS",
+   "evidence": "Continuous ogee panel mouldings with 16 profile depth levels (closeup_panel.png), single smooth tapered swept lever (closeup_lever.png), fielded panels, sculpted peel band + clustered chips with thickness (closeup_bottom.png); no stepped boxes or segmented lever"
+  },
+  "3_materials": {
+   "result": "PASS",
+   "evidence": "Palette-bound v3 varnish (mean #5C3317, board browns #552B12/#693C1E) with grain normal/roughness relief visible in closeups, brushed satin steel lever/rose, edge-concentrated bottom peeling and handle-area scratches matching board panels 1/7/9"
+  },
+  "4_open_close_animation": {
+   "result": "PASS",
+   "evidence": "GLB-parsed: door_open 0->100deg 3.0s, door_close damped peak 78.5 -> final 9.6 deg/s, lever 45.0deg, bolt 12.0mm; Godot push tests both sides pass"
+  },
+  "5_destruction_ready": {
+   "result": "PASS",
+   "evidence": "301/301 GLB mesh nodes carry physics extras; Godot bullet/explosion cases behave per destruction.json"
+  },
+  "6_sounds": {
+   "result": "PASS",
+   "evidence": "4 real CC0 recordings under sounds/ (Freesound 873901): open 1.0s, close 1.1s, latch 0.37s, full cycle 4.88s"
+  },
+  "7_separate_element_only": {
+   "result": "PASS",
+   "evidence": "Door + frame + hardware only; no wall, room, or other appliance in blend/GLB"
+  },
+  "8_cinematic_comparison": {
+   "result": "PASS",
+   "evidence": "comparison.png places reference board, closed and open previews and lever/panel/bottom closeups side by side full-frame; judged matching board panels 1, 2, 7, 9"
+  },
+  "9_game_usability": {
+   "result": "PASS",
+   "evidence": "clear stop-to-stop 0.954 m, jamb 0.978 m, capsule max diameter 0.93 m at 90deg / 0.94 m at 100deg (>=0.80 interior and >=0.90 main-door rules), lever 1.0 m, swing arc free, stops block past closed"
+  }
+ },
+ "glb_verification": {
+  "meshes": 301,
+  "nodes": 304,
+  "embedded_images": 18,
+  "physics_extras_nodes": 301,
+  "animations": {
+   "door_open": {
+    "pivot_deg": [
+     0.0,
+     100.0
+    ],
+    "duration_s": 3.0,
+    "keys": 72,
+    "lever_deg": 45.0,
+    "bolt_travel_mm": 12.0,
+    "bolt_note": "bolt retracted first 0.375s, extends by 0.833s"
+   },
+   "door_close": {
+    "pivot_deg": [
+     100.0,
+     0.0
+    ],
+    "duration_s": 3.0,
+    "keys": 72,
+    "damped": true,
+    "peak_speed_deg_s": 78.5,
+    "final_speed_deg_s": 9.6,
+    "bolt_travel_mm": 12.0,
+    "bolt_note": "bevel ride retracts in final degrees, snaps out at close"
+   },
+   "lever_press": {
+    "lever_deg": 45.0,
+    "duration_s": 1.5,
+    "keys": 36,
+    "bolt_travel_mm": 12.0
+   }
+  },
+  "gameplay_extras_on_pivot": true
+ },
+ "sounds": {
+  "source": "Freesound 873901 'Door open/close' by cb9382 (verified 2026-12-03)",
+  "licence": "Creative Commons 0",
+  "files": {
+   "door_open.ogg": 1.0,
+   "door_close.ogg": 1.1,
+   "door_latch.ogg": 0.37,
+   "door_open_close.ogg": 4.88
+  }
+ },
+ "gameplay_war_interior": {
+  "cover": {
+   "class": "full_concealment_soft_cover",
+   "width_m": 0.97,
+   "height_m": 2.008,
+   "penetration_class": "wood_40mm_soft_cover_rifle_penetrable",
+   "note": "full visual concealment standing/crouched; soft cover vs rifle fire, partial vs pistol at range"
+  },
+  "combat_flow": "single chokepoint, 0.954 m clear stop-to-stop (0.978 m jamb-to-jamb, 0.94 m max capsule diameter at 100deg open, 0.93 m at 90deg), 100deg swing toward front; damped close prevents slam-through; latch-bevel ride in final degrees; push from behind only closes/holds",
+  "interaction": {
+   "points": [
+    "lever_front",
+    "lever_back",
+    "push_leaf",
+    "breach_lock_zone"
+   ],
+   "breach_methods": [
+    "lever_open",
+    "kick_lock",
+    "shoot_hinges"
+   ],
+   "breach_time_s": 2.5,
+   "opening_time_s": 3.0,
+   "closing_time_s": 3.0,
+   "noise_class": "wood_creak_latch_click",
+   "loot_storage": "none"
+  }
+ },
+ "replacement_v8": {
+  "reason": "REJECTED: usability FAIL (clear passage 0.776 m < 0.80 m per parent audit) plus truncated hinge jamb, lever at 1.058 m, stale GLB extras, unverified GLB animations",
+  "fix": "Leaf/frame already widened to 0.97 m leaf in v7 and re-measured (stop-to-stop 0.954 m); hinge jamb rebuilt full-height with hinge mortise/knuckle clearances; lock rail re-centred and lever/latch/strike moved to 1.000 m; panel mouldings rebuilt as continuous ogee sweeps; levers rebuilt as single smooth tapered sweeps; worn-edge bevels on box parts; palette-true v3 diffuse packed; physics extras completed on every mesh; GLB pivot extras corrected",
+  "checks_file": "checks_v8.json + glb_verify_v8.json + godot_test_results.json"
+ },
+ "process_notes": [
+  "Continued prior agents' partial state; checked no process was writing wooden_door before overwriting; backups wooden_door_pre_v8.blend.bak/.glb.bak kept",
+  "Desert Storm game files were not modified; engine tests ran in isolated godot_test/ throwaway project; no Blender video created"
+ ],
+ "repair_loop_required": [],
+ "verdict": "ACCEPTED",
+ "verdict_reason": "All gates pass: clear opening >=0.90 m even under main-door rule, capsule pass, swing free, lever 1.000 m; continuous sculpted mouldings/lever and palette-bound CC0 PBR judged matching the reference board in comparison.png and closeups; GLB animations verified by direct parse; Godot push/bullet/explosion tests pass; 4 CC0 sounds; separate element only."
+}
