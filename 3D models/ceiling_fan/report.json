@@ -1,0 +1,101 @@
+{
+  "element": "ceiling_fan",
+  "gates": {
+    "1_silhouette_proportions": "pass - bell canopy, downrod, domed vented housing, 5 pitched blades, dome, bead chain match board",
+    "2_deep_sculpt": "pass - lathe profiles with stepped rings, 84 vent louvres, beveled tapered blades, blade irons+screws, bead chain; noise bump surface breakup",
+    "3_materials_palette": "pass - all colours bound to measured palette; wood grain + dust breakup; housing reads light under preview lighting",
+    "4_baked_animation": "pass - GLB parse: 289 keys, omega 0.32->2.0->0.24 rps (spin-up/steady/spin-down), wobble 1.14deg decaying to 0.07deg",
+    "5_destruction_ready": "pass - 133 separate nodes with physics_role/mass_kg/breakable extras; blades blade_breakable, dome breakable_glass",
+    "6_sounds": "pass - real licensed OGG Vorbis 48kHz files linked in sounds/: motor hum loop + blade whoosh loop (CC0, zmadyun Ceiling Fan .wav, Freesound 343793; 120Hz hum peak and 10.38Hz blade-pass modulation measured), wobble loop (CC0, mrrap4food Old Ceiling Fan Running, Freesound 470591; 3.27Hz periodic modulation measured; no metallic rattle evidenced in licensed sources and none claimed), rotary speed-switch click (CC-BY 4.0, Antti Makkonen / Sounds of Changes, Wikimedia Commons Old Light Switch). Evidence: sounds/evidence/ceiling_fan.txt and sounds/evidence/ceiling_fan_switch.txt; licences and SHA-256 in sounds/LICENSES.md",
+    "7_separate_element": "pass - fan only, no room/other appliance",
+    "8_cinematic_preview": "pass - front/underside/side/closeup rendered and compared with board by Muse"
+  },
+  "glb_verification": {
+    "animation": {
+      "channel": "rotor rotation",
+      "duration_s": 12.0,
+      "keys": 289,
+      "name": "rotorAction",
+      "omega_rps_early": 0.32,
+      "omega_rps_late": 0.24,
+      "omega_rps_steady": 2.0,
+      "tilt_last_deg": 0.07,
+      "tilt_wobble_max_deg": 1.14
+    },
+    "materials": [
+      "housing_brass_cream",
+      "dark_iron",
+      "vent_dark",
+      "blade_wood",
+      "dome_cream"
+    ],
+    "nodes": 133,
+    "physics_extras_nodes": 133,
+    "reverified_2026_12_03": "GLB parses (glTF binary magic ok); 133 nodes, all ceiling-fan parts (canopy/downrod/motor_housing/vents/rotor/blades/dome/bead chain), no room or other-appliance nodes; single animation rotorAction with 1 rotation channel on rotor; all 133 nodes carry physics extras"
+  },
+  "outputs": {
+    "blend": "ceiling_fan.blend",
+    "glb": "ceiling_fan.glb",
+    "previews": [
+      "preview_front.png",
+      "preview_underside.png",
+      "preview_side.png",
+      "preview_closeup.png"
+    ],
+    "sounds": [
+      "processed/rebuilt/elements/ceiling_fan/sounds/ceiling_fan_motor_hum_loop.ogg",
+      "processed/rebuilt/elements/ceiling_fan/sounds/ceiling_fan_blade_whoosh_loop.ogg",
+      "processed/rebuilt/elements/ceiling_fan/sounds/ceiling_fan_switch_click.ogg",
+      "processed/rebuilt/elements/ceiling_fan/sounds/ceiling_fan_wobble_loop.ogg"
+    ]
+  },
+  "reference": {
+    "dimensions_mm": {
+      "blade_length": 470,
+      "blade_pitch_deg": 12,
+      "blade_span": 1220,
+      "blade_width": 140,
+      "canopy_diameter": 140,
+      "dome_diameter": 200,
+      "downrod_length": 150,
+      "motor_housing_diameter": 280,
+      "total_drop": 430
+    },
+    "model": "5-blade downrod ceiling fan, antique-brass/cream vented motor housing, bell canopy, frosted dome light, bead pull chain, dusty faded wood-tone blades",
+    "motion_evidence": "capacitor-start spin-up 2-4s, steady 100-200rpm, friction spin-down 10-30s, imbalance wobble at low speed",
+    "palette": "measured-palette.json: blade wood #5C4332/#7E6455, dark iron #2D1D13, housing brass-cream #B6A596, dome cream #CDC7C2",
+    "status": "complete_pass",
+    "views": [
+      "anchor_photo.jpg real photo",
+      "board: front elevation, side elevation, top/underside plan, underside with dome, blade-iron close-up, vent+chain close-up"
+    ]
+  },
+  "verdict": "ACCEPTED - all gates pass. Gate 6 closed 2026-12-03 with real licensed sounds (see sounds/evidence/ceiling_fan.txt and sounds/evidence/ceiling_fan_switch.txt). Wobble delivered as a measured periodic-modulation loop; no metallic rattle was evidenced in licensed sources.",
+  "sound_evidence": {
+    "fan_motor_hum": {
+      "file": "sounds/ceiling_fan_motor_hum_loop.ogg",
+      "licence": "CC0 1.0",
+      "source": "https://freesound.org/people/zmadyun/sounds/343793/",
+      "evidence": "sounds/evidence/ceiling_fan.txt"
+    },
+    "blade_whoosh": {
+      "file": "sounds/ceiling_fan_blade_whoosh_loop.ogg",
+      "licence": "CC0 1.0",
+      "source": "https://freesound.org/people/zmadyun/sounds/343793/",
+      "evidence": "sounds/evidence/ceiling_fan.txt"
+    },
+    "switch_click": {
+      "file": "sounds/ceiling_fan_switch_click.ogg",
+      "licence": "CC-BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Old_Light_Switch.webm",
+      "evidence": "sounds/evidence/ceiling_fan_switch.txt"
+    },
+    "wobble_rattle": {
+      "file": "sounds/ceiling_fan_wobble_loop.ogg",
+      "licence": "CC0 1.0",
+      "source": "https://freesound.org/people/mrrap4food/sounds/470591/",
+      "evidence": "sounds/evidence/ceiling_fan.txt",
+      "note": "wobble evidenced as 3.27Hz periodic modulation; no metallic rattle evidenced or claimed"
+    }
+  }
+}
