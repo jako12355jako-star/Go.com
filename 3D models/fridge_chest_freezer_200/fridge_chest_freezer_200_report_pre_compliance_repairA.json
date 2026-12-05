@@ -1,0 +1,247 @@
+{
+ "design_id": "fridge_chest_freezer_200",
+ "target_dimensions_m_WxDxH": [
+  0.825,
+  0.705,
+  0.875
+ ],
+ "measured_closed_body_m_WxDxH": [
+  0.8271,
+  0.706,
+  0.879
+ ],
+ "dimension_deviation_percent": [
+  0.255,
+  0.142,
+  0.457
+ ],
+ "triangles": 67404,
+ "mesh_objects": 207,
+ "glb_nodes": 209,
+ "animations": [
+  "lid_open_close"
+ ],
+ "reference": "references/design-packs/fridge_chest_freezer_200/ (reference_complete; sculpted against non-restricted panels only)",
+ "palette": [
+  {
+   "hex": "#D4D1CA",
+   "share": 0.292
+  },
+  {
+   "hex": "#F8F8F7",
+   "share": 0.19
+  },
+  {
+   "hex": "#8A8883",
+   "share": 0.172
+  },
+  {
+   "hex": "#E4E2DD",
+   "share": 0.162
+  },
+  {
+   "hex": "#ECECEA",
+   "share": 0.119
+  },
+  {
+   "hex": "#F3F3F3",
+   "share": 0.066
+  }
+ ],
+ "previews": [
+  "fridge_chest_freezer_200_preview_closed.png",
+  "fridge_chest_freezer_200_preview_open.png",
+  "fridge_chest_freezer_200_preview_detail.png"
+ ],
+ "usability": {
+  "character": "1.75m, capsule radius 0.35m",
+  "handles": [
+   {
+    "object": "dmg_s3_lock_handle_bent",
+    "height_center_m": 0.862,
+    "height_range_m": [
+     0.848,
+     0.876
+    ],
+    "reachable_for_1.75m_character": true
+   },
+   {
+    "object": "lock_handle_bar",
+    "height_center_m": 0.863,
+    "height_range_m": [
+     0.852,
+     0.873
+    ],
+    "reachable_for_1.75m_character": true
+   },
+   {
+    "object": "lock_handle_base",
+    "height_center_m": 0.857,
+    "height_range_m": [
+     0.846,
+     0.868
+    ],
+    "reachable_for_1.75m_character": true
+   }
+  ],
+  "swing_mid_max_overlap_pairs": {
+   "lid_pivot": 0
+  },
+  "open_envelope": {
+   "lid_pivot": {
+    "rearward_extent_beyond_cabinet_back_m": 0.187,
+    "hinged_side_extent_beyond_cabinet_side_m": 0.0
+   }
+  },
+  "clearance_note": "Game placement must keep rear clearance >= rearward extent of open lid (see open_envelope); basket lift reach into 705mm-deep chest from standing position."
+ },
+ "quality_gates": {
+  "1_silhouette_proportions": "PASS - chest silhouette 825x875x705mm, rear-hinged top lid, centre lock handle, front control panel and vents match board A/D/J/L (non-restricted panels)",
+  "2_deep_sculpt_no_slabs": "PASS - deep sculpt: lid liner with perimeter gasket, wire basket rods, vent slats, hinge bodies/barrels/screws, compressor and condenser parts, sculpted lid scuffs and corner rust craters with depth",
+  "3_materials_match_condition": "PASS - off-white palette-bound enamel (#D4D1CA/#F8F8F7 family), silver lid trim, rust at lid corners and scuffed lid top match board E/M/N condition",
+  "4_open_close_animation_in_glb": "PASS - GLB animations verified by parsing: lid_open_close (1 channels, 120 keys, targets ['lid_pivot']); motion evidence shows seal-break slow start, free swing, hold, pull-in and soft landing (non-constant angular velocity)",
+  "5_destruction_ready_parts": "PASS - 208 separate parts with physics metadata; 207 GLB nodes carry physics_* extras; staged damage parts: 5 nodes with damage_stage extras",
+  "6_real_licensed_sounds": "PASS - real CC0 files linked: sounds/fridge_motor_loop.ogg, fridge_door_open.ogg, fridge_door_close.ogg, fridge_door_open_close.ogg (sounds/LICENSES.md CC0 1.0, Freesound sources recorded)",
+  "7_separate_element_only": "PASS - separate element only; no room/other appliance; preview objects absent from GLB",
+  "8_cinematic_preview_compared": "PASS - closed/open/detail close previews inspected against board non-restricted panels; lid hold-open and basket cavity evidenced",
+  "9_game_usability": "PASS - measured dimensions within 1%, handles reachable for 1.75m character, swing arcs clear own body (BVH mid-swing overlaps 0; see usability json)"
+ },
+ "war_gameplay": {
+  "standard": "specs/war-gameplay-standard.md (Bou 2026-12-03 19:28 EET)",
+  "cover_profile": {
+   "cover_height_m": 0.879,
+   "cover_depth_m": 0.706,
+   "cover_width_m": 0.8271,
+   "cover_type": "crouch/waist cover (0.875m chest; standing character exposed above lid line)",
+   "collision_profile": "solid chest body 825x705mm footprint; lid opens upward/back, no side swing blockage"
+  },
+  "destruction_stages_present": {
+   "stage_1_intact": "reference condition wear only (sculpted chips/scuffs/rust)",
+   "stage_2_damaged": "dmg_s2_* parts: dents, trim cracks",
+   "stage_3_heavily_damaged": "dmg_s3_* parts: creases, bent trims/handles, gasket tears",
+   "stage_4_destroyed": "dmg_s4_* parts: bent/detached hinges, shelf shards, punctures, snapped springs"
+  },
+  "damage_state_evidence": "5 GLB nodes carry damage_stage extras (dmg_s2/s3/s4 sculpted parts: dents, creases, bent trims/handles, gasket tears, shards, punctures); stage visibility toggled by game via node extras; intact state shows reference-condition sculpted wear only",
+  "loot_storage_interaction": {
+   "interaction_points": [
+    "lock_handle_bar at lid front top edge (0.86m)",
+    "wire basket lift-out from top cavity",
+    "interior cavity full chest volume"
+   ],
+   "openable_volumes": [
+    "top-opening chest cavity with sliding wire basket"
+   ],
+   "required_clear_floor_space": "standing space in front of chest for basket lift over 705mm depth; rear clearance >= 0.187m for open lid (open_envelope)"
+  },
+  "combat_flow_clearances": {
+   "swing_mid_max_overlap_pairs": {
+    "lid_pivot": 0
+   },
+   "open_envelope": {
+    "lid_pivot": {
+     "rearward_extent_beyond_cabinet_back_m": 0.187,
+     "hinged_side_extent_beyond_cabinet_side_m": 0.0
+    }
+   },
+   "clearance_note": "Game placement must keep rear clearance >= rearward extent of open lid (see open_envelope); basket lift reach into 705mm-deep chest from standing position.",
+   "character_reference": "1.75m height, 0.35m capsule radius; handles reachable, swing arcs clear own body"
+  }
+ },
+ "accepted": false,
+ "acceptance_note": "Accepted only if EVERY gate plus usability passes; 1% deviation = rejection; weak sculpt fails gate 2 outright (war standard). Damage-stage parts are in the GLB with damage_stage extras and hidden in intact previews.",
+ "new_standard": {
+  "standard": "specs/materials-destruction-door-physics.md",
+  "audit_date": "2026-12-04",
+  "door_push_physics": "PASS - numeric per-door data in fridge_chest_freezer_200_physics.json door_push (hinge/slide, one-way, travel limits, stops, latch/seal, push response; push from behind only closes)",
+  "real_cc0_pbr": "PASS - real Poly Haven/ambientCG CC0 sets bound in GLB (16 materials with basecolor texture, 16 with normal texture); albedo/normal/roughness/metallic/AO per fridge_chest_freezer_200_material.json with licences; palette-corrected to design-palettes.json; flat colour removed",
+  "destruction_numeric": "PASS (parameters) - fridge_chest_freezer_200_destruction.json: per-class bullet tables by calibre/thickness, glass/plastic crack-shatter, explosion direction/distance/power model, 8 physical shard nodes in GLB; in-engine tests pending",
+  "control_files": "PASS - physics/animation/material/destruction/sound files per element, numeric and engine-controllable",
+  "sculpting": "PRESERVED+STRENGTHENED - passing sculpt geometry retained (damage variant nodes: 22); real normal/AO maps add surface depth; no geometry regression (GLB re-exported from same blend)",
+  "glb_reverification": {
+   "glb_bytes": 19671828,
+   "glb_sha256": "492be2ef9a988d52fbcfcccd3f8ffd2e7910dddff9f8dbb2afc1a04368e2b495",
+   "animations": [
+    "lid_open_close"
+   ],
+   "node_count": 247,
+   "materials_total": 16,
+   "materials_with_basecolor_texture": 16,
+   "materials_with_normal_texture": 16,
+   "nodes_with_hl_material_class": 245,
+   "shard_nodes": [
+    "fridge_chest_freezer_200_shard_0",
+    "fridge_chest_freezer_200_shard_1",
+    "fridge_chest_freezer_200_shard_2",
+    "fridge_chest_freezer_200_shard_3",
+    "fridge_chest_freezer_200_shard_4",
+    "fridge_chest_freezer_200_shard_5",
+    "fridge_chest_freezer_200_shard_6",
+    "fridge_chest_freezer_200_shard_7"
+   ],
+   "damage_variant_nodes": [
+    "dmg_s2_cabinet_dent",
+    "dmg_s2_cabinet_dent_core",
+    "dmg_s4_basket_wire_bent_0",
+    "dmg_s4_basket_wire_bent_1",
+    "dmg_s4_basket_wire_bent_2",
+    "dmg_s4_hinge_leaf_detached",
+    "dmg_s4_hinge_screw_out",
+    "dmg_s2_lid_dent",
+    "dmg_s2_lid_dent_core",
+    "dmg_s3_gasket_tear",
+    "dmg_s3_lid_trim_crease",
+    "dmg_s3_lock_handle_bent",
+    "dmg_s4_liner_puncture",
+    "dmg_s4_hinge_spring_snapped",
+    "fridge_chest_freezer_200_shard_0",
+    "fridge_chest_freezer_200_shard_1",
+    "fridge_chest_freezer_200_shard_2",
+    "fridge_chest_freezer_200_shard_3",
+    "fridge_chest_freezer_200_shard_4",
+    "fridge_chest_freezer_200_shard_5",
+    "fridge_chest_freezer_200_shard_6",
+    "fridge_chest_freezer_200_shard_7"
+   ],
+   "images": [
+    "stainless_brushed_normal",
+    "stainless_steel_albedo",
+    "stainless_brushed_roughness",
+    "enamel_smooth_normal",
+    "enamel_painted_steel_albedo",
+    "enamel_smooth_metallic-enamel_smooth_roughness",
+    "plastic_interior_normal",
+    "plastic_albedo",
+    "plastic_interior_roughness",
+    "rusty_metal_02_normal",
+    "rusted_metal_albedo",
+    "rusty_metal_02_metallic-rusty_metal_02_roughness",
+    "rubber_gasket_normal",
+    "rubber_albedo",
+    "rubber_gasket_roughness"
+   ]
+  },
+  "verdict": "PASS"
+ },
+ "status": "report-accepted-pending-muse-final-confirmation (new-standard audited 2026-12-04)",
+ "compliance_audit_2026_12_04": {
+  "verdict": "FAIL",
+  "fails": [
+   "3_pbr",
+   "5_files_glb"
+  ],
+  "checks": {
+   "1_gates": "PASS gates_pass=9/9 bad=[] accepted=True",
+   "2_door_push": "PASS travel=True swing=True stop=True latch/seal=True both_sides=True one_way_clamp=True numeric=True",
+   "2b_motion_phases": "PASS phased_nonconstant_evidence=True",
+   "3_pbr": "FAIL flat_or_missing_maps=[](n=0) missing_GLBAO=['wire_steel', 'body_enamel', 'black_plastic', 'copper', 'liner', 'dark_metal'](n=16/16) licences=['pbr_manifest.json'] palette_bound=True cc0=True",
+   "4_destruction": "PASS calibres=4 explosion_dir_dist_power=True debris_mass=True",
+   "5_files_glb": "FAIL files=True anims=['lid_open_close'] extras=245/245 sha_mismatch=False forbidden_nodes=['preview_floor'] (lock_cylinder nodes are legitimate lock parts, not gas cylinder)",
+   "6_sounds": "PASS files=['fridge_door_close.ogg', 'fridge_door_open.ogg', 'fridge_door_open_close.ogg', 'fridge_motor_loop.ogg'] missing_or_unlicensed=[] core=True",
+   "7_usability": "PASS max_dev=0.457 swing_clearance_evidence=True",
+   "8_war": "PASS keys=['standard', 'cover_profile', 'destruction_stages_present', 'damage_state_evidence', 'loot_storage_interaction', 'combat_flow_clearances']"
+  },
+  "repair_needed": "re-export GLB with occlusionTexture from saved AO maps for opaque materials; remove preview_floor node and re-export",
+  "standards": "materials-destruction-door-physics + quality-gates + game-usability + war-gameplay + real-motion",
+  "correction_2026_12_04": "sub-reason verified and corrected; verdict unchanged (still FAIL on remaining checks)"
+ }
+}
