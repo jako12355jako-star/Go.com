@@ -1,0 +1,57 @@
+{
+ "name": "water_pipe_set",
+ "design": "Poor-house exposed copper water pipe set v11 (sole-replacement repair of cited rejections): 22mm risers (284mm spacing), 15mm mid run, soldered elbows/tees, faceted brass Y-strainer with hex collars/stepped hex leg/hex bleed cap, red/blue cast 8-lobe flower gate-valve handwheels (70mm) with steel washer+hex hub nuts, board-size 36mm white compression ring with galvanized collars, forward-angled top-right stub hook, threaded drain/stub outlets with open bores, brass bib tap under mid run (cross handle), band clamps with protruding black rubber liners, side plates, pan-head screws with washers; glossy tarnish-streaked copper (roughness x0.55, #60280A streaks, median #A86444), thin verdigris/limescale crust only at joints/outlets (no blobs, no floating rings); no wall/sink/heater",
+ "reference_board": "references/elements/water_pipe_set/reference_board.webp",
+ "reference_manifest": "references/elements/water_pipe_set/reference-manifest.json",
+ "palette": "references/elements/water_pipe_set/palette.json",
+ "triangles": 38760,
+ "mesh_objects": 105,
+ "animations": [
+  "gate_valve_red_open_close",
+  "gate_valve_blue_open_close",
+  "tap_open_close"
+ ],
+ "separate_element_only": true,
+ "physics_metadata_objects": 105,
+ "physics_file": "water_pipe_set_physics.json",
+ "status": "CONDITIONALLY ACCEPTED as water_pipe_set design #1 of 10 - all cited rejection items repaired and verified; residual weaker details noted in gate judgments; variant programme for the type remains incomplete (9 further designs required)",
+ "verified_pipe_dimensions_mm": {
+  "risers_od": 22,
+  "risers_wall": 0.9,
+  "mid_run_od": 15,
+  "mid_run_wall": 0.7,
+  "standard": "EN 1057 Table X"
+ },
+ "glb_verification": {
+  "parses": true,
+  "nodes": 105,
+  "mesh_nodes": 105,
+  "images": 34,
+  "embedded_albedo_medians": {
+   "copper": "#A76344",
+   "brass": "#AE8855",
+   "verdigris": "#6F9489",
+   "wheel_red": "#B40511",
+   "wheel_blue": "#293471"
+  },
+  "animations": [
+   "gate_valve_red_open_close",
+   "gate_valve_blue_open_close",
+   "tap_open_close"
+  ]
+ },
+ "engine_tests": {
+  "engine": "Godot 4.3 isolated project godot_test (never Desert Storm)",
+  "passed": 25,
+  "failed": 0,
+  "log": "godot_test_run3.log",
+  "results": "godot_test/test_results.json"
+ },
+ "game_usability": {
+  "mounting_offset_m": 0.9,
+  "valve_wheels_m": 1.0,
+  "tap_handle_m": 1.12,
+  "mid_run_m": 1.14,
+  "dimension_gate": "PASS (engine-measured heights within 5mm)"
+ }
+}
