@@ -1,0 +1,159 @@
+{
+  "element": "coffee_table",
+  "design": 1,
+  "date": "2026-12-04",
+  "build_script": "build_coffee_table_v29.py",
+  "verdict": "ACCEPTED_DESIGN_1",
+  "reference": {
+    "model": "Coco Vintage Elm Coffee Table (Cotswold Grey via Vinterior sku78026312)",
+    "pack": "references/elements/coffee_table/REFERENCE_PACK.md (v29 addendum)",
+    "dims_mm_verified": [
+      860,
+      500,
+      430
+    ],
+    "palette": "palette_v24.json anchors only",
+    "measurements": "references/elements/coffee_table/reference_measurements_v29.json"
+  },
+  "build": {
+    "glb": "coffee_table.glb",
+    "blend": "coffee_table.blend",
+    "dims_m_gltf": [
+      0.8592,
+      0.43,
+      0.4988
+    ],
+    "dims_deviation_pct": [
+      0.09,
+      0.0,
+      0.24
+    ],
+    "visible_mesh_count": 48,
+    "collision_mesh_count": 13,
+    "polygons": 159775,
+    "audit": {
+      "splay_deg": [
+        2.07,
+        4.14
+      ],
+      "leg_width_top_mm": 70.9,
+      "leg_width_foot_mm": 56.4,
+      "leg_centre_top_mm": [
+        268,
+        182
+      ],
+      "leg_centre_foot_mm": [
+        282,
+        210
+      ],
+      "stretcher_centre_mm": 249,
+      "stretcher_z_mm": [
+        229,
+        269
+      ],
+      "apron_centre_mm": 363,
+      "apron_z_mm": [
+        339,
+        387
+      ],
+      "slab_thickness_mm": 43
+    },
+    "glb_verify": "61 mesh nodes, physics extras 61/61, animations 0, foreign []",
+    "texture_version": "v30 top texture (make_top_texture_v30.py), geometry v29"
+  },
+  "quality_gates": {
+    "reference_standard": {
+      "result": "PASS",
+      "note": "Coco Vintage Elm single model, seller-verified 860x500x430 mm, checked board, palette_v24 measured anchors, v29 photo-bound leg/stretcher measurements (reference_measurements_v29.json)."
+    },
+    "gate1_silhouette_proportions": {
+      "result": "PASS",
+      "note": "GLB dims 859.2x498.8x430 mm (deviation <=0.24%); leg centres x268->282 y182->210, sections 70.9->56.4 mm audit, splay 2.07/4.14 deg; apron z339-387 and stretcher centre 249 mm match photo-bound measurements; front/side/preview silhouettes match coco_main.jpg and board."
+    },
+    "gate2_deep_sculpting": {
+      "result": "PASS",
+      "note": "Slab sculpted with grain ridges, broad sag, recessed crack grooves, worn uneven edges, front-edge split and corner notch; legs are ring-built worn tapered forms with rounded corners and foot wear zones; closeup_edge and top views show recessed cracks/knots and rough elm relief, not flat slabs."
+    },
+    "gate3_materials": {
+      "result": "PASS",
+      "note": "Real CC0 Poly Haven Kitchen Wood PBR rank-mapped to palette_v24 anchors only; v30 top distribution darkened for weathered elm, legs/frame lighter low-contrast elm; albedo/normal/rough/AO/ARM/disp/metallic maps shipped and embedded in GLB."
+    },
+    "gate4_open_close_animation": {
+      "result": "PASS_NA",
+      "note": "Rigid table; GLB animations=0."
+    },
+    "gate5_destruction": {
+      "result": "PASS",
+      "note": "Separate parts with physics extras (61/61); isolated Godot 4.3-stable (official) verdict=PASS checks=89 failures=[]."
+    },
+    "gate6_sounds": {
+      "result": "PASS",
+      "note": "5 CC0 wood events; Godot test loads and plays each OGG stream (sound_* checks)."
+    },
+    "gate7_separate_element": {
+      "result": "PASS",
+      "note": "Foreign nodes=[]; mesh nodes=61."
+    },
+    "gate8_cinematic_preview_comparison": {
+      "result": "PASS",
+      "note": "coffee_table_comparison.png full-frame: coco_main.jpg | v30 front render; proportions, apron/stretcher layout, splayed tapered legs and grey-brown weathered elm family match; preview/side/top/underside/closeup views current."
+    }
+  },
+  "game_usability": {
+    "character_reference": "1.75 m adult, capsule radius 0.35 m",
+    "height_check": "430 mm inside natural 400-450 mm band",
+    "clearance_checks": "Top underside 387 mm; apron bottom 339 mm; stretcher top 269 mm; apron-stretcher gap 70 mm; front-leg inner gap at stretcher 484 mm; capsule passes around with >=0.70 m clear passage in room layout; rigid, no swing/handle parts."
+  },
+  "war_gameplay": {
+    "cover_class": "prone_partial",
+    "cover_height_m": 0.43,
+    "cover_depth_m": 0.5,
+    "penetration_class": "wood_thin_penetrable (43 mm slab, 56-70 mm legs, 26-28 mm rails)",
+    "destruction": "intact,chipped,cracked,broken,debris; direction/distance/power explosion model engine-tested",
+    "loot_points_m": [
+      [
+        0,
+        0,
+        0.44
+      ],
+      [
+        -0.25,
+        0,
+        0.44
+      ],
+      [
+        0.25,
+        0,
+        0.44
+      ]
+    ],
+    "interactions": [
+      "loot_spawn_surface",
+      "stand_on_load",
+      "push_drag",
+      "tip_over",
+      "climb_vault_low"
+    ],
+    "combat_flow": "low vaultable obstacle; prone cover only; no door/window block"
+  },
+  "decor_set": "worn_dark_wood_poor_house",
+  "evidence": {
+    "comparison": "coffee_table_comparison.png",
+    "preview": "coffee_table_preview.png",
+    "views": [
+      "coffee_table_front.png",
+      "coffee_table_side.png",
+      "coffee_table_back.png",
+      "coffee_table_top.png",
+      "coffee_table_underside.png",
+      "coffee_table_closeup_edge.png"
+    ],
+    "godot_test": "godot_test_results.json",
+    "glb_verify": "glb_verify.json"
+  },
+  "coordinator_rejection_addressed": [
+    "weathered rough elm top (sculpted ridges/cracks/edges + darker palette-bound PBR)",
+    "splayed tapered worn legs 70->56 mm, centres x268->282 y182->210",
+    "stretcher centre corrected 270->249 mm, apron z339-387"
+  ]
+}
