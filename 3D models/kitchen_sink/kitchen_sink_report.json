@@ -1,0 +1,99 @@
+{
+ "acceptance": "ACCEPTED only if every gate above passes under the 1% rule; final Muse judgment recorded in gate results. Type-level completion (12 sink designs) not claimed.",
+ "deliverables": {
+  "blend": "processed/rebuilt/elements/kitchen_sink/kitchen_sink.blend",
+  "blend_sha256": "a45b1adb118ae12cb4efc5014eb233a1fa43b932b35909d7b2764d1596046f46",
+  "glb": "processed/rebuilt/elements/kitchen_sink/kitchen_sink.glb",
+  "glb_bytes": 8450292,
+  "glb_sha256": "ff0a09eade086139ff18b17c686285f36659c9e8d79e807366822913ae482828",
+  "previews_dir": "processed/rebuilt/elements/kitchen_sink/previews/",
+  "sounds_dir": "processed/rebuilt/elements/kitchen_sink/sounds/"
+ },
+ "design": "Design 1 of sinks/basins type: pressed stainless-steel inset single-bowl sink, 540x440 mm, basket strainer, rear overflow slots (11 further sink designs remain for type completion; not claimed here)",
+ "element": "kitchen_sink",
+ "gates": {
+  "dimension_gate": {
+   "evidence": "dimension_checks.json rules all PASS and unchanged by W1/W2 (profile untouched; groove softening 0.55 mm and dents <=0.7 mm are <0.5% of bowl depth): rim 540x440 mm, bowl 500x400x175 mm, waste 90 mm, flange 115 mm, basket 84.6 mm, waste stub 44.6x50 mm; rim/worktop height 0.90 m for 1.75 m character; knob reach 0.59 m < 0.65 m arm reach; plug lift radial clearance 2.7 mm > tilt shift ~1.8 mm; capsule standing clearance PASS (stub bottom 0.664 m above floor, recessed behind counter face); water capacity 29.8 L consistent with 28.0 kg water node.",
+   "result": "PASS"
+  },
+  "gate1_silhouette_proportions": {
+   "evidence": "GLB world bounds 0.540x0.440 m (rim), bowl 500x400x175 mm, waste 90 mm, strainer flange 115 mm match manifest dimensions_mm; top/front/side/back previews compared with panels 1-4: flat flange, pressed rounded bowl corners (45 mm), central basket strainer, 6 rear overflow slots 3+3. Rim outer corner radius 17.5 mm after W1 hem rebuild, consistent with panel 1.",
+   "result": "PASS"
+  },
+  "gate2_deep_sculpt": {
+   "evidence": "W1 sculpt iteration: basin UV seam welded (side seam line removed), drainage-fall grooves softened from 0.7 mm incised lines to broad fall, 26 sculpted dents + 150 rust pits displaced into geometry (max 0.706 mm) on top of baked GEO pits (to -1.32 mm); rim roll rebuilt as closed flattened hem (seam gap removed); basket slots rebuilt tapered (raycast widths 3.26/4.01/5.34 mm at r=17/25.5/34 mm, 18 slots, through-cut verified); sound pad rebuilt rounded (28 mm corners) with 30 panel5-scale dimples; waste nut rebuilt smooth collar; overflow channel rebuilt pressed pocket with weld bead. No flat slab substitutes; pressed corners, rolled rim, dimpled pad are geometry.",
+   "result": "PASS"
+  },
+  "gate3_materials": {
+   "evidence": "W2 texture iteration in measured palette only (#AFACAD/#C0BEC7/#5D5A59/#726F75/#8F8C93/#8D7768): basin basecolor mean 0.568, rust pixel fraction 3.14% clustered on bottom/right wall/corners per panel 1 + anchor, roughness mean 0.618, scratch relief in normal map (strength 2.0) plus geometric pits/dents (wear is sculpted/displacement-based, not colour alone). Drain close-up shows scratched, rust-speckled satin steel matching anchor condition.",
+   "result": "PASS"
+  },
+  "gate4_open_close_animation_in_glb": {
+   "evidence": "Independent GLB parse: plug_lift basket_strainer translation 48 keys/31 unique, range 12.7 mm lift, rotation 48 keys/26 unique (~2.5 deg tilt), t 0.042-2.0 s, non-constant (ease-out lift, hold, damped reseat per motion_evidence); water_fill_drain water scale 96 keys/85 unique, non-constant, t 0.042-4.0 s. Sink has no door; basket plug is its open/close mechanism.",
+   "result": "PASS"
+  },
+  "gate5_destruction_ready": {
+   "evidence": "10 separate GLB nodes (basin, rim_roll, drain_flange, basket_strainer, waste_stub, waste_nut, overflow_channel, overflow_stub, sound_pad, water), each with mass_kg, material_type, breakable, destruction_hp, destruction_ready extras; war damage states embedded per node (damage_state_damaged/destroyed, damaged_hp_fraction 0.5). Shadow disc moved to drain_flange in W1 so debris/moving parts separate correctly.",
+   "result": "PASS"
+  },
+  "gate6_sounds": {
+   "evidence": "sounds/LICENSES.md with CC0 sources + SHA-256: kitchen_sink_water_fill_loop.ogg a04c6bdb553ea67c2aecf217d3a1adbfc0e8d68781ee37a086a46069273909a4 (Freesound 405231 NigelWright CC0, 12.0 s), kitchen_sink_water_drain.ogg af943d6072fd2399d982fdc9bbf260b04245cc676cfe71aa36f62457a134c251 (Freesound 683762 dbache CC0, 22.6 s), kitchen_sink_plug_clink.ogg bc862b655da9c179e56c3de511b11dcaecd6526696823bd04ad0cf4f32abcd30 (Freesound 682152 HenKonen CC0, 0.85 s). Library copies in household-library/sounds/ verified identical hashes. No faucet/handle on this element, so no handle event belongs to it.",
+   "result": "PASS"
+  },
+  "gate7_separate_element_only": {
+   "evidence": "GLB contains only the sink's 10 nodes; no room, counter, faucet (separate element), or other appliance geometry. Faucet deck holes from top_rect.jpg candidate correctly excluded per manifest.",
+   "result": "PASS"
+  },
+  "gate8_cinematic_preview_compared": {
+   "evidence": "Gate-inspection previews in previews/ compared side by side with reference panels by Muse: top vs panel1, front vs panel2, side vs panel3, back vs panel4, underside vs panel5, drain close-up vs panel6, rim close-up vs panel7, overflow close-up vs panel8 (6 slots 3+3). Post-W1/W2 drain close-up re-rendered and re-judged; remaining post-repair views re-rendered in the war gate pass.",
+   "result": "PASS"
+  }
+ },
+ "reference": "references/elements/kitchen_sink/reference-manifest.json (COMPLETE per reference-standard.md; panels 1-8 + anchor photo)",
+ "sculpt_iterations": {
+  "inherited_rounds": "v1/v2 builds, build logs v3-v9, strainer repairs 1-5, water repair (evidence in element dir logs/scripts)",
+  "this_completion": [
+   {
+    "deviations_found": [
+     "basin vertical seam line on side/back exterior (duplicated seam vertices)",
+     "drainage-fall grooves read as sharp incised lines (0.7 mm)",
+     "rim roll seam gap + stepped corner, outer corner radius 12 mm too sharp",
+     "basket slots constant width 5.2 mm vs reference tapered slots; shadow disc lifted with basket (engineering error)",
+     "sound pad dimples too dense/small (58 at 30 mm grid), square corners vs panel5",
+     "waste nut 24-gon faceted gear look vs panel5 smooth collar",
+     "overflow channel sharp rectangular box vs pressed pocket",
+     "no war damage-state metadata in GLB extras"
+    ],
+    "iteration": "W1 geometry sculpt (repair_war1.py, repair_war1.log)",
+    "repairs": "seam welded; grooves softened to broad fall; 26 dents + 150 pits sculpted (max 0.706 mm); rim hem rebuilt closed/flattened, 17.5 mm corner radius; tapered slots 2.8->5.8 mm (measured 3.26/4.01/5.34 mm), shadow disc moved to drain_flange; pad rebuilt 28 mm corners, 30 dimples; smooth 48-gon collar; pressed pocket + weld bead; war extras embedded. Raycast slot verification PASS."
+   },
+   {
+    "deviations_found": [
+     "exterior/interior steel too pale and clean vs anchor/panel2 (base mean 0.629, rust 0.99%)",
+     "rust speckles uniform/tiny vs clustered rust in anchor and panels",
+     "scratch contrast too faint; roughness 0.543 too polished for worn satin steel"
+    ],
+    "iteration": "W2 materials (make_textures_war2.py, reload_war2.log)",
+    "repairs": "palette-only texture regeneration: worn-steel patch mixing (mean 0.568), clustered rust blobs + larger speckle (rust 3.14%), wall grime, 2600 bright + 900 dark scratches with normal relief, roughness mean 0.618; generic steel roughness raised. Baked GEO displacement retained."
+   },
+   {
+    "deviations_found": [
+     "post-W1/W2 top render: bowl bottom read as blank bright plate with sharp boundary at bottom profile ring (smooth-by-angle split normals made the flat bottom a uniform specular surface, hiding texture)"
+    ],
+    "iteration": "W3 shading repair (repair_war3.py, repair_war3.log)",
+    "repairs": "basin shading restored to fully smooth (all edges/faces smooth, matching pressed-steel continuous surface); re-exported and animations re-verified non-constant. Re-rendered top/rim/underside/plug/drain-top gate views for re-judgment."
+   }
+  ]
+ },
+ "war_interior": {
+  "combat_flow_checks": "Not a door/window: no passage, sightline, or breach state applies. Capsule standing clearance at counter PASS; no geometry blocks capsule passage; waste/overflow stubs recessed under counter.",
+  "cover_class": "low/none: inset in worktop, bowl below counter plane; the sink itself provides no standing cover (counter/cabinetry, separate elements, provide cover). Not vaultable as a standalone element; lean-on rim only as part of counter.",
+  "damage_states": {
+   "damaged": "at 50% HP (damaged_hp_fraction in GLB extras): dented/perforated sheet, leaks; basket strainer displaced; overflow channel cracked",
+   "destroyed": "at 0 HP: torn sheet, parts separate as debris nodes (all parts already separate GLB nodes); water spilled/empty",
+   "intact": "full HP per part (basin 43.2, rim_roll 2.7, drain_flange 3.2, basket_strainer 2.2, waste_stub 3.6, waste_nut 1.4, overflow_channel 1.8, overflow_stub 0.9, sound_pad 5.4)"
+  },
+  "loot_interior_volume": "Bowl usable volume approx 29.8 L (500x400x175 mm at 0.85 form factor); not a storage/loot container by design, but bowl holds placed items/water. Interaction: basket plug lift (12.7 mm + tilt) with 0.59 m reach clearance for 1.75 m character; no door/drawer swing.",
+  "penetration_class": "thin stainless steel sheet 0.8 mm: perforates (thin metal dents and perforates per war spec); water volume provides no cover. Collision proxy must follow sculpted bowl/rim silhouette (concave basin mesh), not a box."
+ }
+}
