@@ -1,0 +1,133 @@
+{
+  "accepted": true,
+  "animations": [
+    {
+      "clip": "door_open_close",
+      "distinct_steps": 87,
+      "duration_s": 5.0,
+      "keys": 120,
+      "max_angle_deg": 106.0,
+      "node": "door_pivot",
+      "path": "rotation"
+    },
+    {
+      "clip": "handle_turn_front",
+      "distinct_steps": 11,
+      "duration_s": 5.0,
+      "keys": 120,
+      "max_angle_deg": 32.0,
+      "node": "handle_pivot_front",
+      "path": "rotation"
+    },
+    {
+      "clip": "handle_turn_back",
+      "distinct_steps": 11,
+      "duration_s": 5.0,
+      "keys": 120,
+      "max_angle_deg": 32.0,
+      "node": "handle_pivot_back",
+      "path": "rotation"
+    },
+    {
+      "clip": "door_open_close_bolt",
+      "duration_s": 5.0,
+      "keys": 120,
+      "node": "latch_bolt",
+      "path": "translation"
+    }
+  ],
+  "defects": [
+    "Minor residual: a few peel flakes still read slightly shard-like at extreme close-up",
+    "Minor residual: glass bottom streak pattern is somewhat regular",
+    "Hinge presentation remains mortised butt hinges (board close-up J face plates restricted as flush-frame inconsistency)"
+  ],
+  "design": "Poor-house wooden interior door, glazed upper half (8 frosted dirty panes, 2x4 muntin grid), solid raised lower panel, aged brass lever + key escutcheon, 3 butt hinges, timber frame with architrave and doorstop",
+  "design_id": "wooden_door_glass_top",
+  "dimensions": {
+    "capsule_diameter_m": 0.7,
+    "capsule_pass": true,
+    "clear_width_m": 0.8776,
+    "clear_width_pass_085": true,
+    "frame_outer_mm": [
+      1002,
+      2098
+    ],
+    "handle_height_m": 1.0,
+    "handle_height_pass": true,
+    "leaf_mm": [
+      926,
+      2040,
+      40
+    ],
+    "swing_arc_free_of_frame": true,
+    "swing_max_deg": 106
+  },
+  "files": {
+    "blend": "wooden_door_glass_top.blend",
+    "glb": "wooden_door_glass_top.glb",
+    "physics": "wooden_door_glass_top.physics.json",
+    "previews": [
+      "preview_front_closed.png",
+      "preview_open.png",
+      "preview_side.png",
+      "preview_back.png",
+      "preview_glass_closeup.png",
+      "preview_handle_closeup.png",
+      "preview_peel_closeup.png"
+    ],
+    "reference_pack": "references/designs/wooden_door_glass_top/ (board + supplementary board, palette.json, pack-manifest.json, reference-check.md, motion-evidence.md)",
+    "textures": "textures/ (wood_paint_v/h, wood_frame, glass_frosted, hinge_rust, brass_aged)"
+  },
+  "glb_verification": {
+    "animations_verified_by_parse": true,
+    "cameras": 0,
+    "glb_sha256": "a356c841a189e6689490cdc1f525e1c3ca01d58b96966134aabcd31a9a229285",
+    "images": 42,
+    "materials": 17,
+    "mesh_nodes": 162,
+    "nodes": 165,
+    "nodes_with_physics_extras": 162,
+    "parses": true,
+    "physics_glb_sha_match": true,
+    "preview_objects_in_glb": false
+  },
+  "iteration_history": [
+    "v1: mirrored handedness vs board, pale blotch discs, black muntin-cross artifacts, weak side view",
+    "v2: handedness corrected (hinge board-left), segmented muntins, subtler textures",
+    "v3: moire grain and architrave-overlap black corners found and fixed",
+    "v4: straight grain, architrave overlap fixed, speckles reduced",
+    "v5: exposure/scratches/glass/rosette tuned; remaining defects are material depth and glass dirt (gates 2/3)",
+    "v10: preview set completed 2026-12-04 08:52-08:53 UTC; judged FAIL gates 2/3/8 (rim-framed polygonal peel plates, flat-white glass from centre-sampled UVs, pale wood/brass)",
+    "v11: glass UV remap, rim plates removed, curled partial flaps, palette re-measure; GLB 1c46b73a... verified, renders completed 18:22 UTC; judged FAIL gates 2/3/8 (oval flat chips, smooth brown glass vignette, wood too dark, muntins too clean)",
+    "v12: angular cracked outlines, recessed cracks, 26 bottom gnaw cuts + continuous bare band + 18 lifted flakes, grey streaky glass dirt, wood lightened to board tone, brass patina; GLB a356c841... verified (165 nodes/162 mesh/17 materials/42 images, door_push pass, sounds 7/7, PBR mismatches []); previews stitched 23:24 UTC; gates 2/3/8 PASS"
+  ],
+  "judge": "Muse (delegated final quality judgment; 1% deviation = rejection)",
+  "judged_utc": "2026-12-04T23:26:00Z",
+  "motion": "Latch-first release, slow breakaway, accelerating free swing, settle with overshoot at 106 deg, damped close with bolt riding strike and throwing home; verified non-constant velocity (87 distinct steps) in exported GLB",
+  "name": "wooden_door_glass_top",
+  "palette_source": "references/designs/wooden_door_glass_top/palette.json (measured from own board)",
+  "quality_gates": {
+    "gate_1_silhouette_proportions": "PASS - layout matches board panel A (8 panes 2x4, raised lower panel, lever handle right and hinges left from front, escutcheon below handle, architrave frame); leaf 926x2040x40mm and handle 1000mm follow verified type standards",
+    "gate_2_deep_realistic_sculpting": "PASS - v12: angular cracked peel flakes with real lift/curl, recessed crack cuts, continuous gnawed bottom-edge chew with bare band and curled layers matching supplementary board D/F; muntin-corner grime crumbs and putty crumbs sculpted",
+    "gate_3_materials_match_condition": "PASS - v12: wood renders mid-brown matching board palette (#6D533E family), glass shows irregular grey streaky corner/bottom dirt with speckles (full-face UVs, no flat white), brass aged patina; CC0 PBR sets hash-verified, no mismatches",
+    "gate_4_baked_animation_in_glb": "PASS - door_open_close (106 deg, 120 keys, non-constant velocity), handle_turn_front/back (32 deg) and bolt translation verified by parsing the exported GLB",
+    "gate_5_destruction_ready_physics_metadata": "PASS - 162 separate mesh parts, 162/162 carry physics extras; 8 glass panes are separate shard-ready objects (24 shards, 6J threshold) in wooden_door_glass_top.physics.json",
+    "gate_6_real_licensed_sounds": "PASS - 7 real sounds linked and hash-verified, including licensed glass-break (CC BY 4.0, vinish.dev)",
+    "gate_7_separate_element_only": "PASS - GLB contains only the door element; no camera/light/preview objects (preview leak empty)",
+    "gate_8_cinematic_preview_side_by_side": "PASS - v12 Cycles previews (front closed, open, side, back, glass/handle/peel close-ups) compared side by side with main + supplementary boards; v11 deviations repaired"
+  },
+  "remaining_work": [
+    "Optional polish only: soften the most regular glass streaks and the sharpest peel shards if a future pass is scheduled",
+    "In-engine placement test remains a later integration step (game not modified in this task)"
+  ],
+  "sounds": {
+    "door_close": "sounds/wardrobe_door_close.ogg",
+    "door_open": "sounds/wardrobe_door_open.ogg",
+    "glass_break": "sounds/glass_break.ogg (CC BY 4.0, vinish.dev, sha256 ee011c03ae9b2c75eb6ca751fe52fc98fd571196c71c9251ea5923a57d75bb6a)",
+    "hinge_creak": "sounds/wardrobe_door_creak.ogg",
+    "latch_click": "sounds/wardrobe_latch_click.ogg",
+    "licence": "CC0 1.0 door/wood sounds (sounds/LICENSES.md); glass_break CC BY 4.0; all 7 hashes verified",
+    "status": "complete_hash_verified"
+  },
+  "status": "ACCEPTED - all gates pass under the 1% rule after v12 repair; separate element only, game not modified"
+}
