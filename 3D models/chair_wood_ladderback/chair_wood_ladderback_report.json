@@ -1,0 +1,131 @@
+{
+ "accepted": true,
+ "animations": [
+  {
+   "duration_s": 1.5,
+   "keys": 37,
+   "name": "tip_back_settle",
+   "verified_in_glb": true
+  },
+  {
+   "duration_s": 1.25,
+   "keys": 31,
+   "name": "drag_slide",
+   "verified_in_glb": true
+  },
+  {
+   "duration_s": 1.625,
+   "keys": 40,
+   "name": "knock_over",
+   "verified_in_glb": true
+  }
+ ],
+ "build_version": "v9 (2026-12-04)",
+ "built": true,
+ "control_files": [
+  "chair_wood_ladderback.physics.json",
+  "chair_wood_ladderback.animation.json",
+  "chair_wood_ladderback.material.json",
+  "chair_wood_ladderback.destruction.json",
+  "chair_wood_ladderback.sounds.json"
+ ],
+ "defects": [
+  "Seat-top grain reads softer and more mottled/cloudy than the reference fine plank grain in the seat close-up, though tone, fine seam and scuffing now match the reference condition (gate 3, minor).",
+  "Mortise shadow grooves at stretcher entries are present but subtle at render distance; entries read as joinery rather than plain intersections (gate 2, minor).",
+  "Front-leg top cap is faintly visible at the seat front corner in the seat close-up where the rounded seat outline exposes the mortised leg top (minor).",
+  "No pre-fractured shard meshes in GLB; destruction fragments engine-spawned from destruction file parameters.",
+  "Sounds are reused CC0 wood recordings, not chair-specific (gate 6 provenance caveat); bullet/explosion sound hooks unlinked.",
+  "In-engine behaviour (animation playback, destruction, materials) unverified.",
+  "Top/underside previews on disk predate v9 and were not used for this judgment; the six required v9 views plus side-by-side are fresh."
+ ],
+ "dimensions_m": {
+  "deviation_vs_adopted_percent": {
+   "depth": 0.96,
+   "height": 0.19,
+   "width": 1.13
+  },
+  "overall_depth": 0.4543,
+  "overall_height": 0.9017,
+  "overall_width": 0.4449,
+  "seat_front_width": 0.4277,
+  "seat_height_top": 0.4504,
+  "target": [
+   0.45,
+   0.45,
+   0.9
+  ]
+ },
+ "element": "chair_wood_ladderback",
+ "game_usability": {
+  "approach_clearance_m": 0.35,
+  "seat_height_natural_for_1_75m_character": true,
+  "verdict": "pass"
+ },
+ "gates": {
+  "gate_1_silhouette_proportions": {
+   "evidence": "v9 GLB bounds 444.9 x 454.3 x 901.7 mm vs adopted 450 x 450 x 900 mm (v8d: 444.8 x 454.9 x 901.6 mm, kept within 0.6 mm); seat top 450.4 mm; four bowed slats in two close pairs, dome finials, double side stretchers + front/back stretchers, splayed tapered legs, two-plank seat with fine centre seam and rear-leg backward curve match the reference board and primary photo in fresh front/side/back/hero renders.",
+   "verdict": "pass"
+  },
+  "gate_2_deep_sculpt": {
+   "evidence": "v9 keeps the rear-leg backward curve (side render), seat dish and front-edge roll. The v8d failures are fixed: the seat edge is now smooth worn wood with no scalloped dark notches (clean row-parameterised outline, seat close-up and hero); posts, legs and stretchers read as smooth turned wood with subtle dents only (joint close-up, front/side/back); stretcher/slat/seat entries carry localised mortise shadow crescents and hairline shoulder grooves (joint close-up), matching the subtle entry shadows in closeup_stretchers_joints.jpg.",
+   "verdict": "pass"
+  },
+  "gate_3_materials": {
+   "evidence": "v9 palette means: seat #887767 vs measured-seam target #8C7B6B, seat edge #897562 vs #8A7663, leg #6E4F37 vs #72533A, stretcher #735E4B vs #75604D. The foot boundary is gone: single-loft foot+leg split with shared boundary normals plus a smoothstep foot-end gradient gives gradual darkening with no band, ring or step (joint close-up, hero). Seat top is greyer with a fine seam and scuff streaks; teal specks are reduced to near-invisible and seat-edge darkening is removed (seat close-up). Real CC0 PBR (Poly Haven wood_table_worn) palette-bound, licences retained in pbr_cc0/. Residual: seat grain is softer/more mottled than the reference fine grain.",
+   "verdict": "pass"
+  },
+  "gate_4_baked_animation_in_glb": {
+   "evidence": "Parsed v9 GLB contains tip_back_settle (37 keys, 1.5 s), drag_slide (31 keys, 1.25 s) and knock_over (40 keys, 1.625 s) on root node chair_wood_ladderback_root with translation + rotation channels (verify_glb_v9.log). Control files reference the current GLB SHA-256 4135359db60b01250102d82e265eece114f04534239b6fbaec9dd426053e5a66.",
+   "verdict": "pass"
+  },
+  "gate_5_destruction_ready": {
+   "evidence": "22 separate GLB meshes with physics extras (mass_kg, break_force_n, mortise_tenon joint, compliance); chair_wood_ladderback.destruction.json adds numeric wood bullet model (crater/perforation by calibre x per-part thickness, lighter interior material, splinters), explosion tiers by direction/distance/power with per-part fragment counts/masses, and per-part break params. Caveat: no pre-fractured shard meshes in GLB; fragments are engine-spawned per the destruction file; in-engine destruction unverified.",
+   "verdict": "pass"
+  },
+  "gate_6_sounds": {
+   "evidence": "Real CC0 files linked for all four events (drag scrape, impact knock, wood break, joint creak) with SHA-256 verified against sounds/LICENSES.md; see chair_wood_ladderback.sounds.json. Provenance caveat: none is chair-specific - scrape/knock/break are wood-table recordings and the creak is a wooden-door recording reused for the same wood events; no chair-specific CC0 recording exists in sounds/. Bullet-impact and explosion-shatter hooks remain unlinked (no licensed recordings).",
+   "verdict": "pass_with_provenance_caveat"
+  },
+  "gate_7_separate_element_only": {
+   "evidence": "GLB contains only the chair (23 nodes: root + 22 chair parts); no room, no other appliance, no props. Studio ground/lights/camera exist only in preview renders, not in the GLB.",
+   "verdict": "pass"
+  },
+  "gate_8_cinematic_preview_compared": {
+   "evidence": "Fresh Cycles previews rendered from the v9 blend (hero, front, side, back, seat close-up, joint close-up) plus preview_side_by_side.png against primary_front_34.jpg. The hero now frames the nearest front foot fully. Muse comparison against the reference board and close-ups (seat wear, stretcher joints, foot) shows the v8d gate 2/3 deviations fixed; residual differences are minor (softer seat grain, subtle mortise grooves). Top/underside previews predate v9 and were not used.",
+   "verdict": "pass"
+  }
+ },
+ "materials": {
+  "palette_only_colours": true,
+  "pbr_source": "Poly Haven wood_table_worn + worn_planks (CC0 1.0), pbr_cc0/download_manifest.json MD5-verified, pbr_cc0/LICENSE-polyhaven-CC0.txt",
+  "roles": "Palette-corrected PBR roles in textures_pbr/ (gen_pbr_textures_v9.py); 8 materials in GLB (wood_post, wood_leg_dark, wood_seat_worn, wood_underside, wood_seat_edge, wood_slat, wood_slat_top, wood_stretcher); material file chair_wood_ladderback.material.json"
+ },
+ "outputs": {
+  "blend": "chair_wood_ladderback.blend",
+  "glb": "chair_wood_ladderback.glb",
+  "physics": "chair_wood_ladderback.physics.json",
+  "previews": [
+   "preview_front.png",
+   "preview_side.png",
+   "preview_back.png",
+   "preview_hero.png",
+   "preview_seat_closeup.png",
+   "preview_joint_closeup.png",
+   "preview_side_by_side.png"
+  ],
+  "report": "chair_wood_ladderback_report.json"
+ },
+ "parts_count": 22,
+ "remaining_work": [
+  "Optional: regenerate top/underside previews for a full eight-view v9 set; deepen seat fine grain if a future pass targets the close-up grain difference.",
+  "Optional pre-fractured shard meshes for finer destruction; source chair-specific creak/break and bullet/explosion sounds if licensed recordings become available.",
+  "Verify in-engine behaviour (animation playback, destruction, materials) when placed in the game."
+ ],
+ "sounds": {
+  "break_snap": "sounds/table_wood_break.ogg (CC0 1.0, reused wood recording)",
+  "drag_slide_scrape": "sounds/table_wood_scrape.ogg (CC0 1.0)",
+  "impact_knock": "sounds/table_wood_knock.ogg (CC0 1.0)",
+  "joint_creak_sit": "sounds/wardrobe_door_creak.ogg (CC0 1.0, reused wooden-door creak)"
+ },
+ "verdict": "ACCEPTED by Muse under Bou's delegated quality judgment: v9 fixes all six v8d defects (smooth seat edge, smooth turned-wood sculpt, mortise shadow grooves, gradual foot darkening with no band/ring, greyer seat top with fine seam, reduced teal specks/edge darkening) and the hero frames the nearest foot; gates 1-8 pass (gate 6 with provenance caveat). Caveats: sounds are reused CC0 wood recordings, no pre-fractured shard meshes, in-engine behaviour unverified."
+}
