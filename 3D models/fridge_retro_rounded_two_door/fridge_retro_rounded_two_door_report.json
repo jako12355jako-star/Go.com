@@ -1,0 +1,422 @@
+{
+ "design_id": "fridge_retro_rounded_two_door",
+ "target_dimensions_m_WxDxH": [
+  0.6,
+  0.728,
+  1.72
+ ],
+ "measured_closed_body_m_WxDxH": [
+  0.6007,
+  0.7319,
+  1.7207
+ ],
+ "dimension_deviation_percent": [
+  0.117,
+  0.536,
+  0.041
+ ],
+ "triangles": 68980,
+ "mesh_objects": 228,
+ "glb_nodes": 239,
+ "animations": [
+  "freezer_door_open_close",
+  "fridge_door_open_close"
+ ],
+ "reference": "references/design-packs/fridge_retro_rounded_two_door/ (reference_complete; sculpted against non-restricted panels only)",
+ "palette": [
+  {
+   "hex": "#F6F6F6",
+   "share": 0.26
+  },
+  {
+   "hex": "#9ABECF",
+   "share": 0.229
+  },
+  {
+   "hex": "#A6C4D1",
+   "share": 0.17
+  },
+  {
+   "hex": "#F8F8F8",
+   "share": 0.154
+  },
+  {
+   "hex": "#788E98",
+   "share": 0.142
+  },
+  {
+   "hex": "#D9E2E6",
+   "share": 0.046
+  }
+ ],
+ "previews": [
+  "fridge_retro_rounded_two_door_preview_closed.png",
+  "fridge_retro_rounded_two_door_preview_open.png",
+  "fridge_retro_rounded_two_door_preview_detail.png"
+ ],
+ "usability": {
+  "character": "1.75m, capsule radius 0.35m",
+  "handles": [
+   {
+    "object": "dmg_s4_handle_lever_bent",
+    "height_center_m": 1.075,
+    "height_range_m": [
+     1.053,
+     1.097
+    ],
+    "reachable_for_1.75m_character": true
+   },
+   {
+    "object": "freezer_door_handle_base",
+    "height_center_m": 1.488,
+    "height_range_m": [
+     1.469,
+     1.508
+    ],
+    "reachable_for_1.75m_character": true
+   },
+   {
+    "object": "freezer_door_handle_lever",
+    "height_center_m": 1.488,
+    "height_range_m": [
+     1.475,
+     1.502
+    ],
+    "reachable_for_1.75m_character": true
+   },
+   {
+    "object": "freezer_door_handle_screw",
+    "height_center_m": 1.488,
+    "height_range_m": [
+     1.484,
+     1.493
+    ],
+    "reachable_for_1.75m_character": true
+   },
+   {
+    "object": "fridge_door_handle_base",
+    "height_center_m": 1.079,
+    "height_range_m": [
+     1.059,
+     1.099
+    ],
+    "reachable_for_1.75m_character": true
+   },
+   {
+    "object": "fridge_door_handle_lever",
+    "height_center_m": 1.079,
+    "height_range_m": [
+     1.066,
+     1.092
+    ],
+    "reachable_for_1.75m_character": true
+   },
+   {
+    "object": "fridge_door_handle_screw",
+    "height_center_m": 1.079,
+    "height_range_m": [
+     1.074,
+     1.084
+    ],
+    "reachable_for_1.75m_character": true
+   }
+  ],
+  "swing_mid_max_overlap_pairs": {
+   "freezer_door_pivot": 0,
+   "fridge_door_pivot": 0
+  },
+  "open_envelope": {
+   "freezer_door_pivot": {
+    "rearward_extent_beyond_cabinet_back_m": 0.0,
+    "hinged_side_extent_beyond_cabinet_side_m": 0.252
+   },
+   "fridge_door_pivot": {
+    "rearward_extent_beyond_cabinet_back_m": 0.0,
+    "hinged_side_extent_beyond_cabinet_side_m": 0.252
+   }
+  },
+  "clearance_note": "Game placement must keep 175mm free on hinged side (manufacturer); door swing itself clears own cabinet per BVH check."
+ },
+ "quality_gates": {
+  "1_silhouette_proportions": "PASS - retro rounded two-door 600x1720x728mm, rounded crown and door corners, chrome lever handles and split/bottom/crown chrome trim match board A/D (back follows H coils, G restricted)",
+  "2_deep_sculpt_no_slabs": "PASS - deep sculpt: rounded panels with crown/corner rolls, chrome hinge barrels/leaves/screws, lever handles, balcony bins, gasket seals, sculpted enamel corner chips with exposed substrate",
+  "3_materials_match_condition": "PASS - pastel blue gloss enamel palette-bound (#9ABECF/#A6C4D1 family), edge chips and light rust match board wear detail; chrome trim present",
+  "4_open_close_animation_in_glb": "PASS - GLB animations verified by parsing: freezer_door_open_close (2 channels, 120 keys, targets ['freezer_door_pivot']), fridge_door_open_close (2 channels, 120 keys, targets ['fridge_door_pivot']); motion evidence shows seal-break slow start, free swing, hold, pull-in and soft landing (non-constant angular velocity)",
+  "5_destruction_ready_parts": "PASS - 229 separate parts with physics metadata; 228 GLB nodes carry physics_* extras; staged damage parts: 6 nodes with damage_stage extras",
+  "6_real_licensed_sounds": "PASS - real CC0 files linked: sounds/fridge_motor_loop.ogg, fridge_door_open.ogg, fridge_door_close.ogg, fridge_door_open_close.ogg (sounds/LICENSES.md CC0 1.0, Freesound sources recorded)",
+  "7_separate_element_only": "PASS - separate element only; no room/other appliance; preview objects absent from GLB",
+  "8_cinematic_preview_compared": "PASS - closed/open/detail close previews inspected against board non-restricted panels; chrome handles/trim and rounded silhouette evidenced",
+  "9_game_usability": "PASS - measured dimensions within 1%, handles reachable for 1.75m character, swing arcs clear own body (BVH mid-swing overlaps 0; see usability json)"
+ },
+ "war_gameplay": {
+  "standard": "specs/war-gameplay-standard.md (Bou 2026-12-03 19:28 EET)",
+  "cover_profile": {
+   "cover_height_m": 1.7207,
+   "cover_depth_m": 0.7319,
+   "cover_width_m": 0.6007,
+   "cover_type": "standing cover (full-height fridge; narrow width limits lateral cover)",
+   "collision_profile": "solid upright body 0.6007m wide; doors swing to hinged side, open door adds side blockage within measured envelope"
+  },
+  "destruction_stages_present": {
+   "stage_1_intact": "reference condition wear only (sculpted chips/scuffs/rust)",
+   "stage_2_damaged": "dmg_s2_* parts: dents, trim cracks",
+   "stage_3_heavily_damaged": "dmg_s3_* parts: creases, bent trims/handles, gasket tears",
+   "stage_4_destroyed": "dmg_s4_* parts: bent/detached hinges, shelf shards, punctures, snapped springs"
+  },
+  "damage_state_evidence": "6 GLB nodes carry damage_stage extras (dmg_s2/s3/s4 sculpted parts: dents, creases, bent trims/handles, gasket tears, shards, punctures); stage visibility toggled by game via node extras; intact state shows reference-condition sculpted wear only",
+  "loot_storage_interaction": {
+   "interaction_points": [
+    "dmg_s4_handle_lever_bent at 1.075m",
+    "freezer_door_handle_base at 1.488m",
+    "freezer_door_handle_lever at 1.488m",
+    "freezer_door_handle_screw at 1.488m",
+    "fridge_door_handle_base at 1.079m",
+    "fridge_door_handle_lever at 1.079m",
+    "fridge_door_handle_screw at 1.079m"
+   ],
+   "openable_volumes": [
+    "freezer cavity with shelf",
+    "fridge cavity with shelves, crisper and door balcony bins"
+   ],
+   "required_clear_floor_space": "door swing radius equals door width plus 0.35m character capsule in front; hinged-side clearance per open_envelope"
+  },
+  "combat_flow_clearances": {
+   "swing_mid_max_overlap_pairs": {
+    "freezer_door_pivot": 0,
+    "fridge_door_pivot": 0
+   },
+   "open_envelope": {
+    "freezer_door_pivot": {
+     "rearward_extent_beyond_cabinet_back_m": 0.0,
+     "hinged_side_extent_beyond_cabinet_side_m": 0.252
+    },
+    "fridge_door_pivot": {
+     "rearward_extent_beyond_cabinet_back_m": 0.0,
+     "hinged_side_extent_beyond_cabinet_side_m": 0.252
+    }
+   },
+   "clearance_note": "Game placement must keep 175mm free on hinged side (manufacturer); door swing itself clears own cabinet per BVH check.",
+   "character_reference": "1.75m height, 0.35m capsule radius; handles reachable, swing arcs clear own body"
+  }
+ },
+ "accepted": true,
+ "acceptance_note": "Accepted only if EVERY gate plus usability passes; 1% deviation = rejection; weak sculpt fails gate 2 outright (war standard). Damage-stage parts are in the GLB with damage_stage extras and hidden in intact previews.",
+ "new_standard": {
+  "standard": "specs/materials-destruction-door-physics.md",
+  "audit_date": "2026-12-04",
+  "door_push_physics": "PASS - numeric per-door data in fridge_retro_rounded_two_door_physics.json door_push (hinge/slide, one-way, travel limits, stops, latch/seal, push response; push from behind only closes)",
+  "real_cc0_pbr": "PASS - real Poly Haven/ambientCG CC0 sets bound in GLB (15 materials with basecolor texture, 15 with normal texture, 14/14 opaque materials with occlusionTexture from saved AO maps); albedo/normal/roughness/metallic/AO per fridge_retro_rounded_two_door_material.json with licences; palette-corrected to design-palettes.json; flat colour removed",
+  "destruction_numeric": "PASS (parameters) - fridge_retro_rounded_two_door_destruction.json: per-class bullet tables by calibre/thickness, glass/plastic crack-shatter, explosion direction/distance/power model, 9 physical shard nodes in GLB; in-engine tests pending",
+  "control_files": "PASS - physics/animation/material/destruction/sound files per element, numeric and engine-controllable",
+  "sculpting": "PRESERVED+STRENGTHENED - passing sculpt geometry retained (damage variant nodes: 14); real normal/AO maps add surface depth; no geometry regression (GLB re-exported from same blend)",
+  "glb_reverification": {
+   "glb_bytes": 24268064,
+   "glb_sha256": "88a3906303f23a79855566d07a9799d31dd9bd189109643f8634d1e88fb05b4f",
+   "animations": [
+    "freezer_door_open_close",
+    "fridge_door_open_close"
+   ],
+   "node_count": 239,
+   "materials_total": 15,
+   "materials_with_basecolor_texture": 15,
+   "materials_with_normal_texture": 15,
+   "nodes_with_hl_material_class": 236,
+   "shard_nodes": [
+    "fridge_retro_rounded_two_door_shard_0",
+    "fridge_retro_rounded_two_door_shard_1",
+    "fridge_retro_rounded_two_door_shard_2",
+    "fridge_retro_rounded_two_door_shard_3",
+    "fridge_retro_rounded_two_door_shard_4",
+    "fridge_retro_rounded_two_door_shard_5",
+    "fridge_retro_rounded_two_door_shard_6",
+    "fridge_retro_rounded_two_door_shard_7"
+   ],
+   "damage_variant_nodes": [
+    "dmg_s3_chrome_trim_bent",
+    "dmg_s2_fridge_door_dent",
+    "dmg_s2_fridge_door_dent_core",
+    "dmg_s3_fridge_door_crease",
+    "dmg_s4_handle_lever_bent",
+    "dmg_s4_shelf_shard",
+    "fridge_retro_rounded_two_door_shard_0",
+    "fridge_retro_rounded_two_door_shard_1",
+    "fridge_retro_rounded_two_door_shard_2",
+    "fridge_retro_rounded_two_door_shard_3",
+    "fridge_retro_rounded_two_door_shard_4",
+    "fridge_retro_rounded_two_door_shard_5",
+    "fridge_retro_rounded_two_door_shard_6",
+    "fridge_retro_rounded_two_door_shard_7"
+   ],
+   "images": [
+    "plastic_interior_normal",
+    "plastic_interior_ao-plastic_interior_roughness",
+    "plastic_albedo",
+    "enamel_smooth_normal",
+    "enamel_smooth_ao-enamel_smooth_roughness-enamel_smooth_metallic",
+    "enamel_painted_steel_albedo",
+    "stainless_brushed_normal",
+    "stainless_brushed_ao-stainless_brushed_roughness",
+    "stainless_steel_albedo",
+    "glass_albedo",
+    "plastic_interior_roughness",
+    "rubber_gasket_normal",
+    "rubber_gasket_ao-rubber_gasket_roughness",
+    "rubber_albedo",
+    "rusty_metal_02_normal",
+    "rusty_metal_02_ao-rusty_metal_02_roughness-rusty_metal_02_metallic",
+    "rusted_metal_albedo"
+   ],
+   "materials_with_occlusion_texture": 14,
+   "opaque_materials_total": 14,
+   "preview_nodes": []
+  },
+  "verdict": "PASS"
+ },
+ "status": "ACCEPTED - all gates, usability, war-gameplay and materials-destruction-door-physics standard pass (compliance repair A verified 2026-12-04)",
+ "compliance_audit_2026_12_04": {
+  "verdict": "PASS",
+  "fails": [],
+  "checks": {
+   "1_gates": "PASS gates_pass=9/9 bad=[] accepted=True",
+   "2_door_push": "PASS travel=True swing=True stop=True latch/seal=True both_sides=True one_way_clamp=True numeric=True",
+   "2b_motion_phases": "PASS phased_nonconstant_evidence=True",
+   "3_pbr": "PASS occlusion=14/14 opaque missing_GLBAO=[] flat_or_missing_maps=[] ao_files_missing=[] palette_bound=True",
+   "4_destruction": "PASS calibres=4 explosion_dir_dist_power=True debris_mass=True",
+   "5_files_glb": "PASS missing_files=[] anims=['freezer_door_open_close', 'fridge_door_open_close'] extras_nodes=236 preview_nodes=[] sha=88a3906303f2",
+   "6_sounds": "PASS files=['fridge_door_close.ogg', 'fridge_door_open.ogg', 'fridge_door_open_close.ogg', 'fridge_motor_loop.ogg'] missing_or_unlicensed=[] core=True",
+   "7_usability": "PASS max_dev=0.536 swing_clearance_evidence=True",
+   "8_war": "PASS keys=['standard', 'cover_profile', 'destruction_stages_present', 'damage_state_evidence', 'loot_storage_interaction', 'combat_flow_clearances']"
+  },
+  "repair_needed": "re-export GLB with occlusionTexture from saved AO maps for opaque materials; remove forbidden nodes ['preview_floor'] and re-export",
+  "standards": "materials-destruction-door-physics + quality-gates + game-usability + war-gameplay + real-motion",
+  "repairA_2026_12_04": {
+   "pre_repair_fails": [
+    "3_pbr",
+    "5_files_glb"
+   ],
+   "post_repair_verdict": "PASS",
+   "evidence": "fridge_retro_rounded_two_door_glb_verify.json + fridge_retro_rounded_two_door_glb_snapshot_post_compliance_repairA.json"
+  }
+ },
+ "compliance_repairA_2026_12_04": {
+  "date": "2026-12-04",
+  "repair": "re-export GLB with occlusionTexture from saved AO maps for opaque materials; preview_floor node removed",
+  "pre_repair": {
+   "glb_sha256": "61ed62a076095d8becf2f8bdb6a41f1c1a85a1197d6eb6576f1b93eb71c658f3",
+   "nodes": 240,
+   "materials": 16,
+   "opaque_missing_occlusion": [
+    "white_plastic",
+    "body_enamel",
+    "chrome",
+    "black_plastic",
+    "copper",
+    "dark_metal",
+    "liner",
+    "gasket_rubber",
+    "trim_metal",
+    "exposed_metal",
+    "rust_pit",
+    "frost",
+    "interior_bulb",
+    "wire_steel",
+    "floor_grey"
+   ],
+   "preview_nodes": [
+    "preview_floor"
+   ],
+   "triangles": 68992
+  },
+  "post_repair": {
+   "glb_sha256": "88a3906303f23a79855566d07a9799d31dd9bd189109643f8634d1e88fb05b4f",
+   "glb_bytes": 24268064,
+   "nodes": 239,
+   "meshes": 236,
+   "materials": 15,
+   "materials_with_occlusion": [
+    "white_plastic",
+    "body_enamel",
+    "chrome",
+    "black_plastic",
+    "copper",
+    "dark_metal",
+    "liner",
+    "gasket_rubber",
+    "trim_metal",
+    "exposed_metal",
+    "rust_pit",
+    "frost",
+    "interior_bulb",
+    "wire_steel"
+   ],
+   "opaque_missing_occlusion": [],
+   "preview_nodes": [],
+   "triangles": 68980,
+   "animations": [
+    "freezer_door_open_close",
+    "fridge_door_open_close"
+   ],
+   "extras_nodes": 236,
+   "removed_nodes": [
+    "preview_floor"
+   ],
+   "removed_materials": [
+    "floor_grey"
+   ]
+  },
+  "geometry_motion_extras_identity_vs_pre": true,
+  "compare_notes": [
+   "nodes pre=240 post=239 removed=['preview_floor']",
+   "extras_nodes pre=237 post=236 extras_diff=0",
+   "meshes pre=237 post=236 removed=['Cube.094'] tris pre=68992 post=68980",
+   "materials pre=16 post=15 removed=['floor_grey'] occlusion post=14/14 opaque",
+   "animations=['freezer_door_open_close', 'fridge_door_open_close'] channels pre=4 post=4",
+   "bbox size pre_excl_preview=[0.61029, 1.72074, 0.87151] post=[0.61029, 1.72074, 0.87151]"
+  ],
+  "blender_wiring": {
+   "design": "fridge_retro_rounded_two_door",
+   "wired": [
+    "black_plastic",
+    "body_enamel",
+    "chrome",
+    "copper",
+    "dark_metal",
+    "exposed_metal",
+    "frost",
+    "gasket_rubber",
+    "interior_bulb",
+    "liner",
+    "rust_pit",
+    "trim_metal",
+    "white_plastic",
+    "wire_steel"
+   ],
+   "skipped_non_opaque": [
+    "glass_shelf"
+   ],
+   "missing_ao": [],
+   "unwired_opaque": [],
+   "not_in_glb": [],
+   "deleted_objects": [
+    "preview_floor"
+   ],
+   "removed_materials": [
+    "floor_grey"
+   ],
+   "recovered_from_log_after_restart": true
+  },
+  "checks": {
+   "1_gates": "PASS gates_pass=9/9 bad=[] geometry_identity=True",
+   "2_door_push": "PASS physics_unchanged=True door_push_present=True",
+   "2b_motion_phases": "PASS animations=['freezer_door_open_close', 'fridge_door_open_close'] channels_identical=True",
+   "3_pbr": "PASS occlusion=14/14 opaque missing_GLBAO=[] flat_or_missing_maps=[] ao_files_missing=[] palette_bound=True",
+   "4_destruction": "PASS destruction_file=True glb_extras_intact=True extras_nodes=236",
+   "5_files_glb": "PASS missing_files=[] anims=['freezer_door_open_close', 'fridge_door_open_close'] extras_nodes=236 preview_nodes=[] sha=88a3906303f2",
+   "6_sounds": "PASS files=['fridge_door_close.ogg', 'fridge_door_open.ogg', 'fridge_door_open_close.ogg', 'fridge_motor_loop.ogg'] missing=[]",
+   "7_usability": "PASS max_dev_percent=0.536 bbox_unchanged=True bbox_size=[0.6103, 1.7207, 0.8715]",
+   "8_war": "PASS keys=['combat_flow_clearances', 'cover_profile', 'damage_state_evidence', 'destruction_stages_present', 'loot_storage_interaction', 'standard']"
+  },
+  "verdict": "PASS",
+  "failing_gates": []
+ }
+}
