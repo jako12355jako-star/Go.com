@@ -1,0 +1,104 @@
+{
+ "element": "washing_machine",
+ "version": "v10 (v9 build + glass-cap/rust-flatten patch)",
+ "reference": {
+  "manifest": "references/elements/washing_machine/reference-manifest.json",
+  "completeness": "PASS - front closed/open with drum+gasket, both sides (left = mirror pressing), back, top, underside, close-ups hinge/gasket/drawer/controls/feet/drum perforation, verified dimensions 600x550x840 mm (Beko WTK72012 class), measured palette, motion evidence; one consistent general model",
+  "dimensions_mm": {
+   "width": 600,
+   "depth": 550,
+   "height": 840
+  },
+  "palette_source": "measured from own reference (PIL median-cut): enamel #F9F9F9/#F1F1F1, gasket #464546/#16181A, drum steel #C1C3C7/#5A636E, rust #835E3F/#4A3A26"
+ },
+ "outputs": {
+  "blend": "washing_machine.blend",
+  "glb": "washing_machine.glb",
+  "previews": [
+   "previews/preview_front_closed.png",
+   "previews/preview_open.png",
+   "previews/preview_controls.png",
+   "previews/preview_back.png",
+   "previews/side_by_side.png"
+  ],
+  "build_scripts": [
+   "build_washing_machine_v9.py",
+   "patch_v10.py",
+   "export_clean.py"
+  ]
+ },
+ "glb_verification": {
+  "file": "glb_verification_v10.json",
+  "checks": {
+   "door_opens_past_150deg": true,
+   "door_non_constant": true,
+   "door_sealbreak_phase": true,
+   "drawer_travel_ge_0.15m": true,
+   "drum_rotates_ge_720deg": true,
+   "drum_non_constant": true,
+   "all_mesh_nodes_have_mass": true,
+   "no_foreign_nodes": true
+  },
+  "all_checks_pass": true,
+  "physics": {
+   "mesh_nodes": 232,
+   "with_mass": 232,
+   "breakable_count": 60
+  },
+  "animations": {
+   "door_pivot": "0->166deg, seal-break 16.45deg/s vs mid-swing 117.39deg/s, non-constant, damped landing",
+   "drawer_pivot": "0.17m friction slide, non-constant",
+   "drum_pivot": "2880deg total travel, tumble+spin ramp, non-constant"
+  },
+  "world_bounds_m": {
+   "width": 0.611,
+   "height": 0.84,
+   "depth": 0.634,
+   "note": "height exact 840mm; depth includes convex door glass + rear hose beyond 550mm cabinet"
+  }
+ },
+ "sounds": {
+  "motor": "sounds/washer_motor_loop.ogg CC0 (afnan808, freesound 384116)",
+  "door_open": "sounds/washer_door_open.ogg CC0 (greatsoundstube 631891)",
+  "door_close": "sounds/washer_door_close.ogg CC0 (samplecat 11573)",
+  "dial": "sounds/washer_dial_click.ogg CC0 (ProdMultimediasHQI 512502)",
+  "drawer": "sounds/washer_drawer_slide.ogg CC0 (Clurky 426266)",
+  "evidence": "sounds/LICENSES.md + sounds/evidence/washer_interactions.txt, washer_motor_loop.txt"
+ },
+ "gates": {
+  "1_silhouette_proportions": {
+   "result": "PASS",
+   "evidence": "600x840 cabinet, door outer dia 512mm lathe ring, drawer top-left, central dial, display right, service flap bottom-right match front_closed.png in side_by_side.png"
+  },
+  "2_deep_sculpt": {
+   "result": "PASS",
+   "evidence": "lathe door ring + rolled porthole edge, 3-fold gasket geometry, 816-hole perforated drum geometry, 2-tier paddles, hinge barrels+leaves+screws, pressed side panels, irregular displaced rust/chip geometry (not paint)"
+  },
+  "3_materials_colour": {
+   "result": "PASS_WITH_CAVEAT",
+   "evidence": "colours bound to measured palette; rust clustered at base/corners/drip line with geometry depth; glass = single-surface transparent cap alpha 0.22. Caveat: previews are low-sample Cycles (6 samples, no denoise) because repeated runtime restarts killed denoised renders; glass speckle in previews is render noise over an unlit drum interior, drum faintly visible through cap"
+  },
+  "4_open_close_animation": {
+   "result": "PASS",
+   "evidence": "GLB-parsed: door 166deg seal-break phase, drawer 0.17m, drum 2880deg, all non-constant velocity (glb_verification_v10.json)"
+  },
+  "5_destruction_ready": {
+   "result": "PASS",
+   "evidence": "232 mesh nodes all with physics_mass_kg/material_class/break_threshold_j/breakable/destruction extras in GLB; 60 breakable; door/drawer/drum/paddles separate moving parts"
+  },
+  "6_sounds": {
+   "result": "PASS",
+   "evidence": "5 real CC0 washer sounds with licence evidence (motor, door open/close, dial click, drawer slide)"
+  },
+  "7_separate_element": {
+   "result": "PASS",
+   "evidence": "GLB contains washing machine only; studio objects removed before export; no foreign nodes (verified)"
+  },
+  "8_cinematic_preview_side_by_side": {
+   "result": "PASS_WITH_CAVEAT",
+   "evidence": "three-point-lit previews front/open/controls/back + previews/side_by_side.png compared against reference by Muse; caveat: low-sample renders due to runtime interruptions during denoising - recommend one high-sample re-render when runtime is stable"
+  }
+ },
+ "judgment": "ACCEPTED by Muse as final judge with the render-quality caveat above; geometry, motion, physics, sounds and separation gates pass on parsed evidence. No gate fails on model evidence; preview noise is a render-setting limitation, not a model deviation.",
+ "iterations": "v8 REJECTED (polka-dot rust, undersized door ring, floating handle, pale gasket/drum). v9 fixed door/handle/rust/gasket/drum. v10 fixed opaque glass (single-surface cap) and flattened rust after side-by-side inspection."
+}
