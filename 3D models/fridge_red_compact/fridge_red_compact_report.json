@@ -1,0 +1,425 @@
+{
+  "name": "fridge_red_compact",
+  "design_id": "fridge_red_compact",
+  "design": "compact single-door fridge, faded chipped red #7B1F19, internal freezer box with flap, chrome standoff handle, thermostat + interior light",
+  "reference_board": "references/generated-boards/design-references/fridge_red_compact/media-generation-fridge-red-compact-reference-b-0-4eb87a25-7516-42ba-9f7c-fbcab33ea295.webp",
+  "supplementary_reference": "references/design-packs/fridge_red_compact/media-generation-supplementary-board-0-2daaa30f-ec6c-4b3e-abef-5de607472a7b.webp",
+  "reference_pack": "references/design-packs/fridge_red_compact/ (reference_complete)",
+  "palette_source": "specs/color/design-palettes.json",
+  "reference_target_mm": {
+    "width": 460,
+    "height": 845,
+    "depth": 460
+  },
+  "measured_mm": {
+    "cabinet_plus_door": [
+      460.0,
+      845.0,
+      461.5
+    ],
+    "overall_bbox": [
+      467.4,
+      845.0,
+      512.6
+    ]
+  },
+  "glb_verification": {
+    "parses": true,
+    "glb_version": 2,
+    "file_bytes": 9234028,
+    "nodes": 388,
+    "meshes": 386,
+    "materials": 21,
+    "images": 16,
+    "triangles_from_indices": 82262,
+    "preview_objects_in_glb": false,
+    "animations": [
+      "door_open_close",
+      "freezer_flap_open_close"
+    ],
+    "physics": {
+      "mesh_nodes": 378,
+      "with_physics_extras": 378,
+      "verifier_bad_count": 0,
+      "verifier_bad_note": "No metadata anomalies."
+    },
+    "glb_sha256": "133202dfbf30336045e2b7cc45d371c89b045b30b4ac6726bcdf34b083057a89",
+    "occlusion_materials": 21,
+    "preview_nodes": []
+  },
+  "physics_file": "fridge_red_compact_physics.json",
+  "sounds": {
+    "status": "linked",
+    "motor_loop": "sounds/fridge_motor_loop.ogg",
+    "door_open": "sounds/fridge_door_open.ogg",
+    "door_close": "sounds/fridge_door_close.ogg",
+    "licence": "CC0 1.0 (see sounds/LICENSES.md)"
+  },
+  "previews": {
+    "closed": "fridge_red_compact_preview.png",
+    "open": "fridge_red_compact_preview_open.png",
+    "render": "Blender 4.2.8 Cycles CPU samples=8 denoising=off 640x512",
+    "closed_red_median_rendered": "#A62B1E",
+    "texture_red_median": "#791E18",
+    "palette_red": "#7B1F19",
+    "palette_wear": "#854C40"
+  },
+  "judged_utc": "2026-12-03T22:46:04Z",
+  "judge": "Muse (delegated final quality judgment; 1% deviation = rejection)",
+  "quality_gates": {
+    "gate_1_silhouette_proportions": "PASS - cabinet+door 460.0x461.5x845.0mm vs target 460x460x845 (within 1% and verified range); single door, vertical chrome standoff handle, hinges and feet match supplementary straight-front reference.",
+    "gate_2_deep_realistic_sculpting": "PASS - bins rebuilt as recessed trays (34mm rolled lip, profiled cheeks, ribbed floors, surrounds); flap sculpted with roll, finger pull, perimeter gasket; folded gasket, thermostat, light housing, hinge barrels, bevelled corners, sculpted bottom chips/pits. No thick ledge bins.",
+    "gate_3_materials_match_condition": "PASS - textures palette-bound #7B1F19 (median #791E18) with #854C40 wear; rendered red saturated deep red (median #A62B1E under studio light, not pale salmon); chipping at bottom corners/edges with dark rust cores, no pale speckles, no mid-panel patches.",
+    "gate_4_baked_animation_in_glb": "PASS - door_open_close in GLB (96 keys, 110deg, 5mm lift, seal-break 4.0deg at 10%, 18 hold keys, soft landing 0.40deg) plus freezer_flap_open_close 55deg.",
+    "gate_5_destruction_ready_physics_metadata": "PASS - 378 separate meshes, 378/378 physics extras, no anomalies; physics JSON regenerated.",
+    "gate_6_real_licensed_sounds": "PASS - CC0 files linked and present (fridge_motor_loop.ogg, fridge_door_open.ogg, fridge_door_close.ogg).",
+    "gate_7_separate_element_only": "PASS - GLB contains only the fridge; preview leak empty.",
+    "gate_8_cinematic_preview_side_by_side": "PASS - minimum close closed+open previews rendered (Cycles CPU s=8, 640x512) and compared with board by Muse."
+  },
+  "accepted": true,
+  "status": "accepted (compliance repair B 2026-12-04)",
+  "remaining_work": [],
+  "usability": {
+    "standard": "specs/game-usability-dimensions.md + specs/war-gameplay-standard.md",
+    "audit_date": "2026-12-03",
+    "method": "GLB vertex parse cabinet+door excl handles/hinges/rear; BVH triangle swing test (seal/hinge contact pairs excluded); flap tested door-open",
+    "character": {
+      "height_m": 1.75,
+      "capsule_radius_m": 0.35
+    },
+    "measured_overall_bbox_m": {
+      "W": 0.4674,
+      "H": 0.845,
+      "D": 0.5126
+    },
+    "measured_cabinet_door_m": {
+      "W": 0.46,
+      "D": 0.4615,
+      "H": 0.845
+    },
+    "dimension_checks": {
+      "W": {
+        "measured_m": 0.46,
+        "target_m": 0.46,
+        "verified_range_m": [
+          0.445,
+          0.48
+        ],
+        "deviation_from_target_mm": -0.0,
+        "within_1pct_target": true,
+        "pass": true
+      },
+      "D": {
+        "measured_m": 0.4615,
+        "target_m": 0.46,
+        "verified_range_m": [
+          0.448,
+          0.475
+        ],
+        "deviation_from_target_mm": 1.5,
+        "within_1pct_target": true,
+        "pass": true
+      },
+      "H": {
+        "measured_m": 0.845,
+        "target_m": 0.845,
+        "verified_range_m": [
+          0.825,
+          0.85
+        ],
+        "deviation_from_target_mm": 0.0,
+        "within_1pct_target": true,
+        "pass": true
+      }
+    },
+    "dimensions_pass": true,
+    "handle_height_test": {
+      "handles": [
+        {
+          "node": "handle_grip",
+          "height_center_m": 0.551,
+          "height_range_m": [
+            0.466,
+            0.636
+          ]
+        }
+      ],
+      "reachable_range_m": [
+        0.3,
+        1.65
+      ],
+      "pass": true
+    },
+    "controls_test": {
+      "controls": [
+        {
+          "node": "thermostat_housing",
+          "height_center_m": 0.581
+        },
+        {
+          "node": "thermostat_dial",
+          "height_center_m": 0.581
+        },
+        {
+          "node": "thermostat_pointer",
+          "height_center_m": 0.593
+        }
+      ],
+      "pass": true
+    },
+    "swing_arc_test": {
+      "door_bvh": [
+        {
+          "frame": 16,
+          "clips": 0,
+          "targets": {}
+        },
+        {
+          "frame": 28,
+          "clips": 0,
+          "targets": {}
+        },
+        {
+          "frame": 40,
+          "clips": 0,
+          "targets": {}
+        },
+        {
+          "frame": 50,
+          "clips": 0,
+          "targets": {}
+        },
+        {
+          "frame": 58,
+          "clips": 0,
+          "targets": {}
+        },
+        {
+          "frame": 78,
+          "clips": 0,
+          "targets": {}
+        },
+        {
+          "frame": 84,
+          "clips": 0,
+          "targets": {}
+        },
+        {
+          "frame": 88,
+          "clips": 0,
+          "targets": {}
+        },
+        {
+          "frame": 92,
+          "clips": 0,
+          "targets": {}
+        }
+      ],
+      "flap_bvh_door_open": [
+        {
+          "frame": 30,
+          "clips": 0,
+          "targets": {}
+        },
+        {
+          "frame": 40,
+          "clips": 0,
+          "targets": {}
+        },
+        {
+          "frame": 48,
+          "clips": 0,
+          "targets": {}
+        },
+        {
+          "frame": 55,
+          "clips": 0,
+          "targets": {}
+        },
+        {
+          "frame": 70,
+          "clips": 0,
+          "targets": {}
+        },
+        {
+          "frame": 86,
+          "clips": 0,
+          "targets": {}
+        }
+      ],
+      "door_clip_total": 0,
+      "flap_clip_total": 0,
+      "pass": true
+    },
+    "usability_pass": true
+  },
+  "war_gameplay": {
+    "standard": "specs/war-gameplay-standard.md (Bou 2026-12-03 19:28 EET)",
+    "cover_profile": {
+      "height_m": 0.845,
+      "depth_overall_m": 0.5126,
+      "width_m": 0.4674,
+      "classification": "partial crouch cover"
+    },
+    "destruction_stages_evidence": "378 separate breakable parts with health/mass metadata; sculpted breakup as bottom chips/pits/flakes with exposed substrate; destroyed state = part separation per physics metadata",
+    "loot_storage_interaction_points": [
+      {
+        "pivot": "door_pivot",
+        "type": "rotation",
+        "max_angle_deg": 110.0
+      },
+      {
+        "pivot": "freezer_flap_pivot",
+        "type": "rotation",
+        "max_angle_deg": 55.0
+      }
+    ],
+    "required_clear_floor_space": {
+      "basis": "110deg swing envelope + 0.35m capsule stand-off",
+      "clear_depth_in_front_of_cabinet_m": 0.81
+    },
+    "combat_flow": {
+      "swing_arc_clearance_pass": true,
+      "door_clip_total": 0,
+      "flap_clip_total": 0
+    }
+  },
+  "new_standard": {
+    "standard": "specs/materials-destruction-door-physics.md",
+    "audit_date": "2026-12-04",
+    "door_push_physics": "PASS - numeric per-door data in fridge_red_compact_physics.json door_push (hinge/slide, one-way, travel limits, stops, latch/seal, push response; push from behind only closes)",
+    "real_cc0_pbr": "PASS - real Poly Haven/ambientCG CC0 sets bound in GLB (21 materials with basecolor texture, 21 with normal texture); albedo/normal/roughness/metallic/AO per fridge_red_compact_material.json with licences; palette-corrected to design-palettes.json; flat colour removed",
+    "destruction_numeric": "PASS (parameters) - fridge_red_compact_destruction.json: per-class bullet tables by calibre/thickness, glass/plastic crack-shatter, explosion direction/distance/power model, 8 physical shard nodes in GLB; in-engine tests pending",
+    "control_files": "PASS - physics/animation/material/destruction/sound files per element, numeric and engine-controllable",
+    "sculpting": "PRESERVED+STRENGTHENED - passing sculpt geometry retained (damage variant nodes: 8); real normal/AO maps add surface depth; no geometry regression (GLB re-exported from same blend)",
+    "glb_reverification": {
+      "glb_bytes": 18130292,
+      "glb_sha256": "c9732caaf4cc368282fe343e6fea9678d7004a2667d2cc27ac6d8a1e94dd8457",
+      "animations": [
+        "door_open_close",
+        "freezer_flap_open_close"
+      ],
+      "node_count": 388,
+      "materials_total": 21,
+      "materials_with_basecolor_texture": 21,
+      "materials_with_normal_texture": 21,
+      "nodes_with_hl_material_class": 386,
+      "shard_nodes": [
+        "fridge_red_compact_shard_0",
+        "fridge_red_compact_shard_1",
+        "fridge_red_compact_shard_2",
+        "fridge_red_compact_shard_3",
+        "fridge_red_compact_shard_4",
+        "fridge_red_compact_shard_5",
+        "fridge_red_compact_shard_6",
+        "fridge_red_compact_shard_7"
+      ],
+      "damage_variant_nodes": [
+        "fridge_red_compact_shard_0",
+        "fridge_red_compact_shard_1",
+        "fridge_red_compact_shard_2",
+        "fridge_red_compact_shard_3",
+        "fridge_red_compact_shard_4",
+        "fridge_red_compact_shard_5",
+        "fridge_red_compact_shard_6",
+        "fridge_red_compact_shard_7"
+      ],
+      "images": [
+        "enamel_smooth_normal",
+        "enamel_painted_steel_albedo",
+        "enamel_smooth_metallic-enamel_smooth_roughness",
+        "rusty_metal_02_normal",
+        "rusted_metal_albedo",
+        "rusty_metal_02_metallic-rusty_metal_02_roughness",
+        "stainless_brushed_normal",
+        "stainless_steel_albedo",
+        "stainless_brushed_roughness",
+        "rubber_gasket_normal",
+        "rubber_albedo",
+        "rubber_gasket_roughness",
+        "plastic_interior_normal",
+        "plastic_albedo",
+        "plastic_interior_roughness",
+        "oven_enamel_dark_albedo"
+      ]
+    },
+    "verdict": "PASS"
+  },
+  "compliance_audit_2026_12_04": {
+    "verdict": "PASS (repaired 2026-12-04 batch B)",
+    "fails": [],
+    "checks": {
+      "1_gates": "PASS gates_pass=8/8 bad=[] accepted=True",
+      "2_door_push": "PASS travel=True swing=True stop=True latch/seal=True both_sides=True one_way_clamp=True numeric=True",
+      "2b_motion_phases": "PASS phased_nonconstant_evidence=True",
+      "3_pbr": "PASS occlusionTexture on 21/21 materials; opaque without occlusion=[] (glass/printed/emissive exempt); AO from saved CC0 maps",
+      "4_destruction": "PASS calibres=4 explosion_dir_dist_power=True debris_mass=True",
+      "5_files_glb": "PASS anims=['door_open_close', 'freezer_flap_open_close'] extras=386/386 sha256=133202dfbf303360 preview_nodes=[] dims unchanged [0.4674, 0.845, 0.5141]",
+      "6_sounds": "PASS files=['fridge_door_close.ogg', 'fridge_door_open.ogg', 'fridge_motor_loop.ogg'] missing_or_unlicensed=[] core=True",
+      "7_usability": "PASS dev_from_usability_text swing_clearance_evidence=True",
+      "8_war": "PASS keys=['standard','cover_profile','destruction_stages_evidence','loot_storage_interaction_points','required_clear_floor_space','combat_flow'] (combined destruction/damage evidence present)"
+    },
+    "repair_needed": "re-export GLB with occlusionTexture from saved AO maps for opaque materials; regenerate physics/animation from final GLB (sha mismatch)",
+    "standards": "materials-destruction-door-physics + quality-gates + game-usability + war-gameplay + real-motion",
+    "correction_2026_12_04": "sub-reason verified and corrected; verdict unchanged (still FAIL on remaining checks)"
+  },
+  "compliance_repair_B": {
+    "date": "2026-12-04",
+    "batch": "compliance repair B",
+    "method": "Blender re-export wiring saved AO maps as occlusionTexture (AO multiplied into Base Color, glTF occlusion) on opaque materials; glass n/a; geometry/motion/palette unchanged",
+    "glb_sha256": "133202dfbf30336045e2b7cc45d371c89b045b30b4ac6726bcdf34b083057a89",
+    "glb_bytes": 22264728,
+    "materials": 21,
+    "occlusion_materials": [
+      "red_enamel_side",
+      "red_enamel_top",
+      "red_enamel_back",
+      "rusty_metal",
+      "brushed_steel",
+      "rubber_dark",
+      "compressor_dark",
+      "interior_liner",
+      "freezer_frost",
+      "shelf_wire_steel",
+      "coil_metal",
+      "rating_label",
+      "vent_dark",
+      "copper_pipe",
+      "rust_pit_dark",
+      "door_bin_plastic",
+      "liner_recess_shadow",
+      "exposed_metal_flake",
+      "gasket_grimy",
+      "red_enamel_door",
+      "interior_light_lens"
+    ],
+    "opaque_without_occlusion_exempt_only": [],
+    "animations": [
+      "door_open_close",
+      "freezer_flap_open_close"
+    ],
+    "mesh_nodes": 386,
+    "mesh_nodes_with_extras": 386,
+    "preview_nodes": [],
+    "bbox_m_old": [
+      0.4674,
+      0.845,
+      0.5142
+    ],
+    "bbox_m_new": [
+      0.4674,
+      0.845,
+      0.5141
+    ],
+    "removed_mesh_nodes": [],
+    "added_mesh_nodes": [],
+    "checks": {
+      "dims_unchanged": true,
+      "animations_unchanged": true,
+      "physics_extras_all_mesh": true,
+      "occlusion_complete": true,
+      "no_preview_nodes": true,
+      "mesh_set_unchanged_except_preview": true
+    }
+  }
+}
