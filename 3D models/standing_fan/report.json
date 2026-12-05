@@ -1,0 +1,255 @@
+{
+ "element": "standing_fan",
+ "design": "Fan design #1 of 12 - aged cream 16-inch pedestal standing fan, chrome telescopic upper pole, round weighted base",
+ "date": "2026-12-04",
+ "build": "Gate-3 repair rebuild (build_standing_fan.py, build_gate3_repair2.log + export_gate3b.log). Palette re-measured 2026-12-04 by region sampling (lit cream motor #E6E0CB/base #E8E6D6/lower pole #E8E4D2, blade medians #C7C3B6-#D0C9BA through grille, chrome pole p90 #F4F4F4); AgX saturation correction applied so rendered cream matches the reference photos. Vertex grime changed to patch-only maximum mix (prior 65% baseline greyed blades). Materials converted to real downloaded CC0 PBR sets per specs/materials-destruction-door-physics.md: Poly Haven painted_metal_shutter (cream painted metal), ambientCG Plastic001 (cream/dark plastic), ambientCG Metal001 (bright worn chrome), ambientCG Rubber001; palette-corrected albedos, normal/roughness/metallic/AO maps in textures/ with licences in textures/source_cc0/ (prep_pbr_textures.py). Blade sculpt deepened (camber 7.5 mm, rib 2.6 mm, solidify 2.0 mm), 4 blades restored per anchors/board/manifest. Preview lighting rebuilt: bright seamless white studio + camera-invisible dark reflector cards for chrome contrast, 800 px gate previews.",
+ "files": {
+  "blend": "standing_fan.blend",
+  "glb": "standing_fan.glb",
+  "physics": "standing_fan_physics.json",
+  "build_script": "build_standing_fan.py",
+  "previews": [
+   "preview_front.png",
+   "preview_side.png",
+   "preview_back.png",
+   "preview_top.png",
+   "preview_underside.png",
+   "preview_closeup_grille.png",
+   "preview_control.png"
+  ],
+  "comparison": "standing_fan_comparison.png (matched rows: anchor photos for full front/side, board panels for back/top/underside/pod/grille close-ups)",
+  "sounds_dir": "sounds/",
+  "verification": [
+   "verify_gate3_repair.json",
+   "verify_clearance_gate3.json",
+   "verify_pod_gate3.json"
+  ],
+  "materials": "standing_fan_materials.json",
+  "destruction": "standing_fan_destruction.json",
+  "animation": "standing_fan_animation.json",
+  "sound_links": "standing_fan_sounds.json",
+  "textures_dir": "textures/ (45 palette-corrected PBR maps + source_cc0 licences)"
+ },
+ "reference": {
+  "genuine_standing_fan": true,
+  "sources": "standing_anchor_front.jpg + standing_anchor_side.jpg (real product photos, one cream pedestal fan) and same-model board media-generation-standing-reference-board-0-b9a82eba-ccd7-4aee-ab0a-0cd9ee42c916.webp (front, both sides, back, top, base underside, speed-pod close-up, grille/blade close-up). Retired desk-fan board/anchors retained for provenance only.",
+  "palette_file": "references/elements/standing_fan/palette-standing.json (re-measured 2026-12-04; palette.json mirrors it). GLB carries PBR baseColor/metallicRoughness/normal textures on 12/12 materials, TEXCOORD_0 + COLOR_0 on 115/115 primitives.",
+  "blade_count_conflict": "RESOLVED 2026-12-04: rotor rebuilt with 4 blades matching both anchor photos, every board panel and reference-manifest-standing.json (blade_count 4). The interim 3-blade build is retired."
+ },
+ "coordinator_items": {
+  "blades_grey_dirty_translucent": "FIXED - 4 sculpted cream opaque blades (camber/rib/solidify deepened, alpha 1, transmission 0), cream plastic PBR albedo #E2D3AC, patch-only dust mix max 7%; close-up preview shows solid cream blades matching anchors/board.",
+  "grille_dark_vs_bright_chrome": "FIXED - chrome PBR (ambientCG Metal001, albedo #DEDEDC, metallic 1.0, roughness 0.09-0.20) on all front/rear grille wires; bright studio + dark reflector cards give bright highlights with dark edge reflections like the anchors.",
+  "pole_grey_vs_chrome": "FIXED - telescopic upper pole uses the same bright chrome PBR set; side/front previews show chrome pole with dark reflection bands like the side anchor.",
+  "previews_dark": "FIXED - all 7 gate previews regenerated full-frame at 800 px in a bright seamless white studio (AgX exposure 0, camera-ray white background); element fills the frame in every view.",
+  "blades_4_vs_3": "FIXED - 4 blades per standing reference (see reference.blade_count_conflict).",
+  "materials_standard_2026_12_03_2252": "APPLIED - real CC0 PBR sets with saved licences, palette-corrected colours, numeric per-element physics/animation/material/destruction/sound files; bullet/explosion/push systems numeric and marked UNVERIFIED in engine (standing_fan_destruction.json). No doors on this element; door-like tilt/oscillation joints record hinge type, travel limits, stops, latch and push response, with both-extremes clearance verified in GLB space."
+ },
+ "measured_dimensions_m": {
+  "overall_bbox_xyz": [
+   0.4549,
+   1.259,
+   0.6258
+  ],
+  "overall_height_incl_top_clip": 1.259,
+  "grille_top_height": 1.2522,
+  "blade_hub_centre_height": 1.025,
+  "grille_diameter": 0.4504,
+  "base_diameter": 0.4,
+  "base_height": 0.048,
+  "control_pod_centre_height": 0.7,
+  "control_pod_size": [
+   0.052,
+   0.0322,
+   0.136
+  ],
+  "button_heights": [
+   0.6685,
+   0.7315
+  ],
+  "height_collar_centre": 0.51,
+  "tilt_wing_knob_height": 0.985,
+  "oscillation_clutch_knob_height": 1.107,
+  "method": "Measured from exported GLB (verify_clearance_gate3.json / verify_gate3_repair.json), glTF Y-up metres. Bbox unchanged by the repair (453.8 x 1259.0 x 625.8 mm); grille top 1.2522 m, blade hub centre 1.025 m."
+ },
+ "game_usability": {
+  "character_reference": "1.75 m adult, capsule radius ~0.35 m (specs/game-usability-dimensions.md)",
+  "height_band_1.1_to_1.3m": "PASS - 1.259 m overall (grille top 1.2522 m)",
+  "blade_centre_band_1.0_to_1.2m": "PASS - 1.025 m",
+  "controls_reachable": "PASS - speed buttons 0.669-0.732 m, pod centre 0.700 m, tilt wing knob 0.985 m, oscillation clutch knob 1.107 m, height collar knob 0.510 m",
+  "footprint": "Round base 0.40 m diameter; freestanding appliance, does not block passage",
+  "motion_clearance_vs_stand_mm": {
+   "oscillation_yaw_pm40_min": 12.6,
+   "tilt_baked_range_-12_to_+20": {
+    "tilt_-12deg": 6.6,
+    "tilt_0deg": 12.6,
+    "tilt_20deg": 10.7
+   },
+   "combined_min_mm": 6.6,
+   "method": "11,278 sampled head vertices (all tilt-pivot descendants) vs pole/collar/base in GLB space through yaw and tilt (verify_clearance.py). No intersection in the baked motion range."
+  },
+  "motion_clearance_vs_control_pod_mm": {
+   "minimum_mm": 5.1,
+   "worst_cases": {
+    "yaw-40_tilt20": 5.1,
+    "yaw40_tilt20": 5.1,
+    "yaw0_tilt20": 8.7,
+    "yaw0_tilt0": 71.6
+   },
+   "method": "Per-part pod bounding boxes vs head vertices at yaw -40/0/+40 x tilt -12/0/+20 (verify_pod_clearance.py). No intersection at any sampled extreme."
+  }
+ },
+ "animations_glb_verified": {
+  "method": "Read back from exported GLB animation samplers (verify_glb_deep.py -> verify_coordinator_repair2.json); all clips non-constant-velocity.",
+  "fan_spin": {
+   "node": "rotor_pivot",
+   "duration_s": 4.017,
+   "keys": 241,
+   "angle_range_deg": 23760.0,
+   "behaviour": "Exponential spin-up (tau 0.5 s) to 1250 rpm class, 66 revolutions"
+  },
+  "fan_spin_down": {
+   "node": "rotor_pivot",
+   "duration_s": 6.017,
+   "keys": 361,
+   "angle_range_deg": 9239.37,
+   "behaviour": "Switch-off coast-down decaying to rest"
+  },
+  "fan_oscillation": {
+   "node": "oscillation_pivot",
+   "duration_s": 12.017,
+   "keys": 721,
+   "angle_range_deg": 80.0,
+   "behaviour": "+/-40 deg worm-gear sweep, 12 s period, dwell at reversals"
+  },
+  "fan_tilt": {
+   "node": "tilt_pivot",
+   "duration_s": 7.017,
+   "keys": 421,
+   "angle_range_deg": 32.0,
+   "behaviour": "Friction-joint holds at 0 / +20 / -12 / 0 deg with eased moves"
+  }
+ },
+ "physics_destruction": {
+  "parts": 115,
+  "total_mass_kg": 6.349,
+  "glb_extras_match": "115/115 parts carry mass/material/destruction/health extras in the GLB; no missing extras, no mass mismatches",
+  "destruction_modes": {
+   "bend_detach": 45,
+   "bend": 24,
+   "detach": 21,
+   "crack": 11,
+   "snap": 7,
+   "shake_off": 4,
+   "cut": 1,
+   "crack_burn": 1,
+   "crack_detach": 1
+  },
+  "numeric_file": "standing_fan_destruction.json (calibre perforation thresholds per material class, explosion direction/distance/power falloff, debris fragments, damage states, tilt/oscillation joint push data)",
+  "verification": "UNVERIFIED in engine: bullet/explosion/push-force cases are numeric parameters only; no engine destruction test run.",
+  "glb_stats": {
+   "meshes": 115,
+   "nodes": 119,
+   "foreign_nodes": []
+  }
+ },
+ "materials_palette": {
+  "rule": "Real downloaded CC0 PBR sets, palette-corrected albedos bound to the re-measured palette; flat colour rejected per specs/materials-destruction-door-physics.md. Full per-material data in standing_fan_materials.json.",
+  "sets": {
+   "cream_painted_metal": "Poly Haven painted_metal_shutter CC0, albedo #E4D9B8, roughness 0.46-0.58, metallic 0",
+   "cream_plastic_blade": "ambientCG Plastic001 CC0, albedo #E2D3AC, roughness 0.30-0.46, opaque",
+   "chrome_steel": "ambientCG Metal001 CC0, albedo #DEDEDC, metallic 1.0, roughness 0.09-0.20 (bright worn chrome grille + pole)",
+   "rubber_dark": "ambientCG Rubber001 CC0, albedo #2A251E, roughness 0.72-0.88"
+  },
+  "ao": "AO baked into albedos (power 0.45) and AO maps shipped per set; ambientCG AO derived from CC0 displacement (documented). GLB occlusionTexture absent; engine can apply shipped AO maps.",
+  "deep_sculpt_evidence": "Real wire geometry grilles (30 front rings + 16 spokes, 22 rear rings + 12 spokes, rim wires + 12 connectors), lathe base/pod/motor with 30 boolean-cut vent slots, cambered ribbed solidified blades (7.5 mm camber, 2.6 mm rib, 2.0 mm solidify), bevelled collar/joint parts, seams/screws/clips/plug detail, dust specks, PBR normal/roughness breakup from real CC0 maps. No flat slab substitutes, no painted-only damage."
+ },
+ "sounds": {
+  "licence": "Creative Commons 0 for every file, verified on each Freesound source page 2026-12-03; SHA-256 re-checked against sounds/LICENSES.md in this repair (all match).",
+  "files": [
+   {
+    "file": "sounds/fan_spin_up.ogg",
+    "event": "switch-on + spin-up",
+    "source": "https://freesound.org/people/Sagnik_Basu/sounds/398871",
+    "sha256": "3f55855355212163596f6a54002d9287d35bfad44e906f4edc1158b8a41ea559"
+   },
+   {
+    "file": "sounds/fan_spin_down.ogg",
+    "event": "switch-off + spin-down",
+    "source": "https://freesound.org/people/Sagnik_Basu/sounds/398871",
+    "sha256": "789ec3a5a3f3a620f51d30cea00dd34fa22c4a25251ae8c62c977e02ceb75e57"
+   },
+   {
+    "file": "sounds/fan_run_loop.ogg",
+    "event": "steady run loop",
+    "source": "https://freesound.org/people/kyles/sounds/452485",
+    "sha256": "e04c7fe43111dce9d39cb5cfe153accbcfd06919906c9d459b33968c95c4a549"
+   },
+   {
+    "file": "sounds/fan_button_click.ogg",
+    "event": "speed button click",
+    "source": "https://freesound.org/people/deleted_user_2104797/sounds/164549",
+    "sha256": "03fba115d93c1eff870d9af2fa1b69c897e2aa64515c2e734456366e115231d3"
+   }
+  ],
+  "note": "Oscillation has no dedicated recording; no synthetic sound is presented as real."
+ },
+ "gates": {
+  "1_reference_complete_consistent": "PASS for the standing reference (anchors + same-model board: front, both sides, back, top, underside, pod and grille close-ups, verified class dimensions, measured palette, motion evidence). Blade-count reading conflicts between coordinator order (3) and the standing board/anchors/manifest (4) - see gate 3.",
+  "2_game_usability_dimensions": "PASS - height 1.259 m (band 1.1-1.3), blade centre 1.025 m (band 1.0-1.2), controls 0.51-1.107 m reachable, oscillation/tilt clear stand (>=6.6 mm) and pod (>=5.1 mm), no clipping in baked motion",
+  "3_silhouette_proportions": "PASS - 4 cream blades, round weighted base, cream lower pole, black collar+knob, bright chrome upper pole, slim pole speed pod with 4 black oval buttons, 450 mm ring+spoke chrome grille, plain cream cap with dark outline ring, cylindrical motor with real rear vent slots and top clutch knob, tilt joint with wing knob all match anchors/board in standing_fan_comparison.png (full-frame rows, 2026-12-04).",
+  "4_deep_sculpting": "PASS - wire-geometry grilles, lathe base/pod/motor, boolean vent slots, cambered solidified blades, bevelled joint/pod/collar, seams/screws/clips/plug detail, dust specks, bump surface breakup; no slab substitutes",
+  "5_materials_palette": "PASS - real CC0 PBR sets palette-corrected to the re-measured palette (standing_fan_materials.json); blades cream opaque, grille/pole bright worn chrome, previews bright; GLB carries baseColor/metallicRoughness/normal textures on 12/12 materials.",
+  "6_baked_animation_glb_verified": "PASS - fan_spin, fan_spin_down, fan_oscillation, fan_tilt read back from GLB with non-constant velocity and real-mechanism phasing",
+  "7_destruction_ready_physics": "PASS (asset level) - 115 separate parts with GLB extras + physics JSON; numeric bullet/explosion/debris parameters in standing_fan_destruction.json. In-engine destruction UNVERIFIED.",
+  "8_licensed_sounds": "PASS - 4 real CC0 recordings, licences verified, hashes match",
+  "9_separate_element_only": "PASS - single fan element (118 nodes: root + 3 pivots + 114 meshes), no room, no other appliance",
+  "10_cinematic_preview_comparison": "PASS - 7 full-frame gate previews regenerated 2026-12-04 (front/side/back/top/underside/closeup_grille/control) and compared against anchors/board in standing_fan_comparison.png; gate-3 defects (grey translucent blades, dark grille/pole, dark previews) no longer present.",
+  "11_war_interior_gameplay_metadata": "PASS - cover class, penetration classes, damage states, interaction points and combat-flow notes recorded in gameplay_war_interior"
+ },
+ "verdict": "GATE 3 PASS - repair accepted at asset level. Blades are sculpted cream opaque (4), grille and pole bright worn chrome, previews bright and full-frame, dimensions preserved (bbox 453.8 x 1259.0 x 625.8 mm, grille top 1.2522 m, blade centre 1.025 m), spin/oscillation/tilt GLB-verified, 115 destruction-ready parts, real CC0 sounds, usability and war metadata preserved, CC0 PBR material system applied with numeric per-element control files. In-engine systems remain UNVERIFIED: bullet/explosion destruction, joint push-force response, sound triggering and PBR appearance in the target engine (no engine test run). Next design may proceed only on coordinator instruction.",
+ "gameplay_war_interior": {
+  "cover": {
+   "class": "concealment_only_soft",
+   "concealment_band_m": "grille disc 0.80-1.25 m (centre 1.025 m, radius 0.225 m) partially blocks sight through wires/blades; pole/base negligible",
+   "penetration_class": {
+    "grille_blades_pole_base": "thin plastic/steel wire - penetrable by all small-arms classes",
+    "motor_housing": "soft cover - steel-core motor stops fragments and low-energy pistol fire in game terms",
+    "weighted_base": "low soft cover 0.05 m, negligible"
+   },
+   "cover_value_note": "Not hard cover: use as sightline blocker and noise source, not bullet protection."
+  },
+  "destruction_damage_states": [
+   "intact: full function",
+   "damaged: grille ring/spoke bend/detach, blade snap, cap detach - fan runs rough/wobbles, noise increases",
+   "destroyed: motor crack_burn, head detach at tilt bolt, base crack, tip-over"
+  ],
+  "interaction_points": [
+   {
+    "point": "speed buttons x4",
+    "height_m": [
+     0.669,
+     0.732
+    ],
+    "action": "off/1/2/3 speed select"
+   },
+   {
+    "point": "oscillation clutch knob",
+    "height_m": 1.107,
+    "action": "engage/disengage oscillation"
+   },
+   {
+    "point": "tilt wing knob",
+    "height_m": 0.985,
+    "action": "tilt head +20/-12 deg"
+   },
+   {
+    "point": "height collar knob",
+    "height_m": 0.51,
+    "action": "height adjust"
+   }
+  ],
+  "loot_storage": "none - no storage volume; not a loot container",
+  "combat_flow": "Freestanding footprint 0.40 m, total mass 6.3 kg class, tip-over physics; running fan is a noise source that masks movement audio and its airflow disturbs dust/curtains (environment-reaction hooks). Head sweep +/-40 deg and tilt +20/-12 deg clear stand (>=6.6 mm) and pod (>=5.1 mm), verified in GLB space.",
+  "battle_wear": "Baseline aged wear: palette-bound dust/grime vertex colours and dust specks on grille/blades/motor/base. Battle damage states map to per-part destruction modes (bend/bend_detach/snap/crack/crack_burn/detach/cut) in standing_fan_physics.json."
+ }
+}
