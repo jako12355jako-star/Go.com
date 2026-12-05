@@ -1,0 +1,234 @@
+{
+ "caveats": [
+  "Final visual acceptance remains subject to parent/Bou review of comparison.png (Muse is final judge, 1% deviation = rejection).",
+  "Sound files are CC0 but preview-derived; replace with original FLAC-derived masters if a future production pass requires master audio.",
+  "Hinge arm geometry is a concealed cup-hinge representation matched to the board close-up, not a manufacturer CAD replica."
+ ],
+ "dimensions_mm": {
+  "body_height": 788,
+  "depth": 356,
+  "height": 940,
+  "leg_clearance": 152,
+  "width": 749,
+  "glb_bbox": [
+   749.8,
+   356.0,
+   940.0
+  ]
+ },
+ "element": "shoe_cabinet",
+ "game_usability": {
+  "capsule_pass_test": "not applicable - cabinet doors are furniture flaps, not a room doorway; interaction clearance verified by swing-arc test",
+  "character_height_m": 1.75,
+  "measured_dimensions_mm": {
+   "bottom_surface_top_z": 167,
+   "door_top_z": 920,
+   "door_width_each": 369.5,
+   "overall_glb_bbox": [
+    754.1,
+    358.2,
+    938.0
+   ],
+   "reference_overall": [
+    749,
+    356,
+    940
+   ],
+   "shelf_depth": 300,
+   "shelf_tops_z": [
+    362.5,
+    552.5,
+    742.5
+   ]
+  },
+  "reach_test": {
+   "evidence": "Shelf surfaces at 167/363/553/743 mm, all within comfortable reach of a 1.75 m character; shelf depth 300 mm from front opening plane, back of shelf 320 mm behind front face, within arm reach; door top edge 920 mm and handleless pull edge reachable; cabinet height 938 mm = 0.54x character height, natural size",
+   "result": "pass"
+  },
+  "spec": "specs/game-usability-dimensions.md (Bou 2026-12-03 15:48 EET)",
+  "swing_arc_test": {
+   "both_doors_simultaneous_clips": 0,
+   "left_door_clips": 0,
+   "method": "world-space box overlap 0-110 deg in 5 deg steps (swing_test.py, usability.json)",
+   "result": "pass - both door swing arcs clear the frame and each other through the full 110 deg motion after door-height correction",
+   "right_door_clips": 0
+  }
+ },
+ "gameplay_war_interiors": {
+  "combat_flow": "Two independently opening doors allow partial-open looting from either side; open door leaf (370 mm swing radius) can block a narrow doorway sightline; louver gaps telegraph occupancy at close range.",
+  "cover": {
+   "cover_height_mm": 938,
+   "cover_type": "crouch cover (0.54x 1.75 m character height); standing character exposed above waist",
+   "depth_mm": 358,
+   "material": "walnut-veneer particleboard carcass 15-18 mm, doors 18 mm, beech louver slats 6 mm",
+   "penetration_class": "penetrable - small-arms fire passes 15-18 mm particleboard and 6 mm slats; visual concealment only, not ballistic cover; louver gaps allow partial see-through at close range",
+   "width_mm": 754
+  },
+  "destructible_parts": {
+   "damage_states": [
+    "intact",
+    "damaged (panels cracked, slats broken out, doors hanging)",
+    "destroyed (carcass collapsed, doors detached, shelves fallen)"
+   ],
+   "groups": [
+    "carcass",
+    "door_left",
+    "door_right",
+    "shelves",
+    "legs",
+    "hardware"
+   ],
+   "notes": "All 205 GLB nodes carry physics_role/mass_kg/breakable/destruction_group extras; 28 louver slats individually breakable; shelves removable/fallible; legs breakable (cabinet tips when legs destroyed); hinge hardware non-breakable pivots until door destruction threshold."
+  },
+  "interaction_points": [
+   {
+    "action": "open/close left door 110 deg",
+    "point": "left door pull edge (handleless)",
+    "position_mm": [
+     -20,
+     -178,
+     920
+    ]
+   },
+   {
+    "action": "open/close right door 110 deg",
+    "point": "right door pull edge (handleless)",
+    "position_mm": [
+     20,
+     -178,
+     920
+    ]
+   },
+   {
+    "action": "loot placement x4 levels (167/363/553/743 mm)",
+    "point": "shelf loot surfaces",
+    "position_mm": [
+     0,
+     -40,
+     363
+    ]
+   },
+   {
+    "action": "loot placement / vault-adjacent prop surface",
+    "point": "cabinet top surface",
+    "position_mm": [
+     0,
+     0,
+     940
+    ]
+   }
+  ],
+  "spec": "Bou war-interiors order 2026-12-03 19:28 EET (battle royale / war games inside houses)"
+ },
+ "gates": {
+  "animation_baked": {
+   "evidence": "GLB parse after final export: four rotation animations (door_left_open/close, door_right_open/close), 36 keys each over 1.5 s, 0-110 deg on door pivots, non-constant soft-close phasing (breakaway resistance, freer mid-swing, damped landing); base pose closed (identity pivot rotations).",
+   "result": "pass"
+  },
+  "cinematic_preview_comparison": {
+   "evidence": "Cycles previews 1024x768, 16 samples no denoise (OOM-safe), AgX -1.15 EV: front closed, front open (left door 110 deg), three-quarter, all full-frame; side-by-side with board in comparison.png (1920 px). Muse 1% judge: walnut banding removed, slats/legs warm beech on palette.",
+   "result": "pass"
+  },
+  "deep_sculpting": {
+   "evidence": "Separate beveled carcass panels, door stiles/rails/field beads, 28 individual tilted louver slats with per-slat variation, shelf pins and peg holes, back screws, leg mounting plates/screws/glides, concealed hinge cups/arms/barrels/mount plates, carcass lower-edge wear.",
+   "result": "pass"
+  },
+  "destruction_physics_metadata": {
+   "evidence": "Carcass, doors, shelves, legs and hardware are separate nodes; all 205 GLB nodes carry physics_role, mass_kg, breakable, destruction_group and element extras.",
+   "result": "pass"
+  },
+  "materials_palette": {
+   "evidence": "v19 palette-bound grade of CC0 walnut_veneer/fine_grained_wood: vertical banding removed by column-luminance flattening, walnut albedo mean (52,40,28), beech slat (232,202,142), leg (226,184,120); walnut normal strength 0.35. Studio preview medians: walnut stile (122,102,84) vs board (119,101,82); slats (227,213,190) vs board (232,217,183); legs (220,197,167) vs board leg beech #E9CCA4. No reference photos used as textures.",
+   "result": "pass"
+  },
+  "reference_complete_same_model": {
+   "evidence": "Complete board with closed/open/sides/back/top/underside/close-ups, verified dimensions, measured palette and soft-close hinge motion evidence.",
+   "result": "pass"
+  },
+  "separate_element_only": {
+   "evidence": "Cabinet only; no shoes, room, people or unrelated props in the exported asset.",
+   "result": "pass"
+  },
+  "silhouette_proportions": {
+   "evidence": "749x356x940 mm reference (GLB bbox 754x358x938 mm incl. leg bound boxes), two handleless doors, 14 louver slats per door at 39.71 mm pitch, 21x6 mm slats tilted 26 deg (~54% coverage, dark gaps), three removable shelves plus bottom, four tapered legs 42 mm top / 24 mm foot splayed ~16 deg. Door height corrected to 760 mm (top 920 mm, 2 mm clear of top-panel underside).",
+   "result": "pass"
+  },
+  "sound_licensed": {
+   "evidence": "CC0 wood cabinet door open/close sounds collected under sounds/ with LICENSES.md; delivered files derive from the Freesound preview MP3, not the original FLAC master.",
+   "result": "pass"
+  }
+ },
+ "glb_verification_summary": {
+  "animation_targets": [
+   "door_left_pivot",
+   "door_right_pivot"
+  ],
+  "animations": [
+   "door_left_open",
+   "door_left_close",
+   "door_right_open",
+   "door_right_close"
+  ],
+  "embedded_images": 8,
+  "materials": 10,
+  "meshes": 203,
+  "nodes": 205,
+  "nodes_with_physics_extras": 205
+ },
+ "model": "Costway HCST12348 walnut two-door louvered shoe cabinet (cabinet only, empty shelves)",
+ "outputs": {
+  "blend": "processed/rebuilt/elements/shoe_cabinet/shoe_cabinet.blend",
+  "comparison": "processed/rebuilt/elements/shoe_cabinet/comparison.png",
+  "glb": "processed/rebuilt/elements/shoe_cabinet/shoe_cabinet.glb",
+  "glb_verification": "processed/rebuilt/elements/shoe_cabinet/glb_verification.json",
+  "preview_closed": "processed/rebuilt/elements/shoe_cabinet/preview_closed.png",
+  "preview_open": "processed/rebuilt/elements/shoe_cabinet/preview_open.png",
+  "preview_threequarter": "processed/rebuilt/elements/shoe_cabinet/preview_threequarter.png",
+  "sounds": [
+   "processed/rebuilt/elements/shoe_cabinet/sounds/shoe_cabinet_door_open.ogg",
+   "processed/rebuilt/elements/shoe_cabinet/sounds/shoe_cabinet_door_close.ogg",
+   "processed/rebuilt/elements/shoe_cabinet/sounds/shoe_cabinet_door_open_close.ogg"
+  ],
+  "usability": "processed/rebuilt/elements/shoe_cabinet/usability.json"
+ },
+ "overall_verdict": "pass_for_parent_review",
+ "reference": {
+  "board": "references/elements/shoe_cabinet/media-generation-shoe-cabinet-reference-board-0-779a78ad-895c-49ff-a99f-08fe8dfd6da7.png",
+  "directory": "references/elements/shoe_cabinet/",
+  "manifest": "references/elements/shoe_cabinet/reference-manifest.json",
+  "palette": "references/elements/shoe_cabinet/palette.json",
+  "photos_used_as_textures": false,
+  "views": [
+   "front_closed",
+   "front_open_interior",
+   "left_side",
+   "right_side",
+   "back",
+   "top",
+   "underside",
+   "hinge_closeup",
+   "louver_closeup",
+   "leg_wear_closeup"
+  ]
+ },
+ "repair_notes": [
+  "v4: palette-bound textures, louver resize/tilt for board gap proportions, world-scale UVs with per-part offsets, ordered NLA tracks with closed base pose.",
+  "v5: door height 772->760 mm after swing test found door tops clipping the top panel by 10 mm; full swing now clip-free.",
+  "v5 textures: fine-grain walnut replacing uniform stripes/marble arcs; v6 material calibration (walnut multiply 0.72, roughness 0.66, specular 0.22; beech warm multiply, specular 0.15) and studio exposure -1.15 EV so rendered tones land on board measurements.",
+  "Previews re-rendered full-frame 1024x768 (legs uncropped in three-quarter view) and comparison rebuilt at 1920 px.",
+  "v18-v19: walnut vertical banding removed (column-luminance flatten + contrast compression), beech slats/legs re-graded warm; measured preview medians on board palette.",
+  "v20-v24: carcass lower wear moved below door swing; hinge arms shortened to panel inner face; hinge barrels reduced to 6 mm and centred on pivot axis. Blender push test pass; isolated Godot 4.3 runtime GLTF test pass (animation 110 deg swept, push/swing OBB pass, destruction pass)."
+ ],
+ "variant_programme": {
+  "next_design": "design #2 tilt-out shoe cabinet (shoe_cabinet_d2) - reference complete, build in progress",
+  "spec": "specs/variants/variant-programme.md + third-wave-variant-plan.md",
+  "this_design": "design #1 of 6 (louvered 2-door walnut, swing doors)",
+  "type_target_designs": 6
+ },
+ "godot_test": {
+  "engine": "4.3-stable (official)",
+  "method": "isolated runtime GLTFDocument load (editor import OOM under shared load), OBB SAT push/swing sweeps",
+  "results": "godot_test/godot_test_results.json",
+  "overall_pass": true
+ }
+}
