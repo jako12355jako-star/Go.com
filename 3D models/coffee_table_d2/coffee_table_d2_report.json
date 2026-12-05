@@ -1,0 +1,131 @@
+{
+  "element": "coffee_table_d2",
+  "design": 2,
+  "date": "2026-12-04",
+  "build_script": "build_coffee_table_d2_v5.py",
+  "verdict": "ACCEPTED_DESIGN_2",
+  "reference": {
+    "model": "Jasper Ebony Black 29-inch Round Coffee Table with Pedestal Base (George Oliver / Lilola Home Jasper)",
+    "pack": "references/elements/coffee_table_d2/REFERENCE_PACK.md (v5 addendum)",
+    "dims_mm_verified": [
+      737,
+      737,
+      432
+    ],
+    "palette": "palette_jasper.json dark anchors for albedo",
+    "measurements": "references/elements/coffee_table_d2/reference_measurements_v5.json"
+  },
+  "build": {
+    "glb": "coffee_table_d2.glb",
+    "blend": "coffee_table_d2.blend",
+    "dims_m_gltf": [
+      0.737,
+      0.432,
+      0.737
+    ],
+    "dims_deviation_pct": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "visible_mesh_count": 3,
+    "collision_mesh_count": 2,
+    "polygons": 2500,
+    "audit": {
+      "pedestal_base_dia_mm": 348,
+      "pedestal_top_dia_mm": 243,
+      "junction_z_mm": 348,
+      "rim_thickness_mm": 18,
+      "rim_bottom_z_mm": 414,
+      "bevel": "straight conical"
+    },
+    "glb_verify": "5 mesh nodes, physics extras 5/5, animations 0, foreign []"
+  },
+  "quality_gates": {
+    "reference_standard": {
+      "result": "PASS",
+      "note": "Jasper Ebony Black single model, seller-verified 737x432 mm, photo-bound profile 348->243 mm / rim 18 mm (reference_measurements_v5.json), palette_jasper measured anchors; rotational symmetry covers side/back, disc top and bevel underside photo-visible."
+    },
+    "gate1_silhouette_proportions": {
+      "result": "PASS",
+      "note": "GLB dims 737x737x432 mm exact; pedestal 348->243 mm, junction z348 mm, rim 18 mm from photo silhouette re-measurement; front comparison silhouette matches jasper_main.png (narrower/taller pedestal, thin disc)."
+    },
+    "gate2_deep_sculpting": {
+      "result": "PASS",
+      "note": "Lathe profile with straight conical underside, sharp 18 mm rim and small base round; smooth modern reference limits wear, profile accuracy is the sculpt target; closeup_rim shows sharp edge and straight bevel."
+    },
+    "gate3_materials": {
+      "result": "PASS",
+      "note": "Real CC0 Poly Haven Kitchen Wood PBR low-passed to smooth satin ebony, albedo dark palette_jasper anchors only, near-flat normal, roughness 0.46-0.58; no visible grain in preview/front/closeup."
+    },
+    "gate4_open_close_animation": {
+      "result": "PASS_NA",
+      "note": "Rigid table; GLB animations=0."
+    },
+    "gate5_destruction": {
+      "result": "PASS",
+      "note": "Separate top/pedestal/foot parts with physics extras (5/5); isolated Godot 4.3-stable (official) verdict=PASS checks=81 failures=[]."
+    },
+    "gate6_sounds": {
+      "result": "PASS",
+      "note": "5 CC0 wood events; Godot test loads and plays each OGG stream (sound_* checks)."
+    },
+    "gate7_separate_element": {
+      "result": "PASS",
+      "note": "Foreign nodes=[]; mesh nodes=5."
+    },
+    "gate8_cinematic_preview_comparison": {
+      "result": "PASS",
+      "note": "coffee_table_d2_comparison.png full-frame: jasper_main.png | v5 front render; conical pedestal, bevel underside and ebony-black finish match; preview/side/top/underside/closeup views current."
+    }
+  },
+  "game_usability": {
+    "character_reference": "1.75 m adult, capsule radius 0.35 m",
+    "height_check": "432 mm inside natural 400-450 mm band",
+    "clearance_checks": "Top underside 348 mm at pedestal junction, 414 mm at rim; capsule passes around 737 mm disc with >=0.70 m clear passage in room layout; rigid, no swing/handle parts."
+  },
+  "war_gameplay": {
+    "cover_class": "prone_partial",
+    "cover_height_m": 0.432,
+    "cover_depth_m": 0.737,
+    "penetration_class": "wood_thin_penetrable (18 mm top; pedestal 243-348 mm)",
+    "destruction": "intact,chipped,cracked,broken,debris; direction/distance/power explosion model engine-tested; single-column tip physics",
+    "loot_points_m": [
+      [
+        0,
+        0,
+        0.44
+      ],
+      [
+        0.25,
+        0,
+        0.44
+      ]
+    ],
+    "interactions": [
+      "loot_spawn_surface",
+      "stand_on_load",
+      "tip_over_easy_single_column"
+    ],
+    "combat_flow": "round low obstacle; prone cover only; no door/window block"
+  },
+  "decor_set": "modern_ebony_black",
+  "evidence": {
+    "comparison": "coffee_table_d2_comparison.png",
+    "preview": "coffee_table_d2_preview.png",
+    "views": [
+      "coffee_table_d2_front.png",
+      "coffee_table_d2_side.png",
+      "coffee_table_d2_top.png",
+      "coffee_table_d2_underside.png",
+      "coffee_table_d2_closeup_rim.png"
+    ],
+    "godot_test": "godot_test_results.json",
+    "glb_verify": "glb_verify.json"
+  },
+  "coordinator_rejection_addressed": [
+    "pedestal corrected to photo-bound 348->243 mm (not wide/short)",
+    "thin sharp 18 mm rim with straight conical underside",
+    "smooth satin ebony CC0 PBR, no visible grain"
+  ]
+}

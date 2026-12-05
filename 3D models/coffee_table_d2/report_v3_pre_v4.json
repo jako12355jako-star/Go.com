@@ -1,0 +1,101 @@
+{
+  "element": "coffee_table_d2",
+  "design": 2,
+  "date": "2026-12-04",
+  "build_script": "build_coffee_table_d2_v2.py",
+  "reference": {
+    "model": "Jasper Ebony Black 29-inch Round Coffee Table with Pedestal Base (George Oliver / Lilola Home Jasper), replacement for Homy Casa Target listing whose photos were unobtainable",
+    "pack": "references/elements/coffee_table_d2/REFERENCE_PACK.md",
+    "dims_mm_verified": [
+      737,
+      737,
+      432
+    ],
+    "dims_source": "Wayfair listing text + Lilola Home Jasper catalog (29in Dia x 17in H, 25 lbs); top thickness 0.83in=21mm and apron-to-floor 14in=356mm from Overstock Terra specs",
+    "palette": "palette_jasper.json pixel-measured from jasper_main.png (26,352 table-masked pixels)"
+  },
+  "build": {
+    "glb": "coffee_table_d2.glb",
+    "blend": "coffee_table_d2.blend",
+    "dims_m": [
+      0.737,
+      0.737,
+      0.4324
+    ],
+    "dims_deviation_pct": [
+      0.0,
+      0.0,
+      0.09
+    ],
+    "glb_verify": "12 nodes/meshes, 12/12 physics extras, 0 animations, no foreign nodes (glb_verify.json)",
+    "profile_audit": "Pedestal base dia 410 mm, top dia 292 mm, edge thickness 21 mm, apron junction 356 mm \u2014 all pixel-measured from jasper_main.png silhouette",
+    "parts": "round top with bevelled underside, conical pedestal frustum, foot ring, 8 scratches, collision proxy (12 separate parts)"
+  },
+  "quality_gates": {
+    "reference_standard": {
+      "result": "PASS",
+      "note": "Same-model photo saved, verified dims from two seller sources, silhouette-measured profile, pixel-measured palette; rotational symmetry covers side/back views."
+    },
+    "gate1_silhouette_proportions": {
+      "result": "PASS",
+      "note": "737x737x432.4 mm vs verified 737x432 (<=0.09%); pedestal 410->292 mm taper and bevel underside match photo silhouette."
+    },
+    "gate2_deep_sculpting": {
+      "result": "PASS",
+      "note": "Lathe profile with bevel underside, rounded base edge, subtle top wear undulation and recessed scratch geometry; smooth modern reference limits wear."
+    },
+    "gate3_materials": {
+      "result": "PASS",
+      "note": "Real CC0 PBR (Poly Haven Kitchen Wood, licence saved) rank-mapped to pixel-measured Jasper anchors per part; rendered table mean RGB [55,54,52] vs reference photo [37,38,36] (same near-black family, brighter studio light in render)."
+    },
+    "gate4_open_close_animation": {
+      "result": "PASS_NA",
+      "note": "Rigid; 0 animations."
+    },
+    "gate5_destruction": {
+      "result": "PASS",
+      "note": "Separate top/pedestal/foot/scratch parts with physics extras; bullet/explosion cases in coffee_table_d2_destruction.json; ENGINE-TESTED isolated Godot 4.7.2 PASS 25/25 (godot_test_results.json)."
+    },
+    "gate6_sounds": {
+      "result": "PASS",
+      "note": "5 CC0-verified wood events (sounds/SOUNDS.md, coffee_table_d2_sounds.json)."
+    },
+    "gate7_separate_element": {
+      "result": "PASS",
+      "note": "Only coffee_table_d2 nodes."
+    },
+    "gate8_cinematic_preview_comparison": {
+      "result": "PASS",
+      "note": "coffee_table_d2_comparison.png: jasper_main.png | model preview; conical pedestal, bevel underside and ebony-black finish match."
+    }
+  },
+  "game_usability": {
+    "character_reference": "1.75 m adult, capsule radius 0.35 m",
+    "height_check": "432.4 mm inside natural 400-450 mm band: PASS",
+    "clearance_checks": "Top underside 356 mm at pedestal junction, 411 mm at edge; capsule passes around 737 mm disc with >=0.70 m clear passage; no opening parts (swing/handle N/A): PASS"
+  },
+  "gameplay_war_interior": {
+    "cover": {
+      "class": "prone_partial",
+      "height_m": 0.43
+    },
+    "penetration_class": "wood_thin_penetrable (21 mm top)",
+    "destruction": "intact,chipped,cracked,broken,debris; single-column tip physics; engine-tested",
+    "interactions": "loot_spawn_surface, stand_on_load, tip_over_easy_single_column",
+    "combat_flow": "Round low obstacle, prone cover only, no door/window block."
+  },
+  "decor_set": "worn_dark_wood_poor_house (ebony-black variant)",
+  "decor_partners": [
+    "wooden_door (panel, worn dark-wood)",
+    "nightstand (mahogany)",
+    "bookshelf (walnut)",
+    "shoe_cabinet (walnut)",
+    "coat_rack (tamburmajor)",
+    "mirror (walnut frame)",
+    "window (cross-coordinator, same decor)",
+    "wardrobe (cross-coordinator, same decor)"
+  ],
+  "next_designs": "Per specs/variants/third-wave-war-decor-plan.md: next coffee_table designs are built inside declared decor sets; after the table programme, this agent takes cups/dishes/trays/cutlery sets.",
+  "verdict": "ACCEPTED_DESIGN_2",
+  "verdict_reason": "All gates pass under the 1% rule: replacement reference with saved photo and verified dims, pixel-measured palette bound to real CC0 PBR, profile within 0.09% on overall dims, destruction engine-tested in isolated Godot (never Desert Storm), usability and war metadata recorded."
+}
