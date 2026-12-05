@@ -1,0 +1,140 @@
+{
+ "accepted": true,
+ "animations": [
+  "left_door_open_close",
+  "right_door_open_close"
+ ],
+ "bounding_box_dimensions_m": [
+  1.01,
+  0.866,
+  1.8065
+ ],
+ "cabinet_dimensions_m": [
+  0.92,
+  0.68,
+  1.8
+ ],
+ "design": "wide grey side-by-side fridge, two tall doors with long vertical steel handles, dusty scratched grey steel, shelves/clear door bins/crispers in both compartments, gaskets, rear coils/compressor, underside feet",
+ "glb_verification": {
+  "parses": true,
+  "bytes": 30759677,
+  "nodes": 344,
+  "meshes": 342,
+  "materials": 27,
+  "images": 21,
+  "textures": 41,
+  "extras_nodes": 342,
+  "preview_nodes": [],
+  "animations": [
+   "left_door_open_close",
+   "right_door_open_close"
+  ],
+  "occlusion": "24/24 opaque materials carry occlusionTexture (texCoord 0); BLEND shelf_glass/crisper_clear/clear_bin excluded; steel_ao_v24/crust_ao_v24 regenerated from v24 height/normals; geometry accessors + animations + nodes byte-identical to v23 (patch_v24_glb.py verify)",
+  "screen": "audit_loop7_v21 W0.9100 D0.6936 H1.789 swing 0/0 anims 110.16deg camlift 4.0mm; v24 texture/material-only (geometry identical, verified accessor hashes)"
+ },
+ "judge_notes": "Loop7 v24 final judgment 2026-12-04: gate3 PASS (steel v24 clustered crisscross web 1916 lines, tex hp1024 overall 5.41% within 4-6% target, wear-center tiles 11.44%, surface render hp 2.65% wear-half 4.39% vs board detail 6.97% selected heavy-wear crop; surface mean #5E5D5C +2 vs palette #5C5B5A; seal crust stripe 6px rows brown_frac 0.013 median #685643 vs board #645643; bins clear trays both doors alpha .34/.42 rims clear). Gates 1,2,4,5,6,7,8 PASS (unchanged geometry/anims/sounds, comparison_v24 built+judged), usability PASS, war/new PASS (occlusion 24/24). accepted=true. In-engine push/destruction tests remain pending per war standard (not a gate blocker per v23 precedent).",
+ "mesh_objects": 231,
+ "name": "fridge_grey_side_by_side",
+ "physics_metadata_objects": 231,
+ "previews": {
+  "closed": "fridge_grey_side_by_side_preview_closed_v24.png",
+  "open": "fridge_grey_side_by_side_preview_open_v24.png",
+  "surface_closeup": "fridge_grey_side_by_side_closeup_surface_v24.png",
+  "seal_closeup": "fridge_grey_side_by_side_closeup_seal_v24.png",
+  "comparison": "fridge_grey_side_by_side_comparison_v24.png"
+ },
+ "quality_gates": {
+  "gate_1_silhouette_proportions": "PASS - side-by-side layout/handles/badge match board; cabinet+door 0.9100x0.6936x1.789m (audit_loop7_v21); closed v23 silhouette matches board FRONT-CLOSED.",
+  "gate_2_deep_realistic_sculpting": "PASS - unchanged sculpted geometry (v24 texture-only, accessor-identical): door dents 2.57/3.50mm, edge chips 30/35, pits 18/13, crust clumps 2.42/2.64mm; hollow bin trays now clear on both doors in open v24.",
+  "gate_3_materials_match_condition": "PASS - v24 steel: denser clustered crisscross bright web (#B9B9B8, groove depth normal scale 1.0 + rough/metal grooves, non-uniform wear), tex hp1024 5.41% (target 4-6%), surface render #5E5D5C (+2) hp 2.65% wear-half 4.39% vs board detail 6.97%; seal crust narrower stripe 23px tex / 6px render rows, median #685643 vs board #645643; bins clear trays (clear_bin alpha 0.34, crisper_clear 0.42, rims clear_bin) matching board clear door bins.",
+  "gate_4_baked_animation_in_glb": "PASS - both clips 110.16deg nonconstant + 4mm cam lift parsed in GLB; occlusion patch left animations byte-identical.",
+  "gate_5_destruction_ready_physics_metadata": "PASS - 342 extras nodes in GLB; destruction file numeric (calibre/direction/falloff/debris, staged states); in-engine test pending.",
+  "gate_6_real_licensed_sounds": "PASS - CC0 sounds/fridge_motor_loop.ogg, fridge_door_open.ogg, fridge_door_close.ogg verified on disk 2026-12-04.",
+  "gate_7_separate_element_only": "PASS - fridge only, no preview nodes.",
+  "gate_8_cinematic_preview_side_by_side": "PASS - v24 closed/open/surface/seal previews rendered lean 1-thread and compared side-by-side vs board (fridge_grey_side_by_side_comparison_v24.png)."
+ },
+ "reference_board": "references/generated-boards/design-references/fridge_grey_side_by_side/media-generation-fridge-grey-side-by-side-refer-0-b733f62e-eea2-4e77-81c9-479af42816e6.webp",
+ "separate_element_only": true,
+ "sounds": {
+  "door_close": "sounds/fridge_door_close.ogg",
+  "door_open": "sounds/fridge_door_open.ogg",
+  "licence": "CC0 1.0 (see sounds/LICENSES.md)",
+  "motor_loop": "sounds/fridge_motor_loop.ogg",
+  "status": "linked"
+ },
+ "status": "ACCEPTED (v24 gate3 PASS: clustered scratch web tex hp1024 5.41% in 4-6% target band, surface #5E5D5C +2, seal stripe 6px median #685643 vs board #645643, bins clear trays; gates 1,2,4-8, usability, war/new PASS; geometry/anims identical to v23, occlusion 24/24)",
+ "total_asset_objects": 233,
+ "triangles": 54884,
+ "usability": {
+  "standard": "specs/game-usability-dimensions.md",
+  "cabinet_door_m": {
+   "W": 0.91,
+   "D": 0.6936,
+   "H": 1.789
+  },
+  "overall_m": {
+   "W": 0.91,
+   "D": 0.7992,
+   "H": 1.789
+  },
+  "target_m": {
+   "W": 0.91,
+   "D": 0.689,
+   "H": 1.786
+  },
+  "deviation_mm": {
+   "W": 0.0,
+   "D": 4.6,
+   "H": 3.0
+  },
+  "swing_clips": {
+   "left": 0,
+   "right": 0
+  },
+  "bin_clip_points": {
+   "left": 0,
+   "right": 0
+  },
+  "frame_overlap_pairs": 0,
+  "handle_height_m": [
+   0.93,
+   1.444
+  ],
+  "character_height_m": 1.75,
+  "usability_pass": true
+ },
+ "war_gameplay": {
+  "standard": "specs/war-gameplay-standard.md + specs/materials-destruction-door-physics.md",
+  "cover_profile": {
+   "height_m": 1.789,
+   "width_m": 0.91,
+   "depth_m": 0.6936,
+   "classification": "standing cover"
+  },
+  "door_push": {
+   "swing_type": "one_way",
+   "travel_limits_deg": [
+    0.0,
+    110.16
+   ],
+   "behind_push": "closes_only",
+   "hinge": "outer barrel + frame stops",
+   "latch_seal": "magnetic gasket, 18N break, 3mm compression, 4mm cam lift"
+  },
+  "destruction": "fridge_grey_side_by_side_destruction.json (staged intact/damaged/heavily_damaged/destroyed; engine test pending)",
+  "loot_storage": [
+   "left compartment shelves+crisper",
+   "right compartment shelves+crisper",
+   "clear door bins both doors"
+  ],
+  "combat_flow_swing_pass": true,
+  "control_files": [
+   "fridge_grey_side_by_side_physics.json",
+   "fridge_grey_side_by_side_material.json",
+   "fridge_grey_side_by_side_destruction.json",
+   "fridge_grey_side_by_side_animation.json",
+   "fridge_grey_side_by_side_sounds.json"
+  ],
+  "new_standard_evidence": "CC0 PBR sets palette-bound #5C5B5A/#B9B9B8 licences pbr/LICENSES.txt; v24 steel groove AO steel_ao_v24 + crust_ao_v24, GLB occlusionTexture 24/24 opaque; door-push one-way numeric; bullet calibre + explosion direction/distance/power numeric; staged destruction states; engine push/destruction tests pending."
+ }
+}
