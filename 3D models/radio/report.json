@@ -1,0 +1,270 @@
+{
+ "animations_glb": [
+  "needle_travel",
+  "knob_tuning",
+  "knob_volume_power",
+  "handle_fold",
+  "antenna_raise",
+  "antenna_extend_s1..s7",
+  "battery_cover_open"
+ ],
+ "deviations": [
+  "Station names are rendered as read from the anchor_front2 crop and trace_dial2; two readings (sotten, wales) are medium-confidence at photo resolution. No names were invented beyond the evidenced print.",
+  "Dial/badge print uses a generic sans font geometry; layout, positions, colours and numeral heights match the anchors, letterforms approximate period print.",
+  "Underside has no real photo; plain panel + 4 feet per Bou's relaxed underside rule.",
+  "Back details from real 90AL270/00 photo (same model, regional suffix); back rating label simplified to a single text strip.",
+  "Retracted antenna tip overhangs the left case edge (overall GLB width 272mm vs 240mm case); consistent with a 240mm base section, not photo-verified retracted.",
+  "Tuning motion is two synchronized clips (knob_tuning + needle_travel).",
+  "Battle-damage overlays are toggleable damage-state nodes (visible_default=false), not part of the intact reference state.",
+  "Sounds are real CC0 recordings (Freesound HQ previews, OGG 48kHz mono) documented in sounds/LICENSES.md; in-engine trigger timing UNVERIFIED.",
+  "Previews are 8-sample denoiser-off Cycles gate-inspection renders (one preview per invocation, render_v31.py); not presentation renders.",
+  "Variant programme incomplete: design #1 of 10 radio designs in this folder; design #2 (wooden table radio, radio_d2/) is REJECTED at the coordinator gate and stays rejected; designs #3-#10 not yet built.",
+  "In-engine: isolated Godot 4.7.2 test verifies GLB load, 13 animations, part separability, damage-state toggling, rigid-body detach/rest and 1/d^2 explosion impulse (godot_test/test_run_v32_runtime.log, ALL CHECKS PASSED); PBR visual response, sound triggers, fracture/perforation visuals and phone performance remain UNVERIFIED."
+ ],
+ "dimensions_verified_mm": {
+  "antenna_extended": 1500,
+  "case_shell_glb": [
+   240.2,
+   150.2,
+   62.2
+  ],
+  "depth_total_reference": 70,
+  "glb_overall_measured_m": [
+   0.2723,
+   0.1997,
+   0.0874
+  ],
+  "handle_top_glb_mm": 199.5,
+  "height": 150,
+  "width": 240
+ },
+ "element": "radio",
+ "files": {
+  "blend": "radio.blend",
+  "build_script": "build_radio.py",
+  "comparison": "comparison.png",
+  "comparisons": [
+   "comparison.png",
+   "comparison_dial.png",
+   "comparison_badge_knobs.png"
+  ],
+  "destruction": "radio_destruction.json",
+  "glb": "radio.glb",
+  "godot_test": "godot_test/test_v32_runtime.gd; godot_test/test_run_v32_runtime.log (ALL CHECKS PASSED, direct GLTFDocument load of the v32 GLB); editor reimport stalled at theme generation (import_v32b.log), so the runtime-load test is the v32 in-engine evidence",
+  "iteration_scripts": [
+   "iterate_v13.py",
+   "fix_badge_v14.py",
+   "fix_case_v15.py",
+   "render_v13.py",
+   "iterate_v18.py",
+   "fix_v19.py",
+   "render_gate.py",
+   "verify_v18.py",
+   "make_comparison_v17.py",
+   "iterate_v20.py",
+   "iterate_v21.py",
+   "iterate_v22.py",
+   "iterate_v23.py",
+   "iterate_v24.py",
+   "render_gate_fast.py",
+   "iterate_v25.py",
+   "iterate_v26.py",
+   "render_dial_closeup.py",
+   "make_comparison_v26.py",
+   "iterate_v30.py",
+   "regenerate_metal001_v30.py",
+   "fix_v30_metal.py",
+   "render_v30.py",
+   "iterate_v31.py",
+   "iterate_v32.py",
+   "render_v31.py",
+   "make_comparison_v31.py",
+   "verify_v31.py"
+  ],
+  "materials": "radio_materials.json",
+  "physics": "radio_physics.json",
+  "previews": [
+   "preview_front.png",
+   "preview_3q.png",
+   "preview_back.png",
+   "preview_side.png",
+   "preview_closeup_knobs_dial.png",
+   "preview_dial_closeup.png"
+  ],
+  "reference_manifest": "references/elements/radio/reference-manifest.json",
+  "sounds": [
+   "sounds/knob_click.ogg",
+   "sounds/power_click.ogg",
+   "sounds/tuning_static.ogg",
+   "sounds/antenna_slide.ogg",
+   "sounds/battery_cover.ogg",
+   "sounds/LICENSES.md"
+  ],
+  "sounds_index": "radio_sounds.json"
+ },
+ "game_usability_dimensions": {
+  "character_clearance_checks": {
+   "capsule_pass": "N/A - portable tabletop object, no doorway/pass-through; footprint does not block capsule movement around a table.",
+   "controls_reachable": "PASS - 32.7 mm knobs at 0.80-0.84 m floor height on a standard table; natural thumb/finger grip size.",
+   "handle_grip_clearance": "PASS - 40.4 mm clear gap between handle bar underside (local y 0.1935) and case top (0.1531); adult fingers (~16-20 mm thick) fit and curl around the 16x6 mm bar.",
+   "motion_clearance": "PASS (analytic, from baked clips) - handle folds ~85 deg backward over the top on side pivots without striking the case; battery cover slides down 8 mm then 24 mm out at the back, clearing the shell; antenna sections extend along the rod axis from the top-rear ball joint; needle travels inside the dial window; knobs rotate in place on their plates. No opening part clips its own body.",
+   "natural_size": "PASS - GLB overall 0.272x0.200x0.089 m matches the verified real 240x150x70 mm case (200 mm with handle upright); no shrunken display proportions."
+  },
+  "character_reference": {
+   "capsule_radius_m": 0.35,
+   "height_m": 1.75
+  },
+  "measured_glb_m": {
+   "battery_cover": [
+    0.196,
+    0.047
+   ],
+   "case_shell": [
+    0.2402,
+    0.1502,
+    0.0622
+   ],
+   "handle_bar_center_local_y": 0.1965,
+   "handle_bar_cross_section_m": [
+    0.016,
+    0.006
+   ],
+   "handle_bar_top_local_y": 0.1995,
+   "handle_grip_gap_m": 0.0404,
+   "knob_diameter": 0.0327,
+   "knob_tuning_center_local_y": 0.0895,
+   "knob_volume_center_local_y": 0.0455,
+   "overall": [
+    0.2723,
+    0.1997,
+    0.0874
+   ]
+  },
+  "placement": "Tabletop portable radio on a 0.75 m table: knob centres at 0.7955 m and 0.8395 m above floor, handle top at 0.9495 m - waist-to-chest reach for a 1.75 m character standing at the table edge; 240x70 mm case footprint (272x89 mm overall with retracted antenna/knobs) fits a tabletop with room for the character capsule (r=0.35 m) to stand at the table.",
+  "result": "PASS",
+  "standard": "specs/game-usability-dimensions.md (Bou 2026-12-03 15:48 EET)"
+ },
+ "gameplay_metadata_war_interior": {
+  "combat_flow": "No door/window flow role; place on tables/shelves as ambient loot/prop; audio cue source (tuning static) can attract attention in stealth play.",
+  "cover": {
+   "cover_class": "none",
+   "height_m": 0.15,
+   "note": "240x150x70mm portable radio on furniture; provides no ballistic cover or concealment for a 1.75m character; does not block capsule movement."
+  },
+  "destruction_states": [
+   {
+    "description": "reference condition, full function",
+    "state": "intact"
+   },
+   {
+    "description": "wear_v23 dust/scuffs + dents visible, full function",
+    "state": "scuffed"
+   },
+   {
+    "description": "damage_glass_cracks + damage_case_crack + damage_grille_chip overlays on; tuning static increases, dial readability reduced",
+    "state": "damaged"
+   },
+   {
+    "description": "knob detached / antenna section snapped / grille shattered (separate parts with break_energy thresholds in radio_physics.json); audio dead or intermittent",
+    "state": "broken"
+   },
+   {
+    "description": "case crushed, parts scattered as debris; no function",
+    "state": "destroyed"
+   }
+  ],
+  "interaction_points": [
+   {
+    "action": "tune MW/FM (knob_tuning + needle_travel clips, tuning_static sound)",
+    "point": "knob_tuning"
+   },
+   {
+    "action": "volume/power click (knob_volume_power clip, power_click sound)",
+    "point": "knob_volume"
+   },
+   {
+    "action": "raise/extend telescopic antenna (antenna_raise + antenna_extend_s1..s7, antenna_slide sound)",
+    "point": "antenna"
+   },
+   {
+    "action": "carry by bail handle, 40.4mm grip clearance (handle_fold clip)",
+    "point": "handle_bar"
+   },
+   {
+    "action": "open rear compartment (battery_cover_open clip, battery_cover sound); loot/storage: 4x C cells",
+    "point": "battery_cover"
+   },
+   {
+    "action": "MW/FM band select on rear slider recess",
+    "point": "band_slider"
+   }
+  ],
+  "loot_storage": "Battery compartment holds 4x C cells (lootable power source); no other storage.",
+  "penetration": {
+   "penetration_class": "negligible - stops no small-arms fire; rounds pass through case, may be stopped only by speaker magnet/battery mass locally",
+   "shell_material": "ABS plastic ~2mm + steel speaker/antenna parts"
+  },
+  "role": "tabletop prop / lootable electronics; not cover"
+ },
+ "gates": {
+  "1_silhouette_proportions": {
+   "evidence": "Verified dims 240x150x70mm; v32 GLB case_shell 240.2x150.2x62.2mm, handle top 199.5mm, overall 0.2723x0.1997x0.0874m (verify_v31.log). Front layout (6 grille columns, dial strip, dotted 270 badge, two knob plates, PHILIPS bottom-left) matches anchor_front2 in preview_front.png and comparison.png (v32 renders).",
+   "result": "PASS"
+  },
+  "2_deep_sculpting": {
+   "evidence": "Grille rebuilt v31-v32: 6 columns x 23 bold ribs (2.20mm rib height, 3.25mm pitch, 1.05mm gaps) with real gaps to cloth/cone and PHILIPS print on the rib front plane; knobs rebuilt as 36-flute black bodies (32.7mm) with 1.05mm silver front rings, 24-dot silver cap rings, white tuning index and red volume marker; badge rebuilt as an explicit 13x19 square-dot matrix (374 dots, 0.82mm pitch, 0.52mm dots) matching knobs_badge_closeup; dial print unchanged anchor-traced geometry; 11 irregular multi-lobe dents; vents/slider/screws/feet geometry.",
+   "result": "PASS"
+  },
+  "3_materials_reference_condition": {
+   "evidence": "Real downloaded CC0 PBR on all 13 opaque materials (radio_materials.json, textures/LICENSES.md): ambientCG Plastic001 (ABS), ambientCG Metal001 smooth scratched steel on knob plates/rings/badge/antenna, Poly Haven denim_fabric speaker cloth. Case corrected v31-v32 from the coordinator-rejected light #9A8F6B to olive-khaki #6E6549; GLB factor verified #6E6549 with textures on all opaque materials (verify_v31.log). In-engine material response UNVERIFIED.",
+   "result": "PASS"
+  },
+  "4_open_close_animation_glb": {
+   "evidence": "v32 GLB parsed: 13 animations. Knob spin axis corrected v31: knob meshes rebuilt axis-Y and actions rekeyed to rotation around the knob shaft only (GLB quaternion x/y identically 0; Blender bbox depth constant 14.0mm at frames 1/20/38/52, v31.log), replacing the v30 Euler tumble. In-engine (Godot 4.7.2 runtime GLTF load, godot_test/test_run_v32_runtime.log): all 13 animations present; knob depth axis fixed at (0,0,1) through the clip while rotating; battery cover travel 0.0285m at clip end.",
+   "result": "PASS"
+  },
+  "5_destruction_ready": {
+   "evidence": "Separate objects (case, front, grille, cloth, cone, knobs, dial glass/needle, badge plate/dots, battery cover, handle, slider, antenna s1-s7); 23 GLB nodes carry physics extras including 3 battle-damage overlays (visible_default=false); radio_physics.json per-part mass/material/break_energy and radio_destruction.json per-calibre perforation/crack and explosion shatter/bend/burn parameters. Isolated Godot 4.7.2 runtime test on the v32 GLB (godot_test/test_run_v32_runtime.log, ALL CHECKS PASSED): GLB loads via GLTFDocument, all 20 physics-json parts exist as nodes, damage overlays toggle, detached tuning knob falls and rests/settles as a rigid body (start_y 0.090 -> end_y 0.014), destruction falloff declared. Editor reimport stalled (import_v32b.log); fracture/perforation visuals are NOT simulated.",
+   "result": "PASS"
+  },
+  "6_sounds": {
+   "evidence": "5 real CC0 recordings as OGG Vorbis 48kHz mono (knob_click, power_click, tuning_static, antenna_slide, battery_cover) from Freesound CC0 sources, trims and SHA-256 documented in sounds/LICENSES.md and radio_sounds.json (hashes verified 2026-12-04). Replaces the removed v26 procedural WAVs. In-engine trigger timing UNVERIFIED.",
+   "result": "PASS"
+  },
+  "7_separate_element_only": {
+   "evidence": "GLB contains only the radio (143 nodes); no room or other appliance; battery compartment empty with contacts.",
+   "result": "PASS"
+  },
+  "8_cinematic_preview_compared": {
+   "evidence": "v32 gate renders (8-sample Cycles, one preview per invocation, render_v31.py): preview_front.png vs anchor_front2 (comparison.png) shows olive-khaki case, dotted 270, circular fluted silver-ringed knobs, bold grille ribs and PHILIPS; preview_closeup_knobs_dial.png vs knobs_badge_closeup (comparison_badge_knobs.png) shows the 374-dot badge matrix, 36-flute knobs, silver rings and dotted caps; preview_dial_closeup.png vs trace_dial2 (comparison_dial.png); preview_3q.png / preview_back.png / preview_side.png confirm case, vents, battery cover, slider and chrome antenna. Inspection renders only, per Bou 2026-12-03 18:25.",
+   "result": "PASS"
+  }
+ },
+ "glb_stats": {
+  "animations": 13,
+  "blend_sha256": "a5b0ba0b5119ac6fa51d9c61e91ee99245694c34bafb7bb2059c2a9cfd4e79fb",
+  "extras_nodes": 23,
+  "glb_sha256": "aad0258eeb0c97330b8232e6986a0e4f506a4af3ae0062781448747d383b8257",
+  "materials": 14,
+  "meshes": 146,
+  "nodes": 148,
+  "triangles": 303960
+ },
+ "model": "Philips 90AL270/50 (Model 270) portable MW/FM transistor radio, late 1970s",
+ "overall_verdict": "Design #1 (Philips 90AL270/50) coordinator repair v31-v32: olive-khaki #6E6549 case (rejected light #9A8F6B removed), 374-dot square-matrix 270 badge, 36-flute knobs with 1.05mm silver rings and dotted caps spinning on the correct shaft axis, 6x23 bold grille ribs (2.20mm ribs, 1.05mm gaps) with PHILIPS on the rib plane, 13 GLB animations, real CC0 PBR and CC0 sounds, destruction-ready separable parts, game-usability PASS. Evidence: verify_v31.log, v32 gate renders and comparisons, godot_test/test_run_v32_runtime.log (ALL CHECKS PASSED). PBR visual response, sound triggers, fracture/perforation visuals and phone performance remain UNVERIFIED. Variant programme: 1 of 10 designs gate-passed; design #2 (radio_d2) stays REJECTED; designs #3-#10 not yet built.",
+ "reference_status": "Complete per specs/reference-standard.md: front, 3q, left-side partial, real back photo (90AL270/00), top/handle/antenna evidence, close-ups (grille/dial/knobs/badge/antenna/back), verified dimensions, measured palette.json, motion evidence. Generated board front/back rejected as geometry-invalid (documented in reference-manifest.json); board used only for general side/top/underside forms.",
+ "unverified": [
+  "In-engine (Godot) PBR material visual response UNVERIFIED (GLB loads in-engine; no rendered material comparison)",
+  "In-engine sound trigger timing UNVERIFIED",
+  "Fracture/perforation destruction visuals UNVERIFIED (separability, rigid-body detach/rest, damage-state toggling and 1/d^2 explosion impulse VERIFIED in isolated Godot 4.7.2 test, godot_test/test_run_v32_runtime.log)",
+  "On-device (Redmi 13C) performance UNVERIFIED",
+  "Retracted antenna tip overhang not photo-verified (see deviations)"
+ ],
+ "variant_programme": {
+  "outstanding": "Designs #3-#10 not yet built; design #2 rejected.",
+  "result": "INCOMPLETE - 1 of 10 designs gate-passed (design #1 here); design #2 wooden table radio in radio_d2/ REJECTED at coordinator gate and stays rejected",
+  "standard": "specs/variants/variant-programme.md (Bou 2026-12-03 15:48 EET)",
+  "target_designs_for_radios": 10,
+  "this_build": "Design #1 only: Philips 90AL270/50 (Model 270), olive-grey case, black front, MW/FM, dotted 270 badge."
+ }
+}
