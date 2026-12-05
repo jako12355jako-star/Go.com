@@ -1,0 +1,166 @@
+{
+ "design_id": "wooden_door_panel_worn",
+ "judged": "2026-12-04",
+ "accepted": true,
+ "verdict": "ACCEPTED after repair iteration 2 under specs/quality-gates.md. The iteration-1 gate 2-3 defects were fixed and re-judged against references/designs/wooden_door_panel_worn/contact_sheet.jpg: deep stepped mouldings, small cream paint-curl flakes, slotted/pin-capped warm iron hardware, crackle-free warm-cream palette-bound PBR, irregular bottom scratch wear and reduced broken peel. Gates 1 and 4-8 were re-confirmed from the final GLB parse, BVH usability checks, sound hashes and final Cycles previews.",
+ "built": {
+  "blend": "wooden_door_panel_worn.blend",
+  "control_files": [
+   "wooden_door_panel_worn_physics.json",
+   "wooden_door_panel_worn_animation.json",
+   "wooden_door_panel_worn_materials.json",
+   "wooden_door_panel_worn_destruction.json",
+   "wooden_door_panel_worn_sounds.json"
+  ],
+  "glb": "wooden_door_panel_worn.glb",
+  "glb_bytes": 10538936,
+  "glb_parse": {
+   "animations": [
+    "door_swing_open_close"
+   ],
+   "clip_channels": [
+    "DoorPivot:rotation",
+    "LeverPivot_back:rotation",
+    "LeverPivot_front:rotation",
+    "latch_bolt:translation"
+   ],
+   "door_pivot_max_swing_deg": 100.0,
+   "flake_node_count": 51,
+   "hinge_2_present": true,
+   "hinge_node_count": 36,
+   "images": 15,
+   "keys_per_channel": 120,
+   "materials": 6,
+   "mesh_nodes": 160,
+   "moulding_nodes": [
+    "moulding_1_back",
+    "moulding_1_front",
+    "moulding_2_back",
+    "moulding_2_front",
+    "moulding_3_back",
+    "moulding_3_front",
+    "moulding_4_back",
+    "moulding_4_front"
+   ],
+   "nodes": 163,
+   "non_constant": true,
+   "old_hardware_removed": [
+    "rose_front",
+    "rose_back",
+    "escutcheon_front",
+    "escutcheon_back"
+   ],
+   "overall_bbox_m": [
+    1.05,
+    2.16,
+    0.124
+   ],
+   "pincap_node_count": 6,
+   "required_hardware_present": [
+    "backplate_front",
+    "backplate_back",
+    "keyhole_front",
+    "keyhole_back",
+    "lever_front",
+    "lever_back",
+    "latch_bolt"
+   ],
+   "scene_roots": "DoorPivot + frame jambs/head/stops/architraves/strike plate/hinge frame parts only — separate element, no room or other appliance",
+   "separate_element_only": true,
+   "slot_node_count": 20,
+   "swing_nonconstant_velocity": true,
+   "time_range_s": [
+    0.042,
+    5.0
+   ]
+  },
+  "previews": {
+   "preview_back.png": "2026-12-04 22:50 EET (Cycles 2-strip stitch from strips_iter2)",
+   "preview_closed.png": "2026-12-04 22:50 EET (Cycles 2-strip stitch from strips_iter2)",
+   "preview_handle_closeup.png": "2026-12-04 22:50 EET (Cycles 2-strip stitch from strips_iter2)",
+   "preview_hinge_closeup.png": "2026-12-04 22:50 EET (Cycles 2-strip stitch from strips_iter2)",
+   "preview_moulding_closeup.png": "2026-12-04 22:50 EET (Cycles 2-strip stitch from strips_iter2)",
+   "preview_open.png": "2026-12-04 22:50 EET (Cycles 2-strip stitch from strips_iter2)",
+   "preview_side.png": "2026-12-04 22:50 EET (Cycles 2-strip stitch from strips_iter2)"
+  }
+ },
+ "usability": {
+  "capsule_pass": true,
+  "clear_width_open_100deg_m": 0.8519,
+  "handle_height_m": 1.0,
+  "hinge_indices": [
+   "1",
+   "2",
+   "3"
+  ],
+  "result": "PASS (checks_final.json BVH test; clear_width_ge_0.85=true)",
+  "slab_m": [
+   0.89,
+   2.05,
+   0.04
+  ],
+  "spec": "specs/game-usability-dimensions.md (interior door: clear width >= 0.80 m, handle ~1.00 m, swing arc free, capsule pass)",
+  "swing_clips_frame": false
+ },
+ "control_file_audit": {
+  "animation": "clip door_swing_open_close, 24 fps frames 1-120, lever dip + bolt retract, ease-out swing to 100 deg, bevel ride-in, snap, 0.7 deg settle bounce; final GLB parse confirms 4 channels x 120 keys, 0.042-5.0 s, non-constant velocity",
+  "destruction": "painted pine: bullet crater digs in, interior fresh pine #F0A454 lighter than surface, splinters by calibre/energy, panel crack along grain; explosion thresholds 18/45/70 kPa with direction/incidence/distance falloff; dark iron bends/tears, backplate screws shear above 90 kPa; refreshed to 163-object GLB with 51 flakes, 20 screw slots and 6 hinge pin caps as separate breakable/detail parts",
+  "materials": "real CC0 Poly Haven sets (wooden_planks, rusty_metal_02) in materials/ with LICENSES.md; PBR v5 palette-bound recomposition: crackle veining removed, front albedo median RGB [239,233,222] with 5.2% crude peel, back median [241,234,224] with 0.26% crude peel, flake paint median [246,239,229] (#F6EFE5), metal mean [80.1,60.8,41.5] warm iron/rust with no blue cast; bottom wear is irregular broken scratches/dashes",
+  "physics": "three_butt_hinges with hinge centres [0.25, 1.02, 1.82] m; door_push one-way model present: push from back opens after lever releases latch, push from front closes/holds, frame stop blocks at 0 deg; travel limits [0,100] deg; frame stops with restitution; latch holds 900 N bolt shear; moving mass 31.25 kg; BVH checks_final.json: clear width 0.8519 m, handle 1.0 m, capsule pass, swing_clips_frame=false, object_count=163, flake_count=51",
+  "sounds": "6 real CC0 recordings; sha256 re-verified against sounds/LICENSES.md (door_open d64c1266, door_close 963f80e2, hinge_creak fb3537a0, latch_click 65cb1068, wood_knock 5b1c6c0b, wood_break d6ca424a); no MISSING events"
+ },
+ "gates": {
+  "1_silhouette_proportions": {
+   "evidence": "Unchanged passing form re-confirmed: 2-over-2 panel layout, wide lock rail, deep bottom rail, lever on long backplates with keyholes front/back and three butt hinges. Final GLB parse: hinge_2_present=true, 36 hinge nodes, old roses/escutcheons absent; usability clear width 0.8519 m, handle 1.00 m, capsule pass.",
+   "pass": true
+  },
+  "2_deep_sculpting": {
+   "evidence": "Iteration 2 rebuilt mouldings as deep stepped bolection profiles (two bead crowns, cove and scotia; 39 mm wide, crown 11 mm proud of slab face and 26 mm above panel field) and removed legacy step_* boxes that caused black corner squares. Flakes were rebuilt smaller/flatter: 51 flakes, 7-19 mm long, 0.3-1.4 mm lift, 0.25 mm thick, cream-painted with torn edges. Hardware gained 20 screw slots and 6 hinge pin caps with segmented knuckles. Final handle/hinge/moulding close-ups show no black squares, no puffy paper tabs and no continuous orange frame.",
+   "pass": true
+  },
+  "3_materials_condition": {
+   "evidence": "PBR v5 removed grey crackle squiggle veining while keeping torn peel edges. Measured albedo: front median RGB [239,233,222], crude peel 5.2%; back median [241,234,224], crude peel 0.26%; flake paint median [246,239,229] (#F6EFE5); metal mean [80.1,60.8,41.5]. Final previews show clean warm-cream panel fields with fine scratches, broken bead/corn­er/handle peel, irregular bottom scratch/dash wear with no oval scuffs, and warm brown iron/rust with no blue-black cast.",
+   "pass": true
+  },
+  "4_open_close_baked": {
+   "evidence": "Direct final GLB parse (glb_parse_iter2.json): single clip door_swing_open_close with DoorPivot:rotation, LeverPivot_back:rotation, LeverPivot_front:rotation and latch_bolt:translation; 120 keys per channel, 0.042-5.0 s, swing_nonconstant_velocity=true, max swing 100.0 deg; BVH swing test swing_clips_frame=false.",
+   "pass": true
+  },
+  "5_destruction_ready": {
+   "evidence": "Final GLB has 163 nodes / 160 mesh nodes with separate slab members, panels, 8 mouldings, hinges, latch, backplates, keyholes, 51 peel flakes, 20 screw slots and 6 pin caps; per-class destruction metadata refreshed in wooden_door_panel_worn_destruction.json.",
+   "pass": true
+  },
+  "6_sounds": {
+   "evidence": "All events use real CC0 recordings; sha256 values re-verified against sounds/LICENSES.md; no synthesized or missing sounds.",
+   "pass": true
+  },
+  "7_separate_element": {
+   "evidence": "Final GLB parse separate_element_only=true and foreign_element_nodes=[]; scene roots contain only this door and its frame, no room, wall, or other appliance geometry.",
+   "pass": true
+  },
+  "8_preview_compared": {
+   "evidence": "Closed/open/back/side/handle/hinge/moulding previews re-rendered in Cycles by 2-strip stitching (ALL_STRIPS_ITER2_RENDERED; previews stitched 2026-12-04 22:50 EET) and compared side by side with references/designs/wooden_door_panel_worn/contact_sheet.jpg for the iteration-2 gate 2-3 judgment.",
+   "pass": true
+  }
+ },
+ "defects": [],
+ "remains": [],
+ "iteration_2": {
+  "fixed": [
+   "Gate 2a: flakes rebuilt thinner/smaller/cream-painted with torn edges and less lift (51 flakes)",
+   "Gate 2b: mouldings rebuilt as deep stepped profiles; legacy step_* corner artefacts removed; peel kept local/broken",
+   "Gate 2c: backplate/hinge metal refined with 20 screw slots, 6 pin caps, segmented knuckles and warm rust variation",
+   "Gate 3d: grey crackle veining removed from PBR while keeping torn peel edges",
+   "Gate 3e: paint bound to measured warm-cream palette (#F6EFE5/#EDE7D8)",
+   "Gate 3f: bottom oval scuffs replaced with irregular broken scratches/dashes",
+   "Gate 3g: peel coverage/saturation reduced and fragmented (front 5.2% crude peel, back 0.26%)"
+  ],
+  "evidence_files": [
+   "glb_parse_iter2.json",
+   "checks_final.json",
+   "render_iter2e.log",
+   "strips_iter2/",
+   "checkpoint_finishing.md"
+  ]
+ }
+}
